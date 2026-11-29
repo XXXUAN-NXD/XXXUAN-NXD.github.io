@@ -1,4 +1,11 @@
-[ 
+[
+  {
+    "version": "3.4.2",
+    "date": "2026-11-29",
+    "items": [
+      "更正文本内容错误"
+    ]
+  },
   {
     "version": "3.4.1-1ex",
     "date": "2026-11-29",
@@ -446,10 +453,10 @@
     ]
   },
   {
-    "version":"1.0.0",
+    "version": "1.0.0",
     "date": "2026-10-21",
     "items": [
-        "Add Hello World to test.html"
+      "Add Hello World to test.html"
     ]
   }
 ]
