@@ -338,6 +338,8 @@
       songCard.setAttribute('tabindex', '0');
       songCard.setAttribute('aria-label', `播放：${song.title || '未知曲目'}`);
 
+      if (dislikedSongs.has(song.src)) songCard.classList.add('disliked');
+
       const coverUrl = (song.cover && normalizeUrl(song.cover))
         || (currentAlbum?.album_cover && normalizeUrl(currentAlbum.album_cover)) || null;
 
@@ -359,14 +361,39 @@
       const info = document.createElement('div');
       info.className = 'song-info';
 
+      // 👇 第一行：标题 + 爱心按钮
+      const titleRow = document.createElement('div');
+      titleRow.className = 'song-title-row';
+
       const titleWrap = document.createElement('div');
       titleWrap.className = 'marquee-container';
+      titleWrap.style.flex = '1'; // 占据除爱心外的空间
       const titleEl = document.createElement('p');
       titleEl.className = 'song-title marquee-text';
       setText(titleEl, song.title || '未知曲目');
       titleWrap.appendChild(titleEl);
-      info.appendChild(titleWrap);
 
+      const dislikeBtn = document.createElement('button');
+      dislikeBtn.className = 'dislike-btn';
+      dislikeBtn.title = '标记为不喜欢（跳过）';
+      // 初始化图标
+      if (dislikedSongs.has(song.src)) {
+        dislikeBtn.textContent = '💔';
+        dislikeBtn.classList.add('active');
+      } else {
+        dislikeBtn.textContent = '🤍';
+      }
+      
+      dislikeBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // 阻止触发播放
+        toggleDislike(song, songCard, dislikeBtn);
+      });
+
+      titleRow.appendChild(titleWrap);
+      titleRow.appendChild(dislikeBtn);
+      info.appendChild(titleRow);
+
+      // 👇 第二行：歌手
       const artistWrap = document.createElement('div');
       artistWrap.className = 'marquee-container';
       const artistEl = document.createElement('p');
@@ -375,6 +402,7 @@
       artistWrap.appendChild(artistEl);
       info.appendChild(artistWrap);
 
+      // 👇 第三行：简介 (修复了之前漏写 notesWrap 的 bug)
       if (song.notes) {
         const notesWrap = document.createElement('div');
         notesWrap.className = 'marquee-container';
@@ -382,17 +410,10 @@
         notesEl.className = 'song-notes marquee-text';
         setText(notesEl, song.notes);
         notesWrap.appendChild(notesEl);
-        info.appendChild(notesEl);
+        info.appendChild(notesWrap); // 这里写对了！
       }
-      songCard.appendChild(info);
 
-      const dislikeBtn = document.createElement('button');
-      dislikeBtn.className = 'dislike-btn';
-      dislikeBtn.textContent = '👎';
-      dislikeBtn.title = '不喜欢（跳过）';
-      if (dislikedSongs.has(song.src)) songCard.classList.add('disliked');
-      dislikeBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleDislike(song, songCard); });
-      songCard.appendChild(dislikeBtn);
+      songCard.appendChild(info);
 
       const playIcon = document.createElement('div');
       playIcon.className = 'play-icon';
@@ -453,13 +474,15 @@
   });
 
   /* ================= 11. 播放 ================= */
-  function toggleDislike(song, card) {
+  function toggleDislike(song, card, btn) {
     if (dislikedSongs.has(song.src)) {
       dislikedSongs.delete(song.src);
       card.classList.remove('disliked');
+      if (btn) { btn.textContent = '🤍'; btn.classList.remove('active'); }
     } else {
       dislikedSongs.add(song.src);
       card.classList.add('disliked');
+      if (btn) { btn.textContent = '💔'; btn.classList.add('active'); }
       if (currentSongObj?.src === song.src) playNext();
     }
     try { localStorage.setItem('disliked_songs', JSON.stringify([...dislikedSongs])); } catch {}
