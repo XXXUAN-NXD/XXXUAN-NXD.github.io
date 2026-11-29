@@ -64,6 +64,11 @@
     <button class="mode-btn" id="play-mode-btn" type="button" title="列表循环" aria-label="切换播放模式">🔁</button>
     <button class="lyric-btn" id="lyric-btn" type="button" title="查看歌词" aria-label="查看歌词" disabled>📝</button>
 
+    <!-- 新增：底部播放器封面 -->
+    <div class="player-cover-wrap" id="player-cover-wrap">
+      <img id="player-cover" class="player-cover-img" src="music/Musical-XXXUAN.webp" alt="封面">
+    </div>
+
     <div class="player-info">
       <div class="marquee-container"><p class="player-title marquee-text" id="player-title">未播放</p></div>
       <div class="marquee-container"><p class="player-artist marquee-text" id="player-artist">---</p></div>
@@ -78,6 +83,16 @@
   </div>
 
   <audio id="global-audio" preload="none"></audio>
+
+  <!-- 新增：右键菜单 -->
+  <div id="cover-context-menu" class="context-menu" hidden>
+    <div class="context-item" id="view-cover-btn">🔍 查看封面</div>
+  </div>
+
+  <!-- 新增：封面大图 Lightbox -->
+  <div id="cover-lightbox" class="lightbox" hidden>
+    <img id="cover-lightbox-img" src="" alt="大图">
+  </div>
 
   <script src="common.js"></script>
   <script src="music.js"></script>

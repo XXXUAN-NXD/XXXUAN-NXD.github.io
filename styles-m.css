@@ -76,7 +76,7 @@ body.modal-open {
   border-radius: 10px; margin-bottom: 15px;
 }
 .album-name { color: #fff; font-size: 18px; font-weight: bold; margin-bottom: 5px; }
-.album-desc { color: #aaa; font-size: 13px; margin-bottom: 8px; }
+.album-desc { color: #aaa; font-size: 13px; margin-bottom: 8px; white-space: pre-line; }
 .album-count { color: var(--accent); font-size: 12px; font-weight: bold; margin-top: auto; opacity: 0.8; }
 
 /* 特殊：全部歌曲卡片 */
@@ -94,18 +94,17 @@ body.modal-open {
 .songs-modal {
   display: none; position: fixed; inset: 0;
   background-color: rgba(10, 10, 10, 0.95); z-index: 200;
-  overflow: hidden; /* 改成 hidden！滚动交给内部 */
+  overflow: hidden;
 }
 .songs-modal.is-open { display: block; animation: fadeIn 0.3s ease both; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* 新增：真正的滚动容器 */
 .modal-scroll {
   position: absolute;
   top: 80px; left: 40px; right: 40px; bottom: 70px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-right: 10px; /* 给滚动条留空间 */
+  padding-right: 10px;
 }
 
 .close-modal {
@@ -167,19 +166,26 @@ body.modal-open {
 
 /* 悬停滚动专用容器 */
 .marquee-container {
-  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; width: 100%;
+  overflow: hidden; white-space: nowrap; width: 100%;
 }
 .marquee-text { display: inline-block; }
+
+/* ✅ 修改后的跑马灯：用 var(--anim-name) 让每个元素可以指定自己的关键帧 */
 .song-card:hover .marquee-container .marquee-text.is-overflowing,
 .song-card:focus-visible .marquee-container .marquee-text.is-overflowing {
-  animation: marquee var(--scroll-duration, 8s) linear infinite alternate;
-}
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(var(--scroll-distance, 0)); }
+  animation: var(--anim-name, marquee) var(--total-duration, 8s) linear infinite;
 }
 
-.song-title {white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; font-weight: bold; color: #fff; margin: 0; }
+/* 默认关键帧（兜底） */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  33% { transform: translateX(var(--scroll-distance, 0)); }
+  50% { transform: translateX(var(--scroll-distance, 0)); }
+  83% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+
+.song-title {font-size: 15px; font-weight: bold; color: #fff; margin: 0; }
 .song-artist { font-size: 12px; color: #aaa; margin: 2px 0 0; }
 .song-notes { font-size: 11px; color: #777; margin: 4px 0 0; font-style: italic; }
 
@@ -224,7 +230,7 @@ body.modal-open {
 /* ========== 歌词弹窗 ========== */
 .lyrics-modal {
   display: none; position: fixed; inset: 0; background-color: rgba(10, 10, 10, 0.95); z-index: 400;
-  overflow: hidden; /* 同样改成 hidden */
+  overflow: hidden;
 }
 .lyrics-modal.is-open { display: block; animation: fadeIn 0.3s ease both; }
 .lyrics-modal .modal-scroll {
@@ -257,7 +263,6 @@ body.modal-open {
   .album-cover { margin-bottom: 10px; }
   .album-name { font-size: 15px; }
   
-  /* 弹窗移动端适配 */
   .modal-scroll { left: 20px; right: 20px; top: 80px; bottom: 130px; }
   .close-modal { right: 20px; }
   .global-player { padding: 10px 20px; gap: 10px; flex-wrap: wrap; }
@@ -272,3 +277,42 @@ body.modal-open {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ========== 播放器封面 & 右键菜单 & 大图 ========== */
+.player-cover-wrap {
+  width: 44px; height: 44px; border-radius: 8px; overflow: hidden;
+  flex-shrink: 0; background: rgba(255,255,255,0.1); cursor: context-menu;
+}
+.player-cover-img { width: 100%; height: 100%; object-fit: cover; }
+
+.context-menu {
+  position: fixed; background: var(--panel); border: 1px solid var(--accent);
+  border-radius: 8px; padding: 5px 0; z-index: 9999; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+.context-item {
+  padding: 8px 20px; font-size: 14px; color: #fff; cursor: pointer; transition: background 0.2s;
+}
+.context-item:hover { background: rgba(var(--accent-rgb), 0.2); color: var(--accent); }
+
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 10000;
+  display: flex; align-items: center; justify-content: center; cursor: zoom-out;
+  backdrop-filter: blur(15px);
+}
+.lightbox img {
+  max-width: 90vw; max-height: 90vh; object-fit: contain;
+  border-radius: 15px; box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.3);
+  animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ========== 不喜欢按钮 ========== */
+.song-card.disliked { opacity: 0.4; filter: grayscale(1); }
+.dislike-btn {
+  position: absolute; right: 55px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 18px;
+  opacity: 0.3; transition: all 0.2s; z-index: 5;
+}
+.song-card:hover .dislike-btn { opacity: 1; }
+.dislike-btn:hover { transform: translateY(-50%) scale(1.2); }

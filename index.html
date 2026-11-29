@@ -72,6 +72,10 @@
             <div class="term-info"><span class="term-label">> 访客记录 (VISITORS)</span><span class="term-subtext">自2026.10.31数据统计上线始</span></div>
             <img class="moe-counter-img" src="https://count.moeyy.cn/@xxxuan-archive" alt="visitors" loading="lazy" onerror="this.style.display='none'" />
           </div>
+          <div class="terminal-row">
+            <div class="term-info"><span class="term-label">> 更新日志 (CHANGELOG)</span></div>
+            <button id="open-changelog" class="retry-btn" type="button" style="padding: 8px 16px;">查看日志</button>
+          </div>
         </div>
       </div>
     </div>
@@ -130,6 +134,19 @@
     </div>
     <div class="modal-scroll-body">
       <div class="essay-content" id="essay-list-container"><p class="essay-empty">正在加载随笔...</p></div>
+    </div>
+  </div>
+
+  <!-- ========== 更新日志弹窗 ========== -->
+  <div id="changelog-modal" class="essay-modal" role="dialog" aria-modal="true" aria-labelledby="changelog-title" aria-hidden="true">
+    <div class="essay-header">
+      <h2 id="changelog-title">更新日志 - Update Log</h2>
+      <button id="close-changelog" class="close-btn" type="button" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-scroll-body">
+      <div class="essay-content essay-content--narrow" id="changelog-container">
+        <p class="essay-empty">正在获取日志...</p>
+      </div>
     </div>
   </div>
 

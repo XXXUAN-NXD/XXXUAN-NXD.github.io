@@ -208,6 +208,70 @@
   loadConfig();
 
   /* ============================================================
+     六·五、更新日志模块
+     ============================================================ */
+  const changelogModal = document.getElementById('changelog-modal');
+  let changelogLoaded = false;
+
+  async function loadChangelog() {
+    const container = document.getElementById('changelog-container');
+    try {
+      if (location.protocol === 'file:') throw new Error('请用 Live Server 或部署到线上。');
+      const data = await fetchJson('changelog.json');
+      container.replaceChildren();
+
+      if (!Array.isArray(data) || data.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'essay-empty';
+        p.textContent = '暂无日志。';
+        container.appendChild(p);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      data.forEach((log) => {
+        if (!log || typeof log !== 'object') return;
+
+        const row = document.createElement('div');
+        row.className = 'terminal-row'; // 复用终端监控的虚线样式
+        row.style.flexDirection = 'column';
+        row.style.alignItems = 'flex-start';
+
+        const ver = document.createElement('h3');
+        ver.style.cssText = 'color: var(--accent); margin: 0 0 10px; font-size: 20px;';
+        setText(ver, `${log.version || '未知版本'} (${log.date || '未知日期'})`);
+
+        const list = document.createElement('ul');
+        list.style.cssText = 'color: #fff; margin: 0; padding-left: 20px; line-height: 1.8; font-size: 15px;';
+        if (Array.isArray(log.items)) {
+          log.items.forEach((item) => {
+            const li = document.createElement('li');
+            setText(li, String(item));
+            list.appendChild(li);
+          });
+        }
+
+        row.append(ver, list);
+        frag.appendChild(row);
+      });
+
+      container.appendChild(frag);
+    } catch (err) {
+      console.error('加载更新日志失败：', err);
+      renderError(container, `加载日志失败：${err.message}`, loadChangelog);
+    }
+  }
+
+  const openChangelogBtn = document.getElementById('open-changelog');
+  if (openChangelogBtn && changelogModal) {
+    openChangelogBtn.addEventListener('click', (e) => {
+      modalManager.open(changelogModal, { trigger: e.currentTarget });
+      if (!changelogLoaded) { changelogLoaded = true; loadChangelog(); }
+    });
+    document.getElementById('close-changelog').addEventListener('click', () => modalManager.close(changelogModal));
+  }
+
+  /* ============================================================
      七、自我介绍模块
      ============================================================ */
   const introModal = document.getElementById('intro-modal');
@@ -230,6 +294,18 @@
         loadIntro();
       });
     }
+  }
+
+  /* ============================================================
+     七·五、字数统计工具
+     ============================================================ */
+  function getWordCount(html) {
+    if (!html) return 0;
+    // 去掉 HTML 标签，保留换行符
+    let text = html.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
+    // 去掉所有空白符、标点和特殊字符（不算标点符号）
+    text = text.replace(/[\s\n\r\t，。！？、,.!?;；：“”"'‘’（）()《》「」]/g, '');
+    return text.length;
   }
 
   /* ============================================================
@@ -272,9 +348,13 @@
       setText(h3, title);
 
       const chapterCount = Array.isArray(work.chapters) ? work.chapters.length : 0;
+      let totalCount = 0;
+      if (Array.isArray(work.chapters)) {
+        work.chapters.forEach(ch => { totalCount += getWordCount(ch.content); });
+      }
       const span = document.createElement('span');
       span.className = 'essay-date';
-      setText(span, `共 ${chapterCount} 个章节`);
+      setText(span, `共 ${chapterCount} 个章节 · ${totalCount} 字`);
 
       const p = document.createElement('p');
       setText(p, work.summary || '');
@@ -340,7 +420,8 @@
 
         const date = document.createElement('span');
         date.className = 'essay-date';
-        setText(date, chapter.date || '');
+        const chapterCount = getWordCount(chapter.content);
+        setText(date, `${chapter.date || ''}${chapter.date ? ' · ' : ''}${chapterCount} 字`);
 
         card.append(h3, date);
         card.addEventListener('click', () => openWorkDetail(chapter, work.title, card));
@@ -361,10 +442,11 @@
   }
 
   function openWorkDetail(chapter, workTitle, triggerEl) {
+    const wordCount = getWordCount(chapter.content);
     setText(document.getElementById('detail-title'), chapter.title || '无标题');
     setText(
       document.getElementById('detail-date'),
-      `${chapter.date || ''} | 所属作品：${workTitle}`
+      `${chapter.date || ''} | 所属作品：${workTitle} · ${wordCount} 字`
     );
     setSanitizedHtml(document.getElementById('detail-body'), chapter.content || '');
 
@@ -386,8 +468,12 @@
     const essay = essaysData[index];
     if (!essay) return;
 
+    const count = getWordCount(essay.content);
     setText(document.getElementById('detail-title'), essay.title || '无标题');
-    setText(document.getElementById('detail-date'), essay.date || '');
+    setText(
+      document.getElementById('detail-date'),
+      `${essay.date || ''}${essay.date ? ' · ' : ''}${count} 字`
+    );
     setSanitizedHtml(document.getElementById('detail-body'), essay.content || '');
 
     modalManager.open(detailView, {
@@ -421,9 +507,10 @@
       const h3 = document.createElement('h3');
       setText(h3, title);
 
+      const count = getWordCount(essay.content);
       const date = document.createElement('span');
       date.className = 'essay-date';
-      setText(date, essay.date || '');
+      setText(date, `${essay.date || ''}${essay.date ? ' · ' : ''}${count} 字`);
 
       const p = document.createElement('p');
       setText(p, essay.summary || '');

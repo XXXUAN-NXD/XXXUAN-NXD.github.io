@@ -34,7 +34,6 @@
   const mainPlayBtn = document.getElementById('main-play-btn');
   const playModeBtn = document.getElementById('play-mode-btn');
   const lyricBtn = document.getElementById('lyric-btn');
-  // 👇 新增：上一首 / 下一首按钮
   const prevBtn = document.getElementById('prev-btn');
   const nextBtn = document.getElementById('next-btn');
 
@@ -45,6 +44,14 @@
   const timeDisplay = document.getElementById('time-display');
 
   const audio = document.getElementById('global-audio');
+
+  // 👇 新增：底部播放器封面 & 右键菜单 & 大图相关 DOM
+  const playerCover = document.getElementById('player-cover');
+  const playerCoverWrap = document.getElementById('player-cover-wrap');
+  const contextMenu = document.getElementById('cover-context-menu');
+  const viewCoverBtn = document.getElementById('view-cover-btn');
+  const coverLightbox = document.getElementById('cover-lightbox');
+  const coverLightboxImg = document.getElementById('cover-lightbox-img');
 
   /* ================= 3. ModalManager ================= */
   const pageRegions = [
@@ -66,6 +73,13 @@
     if (!isNaN(savedMode)) playMode = Math.min(2, Math.max(0, savedMode));
   } catch {}
 
+  // 👇 新增：不喜欢（拉黑）列表
+  let dislikedSongs = new Set();
+  try {
+    const savedDislikes = JSON.parse(localStorage.getItem('disliked_songs') || '[]');
+    if (Array.isArray(savedDislikes)) dislikedSongs = new Set(savedDislikes);
+  } catch {}
+
   /* ================= 5. 工具 ================= */
   function formatTime(seconds) {
     if (isNaN(seconds) || seconds < 0) return '00:00';
@@ -75,17 +89,42 @@
   }
 
   function checkOverflow(el) {
-    if (!el) return;
-    const container = el.parentElement; // .marquee-container
-    if (!container) return;
+    if (!el) return 0;
+    const container = el.parentElement; 
+    if (!container) return 0;
     if (el.scrollWidth > container.clientWidth) {
       el.classList.add('is-overflowing');
       const distance = el.scrollWidth - container.clientWidth;
       el.style.setProperty('--scroll-distance', `-${distance}px`);
-      el.style.setProperty('--scroll-duration', `${Math.max(3, distance / 30)}s`);
+      return distance;
     } else {
       el.classList.remove('is-overflowing');
+      return 0;
     }
+  }
+
+  /* ========== 动态关键帧注入 ========== */
+  let dynamicStyleEl = null;
+  const injectedKeyframes = new Set();
+
+  function injectDynamicKeyframes(name, p1, p2, p3) {
+    if (!dynamicStyleEl) {
+      dynamicStyleEl = document.createElement('style');
+      document.head.appendChild(dynamicStyleEl);
+    }
+    if (injectedKeyframes.has(name)) return;
+    
+    const rule = `
+      @keyframes ${name} {
+        0% { transform: translateX(0); }
+        ${p1}% { transform: translateX(var(--scroll-distance, 0)); }
+        ${p2}% { transform: translateX(var(--scroll-distance, 0)); }
+        ${p3}% { transform: translateX(0); }
+        100% { transform: translateX(0); }
+      }
+    `;
+    dynamicStyleEl.appendChild(document.createTextNode(rule));
+    injectedKeyframes.add(name);
   }
 
   function makeCoverPlaceholder() {
@@ -116,12 +155,40 @@
     }
   }
 
+  // 👇 修改：updatePlayerInfo 增加封面更新逻辑
   function updatePlayerInfo(song) {
     setText(playerTitle, song.title || '未知曲目');
     setText(playerArtist, song.artist || '未知曲师');
+    
+    // 更新底部播放器封面
+    const safeCover = (song.cover && normalizeUrl(song.cover)) 
+      || (currentAlbum && currentAlbum.album_cover && normalizeUrl(currentAlbum.album_cover)) 
+      || 'music/Musical-XXXUAN.webp';
+    if (playerCover) playerCover.src = safeCover;
+    
     requestAnimationFrame(() => {
-      checkOverflow(playerTitle);
-      checkOverflow(playerArtist);
+      const titleDist = checkOverflow(playerTitle);
+      const artistDist = checkOverflow(playerArtist);
+      const maxDist = Math.max(titleDist, artistDist);
+      
+      if (maxDist > 0) {
+        const scrollTime = Math.max(3, maxDist / 40);
+        const totalTime = scrollTime * 2 + 2;
+        const p1 = (scrollTime / totalTime) * 100;
+        const p2 = ((scrollTime + 1) / totalTime) * 100;
+        const p3 = ((scrollTime * 2 + 1) / totalTime) * 100;
+        
+        const animationName = 'marquee-player';
+        injectDynamicKeyframes(animationName, p1.toFixed(2), p2.toFixed(2), p3.toFixed(2));
+
+        const applyTime = (el) => {
+          el.style.setProperty('--total-duration', `${totalTime}s`);
+          el.style.setProperty('--anim-name', animationName);
+        };
+        
+        if (titleDist > 0) applyTime(playerTitle);
+        if (artistDist > 0) applyTime(playerArtist);
+      }
     });
   }
 
@@ -259,6 +326,14 @@
   /* ================= 9. 渲染歌曲 ================= */
   function renderSongs(songList) {
     songsContainer.replaceChildren();
+    
+    // ✅ 修复：每次渲染前清空旧的关键帧缓存
+    if (dynamicStyleEl) {
+      dynamicStyleEl.remove();
+      dynamicStyleEl = null;
+    }
+    injectedKeyframes.clear();
+
     currentPlaylist = Array.isArray(songList) ? songList.slice() : [];
 
     if (currentPlaylist.length === 0) {
@@ -328,6 +403,20 @@
 
       songCard.appendChild(info);
 
+      // 👇 新增：不喜欢按钮
+      const dislikeBtn = document.createElement('button');
+      dislikeBtn.className = 'dislike-btn';
+      dislikeBtn.textContent = '👎';
+      dislikeBtn.title = '不喜欢（跳过）';
+      if (dislikedSongs.has(song.src)) {
+        songCard.classList.add('disliked');
+      }
+      dislikeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDislike(song, songCard);
+      });
+      songCard.appendChild(dislikeBtn);
+
       const playIcon = document.createElement('div');
       playIcon.className = 'play-icon';
       playIcon.textContent = '▶';
@@ -349,8 +438,41 @@
     syncPlayState();
 
     requestAnimationFrame(() => {
-      songsContainer.querySelectorAll('.marquee-text').forEach(checkOverflow);
+      const songCards = songsContainer.querySelectorAll('.song-card');
+      songCards.forEach((card, index) => {
+        const marquees = card.querySelectorAll('.marquee-text');
+        let maxDistance = 0;
+        
+        marquees.forEach(el => {
+          const d = checkOverflow(el);
+          if (d > maxDistance) maxDistance = d;
+        });
+
+        if (maxDistance > 0) {
+          const scrollTime = Math.max(3, maxDistance / 40); 
+          const totalTime = scrollTime * 2 + 2; 
+          
+          const p1 = (scrollTime / totalTime) * 100;
+          const p2 = ((scrollTime + 1) / totalTime) * 100;
+          const p3 = ((scrollTime * 2 + 1) / totalTime) * 100;
+          
+          const animationName = `marquee-card-${index}`;
+          injectDynamicKeyframes(animationName, p1.toFixed(2), p2.toFixed(2), p3.toFixed(2));
+
+          marquees.forEach(el => {
+            if (el.classList.contains('is-overflowing')) {
+              el.style.setProperty('--total-duration', `${totalTime}s`);
+              el.style.setProperty('--anim-name', animationName);
+            }
+          });
+        }
+      });
     });
+
+    // 👇 新增：如果当前有歌在播，顺手把底部播放器的动画也重注入一下
+    if (currentSongObj) {
+      updatePlayerInfo(currentSongObj);
+    }
   }
 
   /* ================= 10. 搜索（防抖） ================= */
@@ -378,8 +500,24 @@
   });
 
   /* ================= 11. 播放逻辑 ================= */
+  // 👇 新增：不喜欢切换函数
+  function toggleDislike(song, card) {
+    if (dislikedSongs.has(song.src)) {
+      dislikedSongs.delete(song.src);
+      card.classList.remove('disliked');
+    } else {
+      dislikedSongs.add(song.src);
+      card.classList.add('disliked');
+      if (currentSongObj && currentSongObj.src === song.src) {
+        playNext();
+      }
+    }
+    try { localStorage.setItem('disliked_songs', JSON.stringify([...dislikedSongs])); } catch {}
+  }
+
   function togglePlay(song) {
     if (!song || !song.src) return;
+    if (dislikedSongs.has(song.src)) return; // 👈 拦截拉黑歌曲
 
     if (currentSongObj && currentSongObj.src === song.src) {
       if (audio.paused) {
@@ -404,56 +542,56 @@
     audio.play().catch(handlePlayError);
   }
 
-  // 👇 新增：下一首逻辑
   function playNext() {
     if (currentPlaylist.length === 0) return;
     const currentIndex = currentSongObj ? currentPlaylist.findIndex(s => s && s.src === currentSongObj.src) : -1;
-    let nextIndex;
+    let nextIndex = currentIndex;
+    let safety = 0;
 
-    if (playMode === 0 || playMode === 1) {
-      // 顺序播放 / 单曲循环：手动下一首都走列表顺序
-      nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % currentPlaylist.length;
-    } else {
-      // 随机播放：随机选一首，不和当前重复
-      if (currentPlaylist.length === 1) {
-        nextIndex = 0;
+    do {
+      if (playMode === 0 || playMode === 1) {
+        nextIndex = nextIndex === -1 ? 0 : (nextIndex + 1) % currentPlaylist.length;
       } else {
-        let safety = 0;
-        do {
-          nextIndex = Math.floor(Math.random() * currentPlaylist.length);
-          safety++;
-        } while (nextIndex === currentIndex && safety < 50);
+        nextIndex = Math.floor(Math.random() * currentPlaylist.length);
       }
-    }
+      safety++;
+    } while (
+      (dislikedSongs.has(currentPlaylist[nextIndex]?.src) || nextIndex === currentIndex) 
+      && safety < currentPlaylist.length * 2
+    );
 
     const nextSong = currentPlaylist[nextIndex];
-    if (nextSong) playSong(nextSong);
+    if (nextSong && !dislikedSongs.has(nextSong.src)) playSong(nextSong);
+    else if (safety >= currentPlaylist.length * 2) {
+      console.warn("全被拉黑了，停止播放");
+      audio.pause();
+    }
   }
 
-  // 👇 新增：上一首逻辑
   function playPrev() {
     if (currentPlaylist.length === 0) return;
     const currentIndex = currentSongObj ? currentPlaylist.findIndex(s => s && s.src === currentSongObj.src) : -1;
-    let prevIndex;
+    let prevIndex = currentIndex;
+    let safety = 0;
 
-    if (playMode === 0 || playMode === 1) {
-      // 顺序播放 / 单曲循环：手动上一首都走列表倒序
-      prevIndex = currentIndex === -1 ? 0 : (currentIndex - 1 + currentPlaylist.length) % currentPlaylist.length;
-    } else {
-      // 随机播放：随机选一首，不和当前重复
-      if (currentPlaylist.length === 1) {
-        prevIndex = 0;
+    do {
+      if (playMode === 0 || playMode === 1) {
+        prevIndex = prevIndex === -1 ? 0 : (prevIndex - 1 + currentPlaylist.length) % currentPlaylist.length;
       } else {
-        let safety = 0;
-        do {
-          prevIndex = Math.floor(Math.random() * currentPlaylist.length);
-          safety++;
-        } while (prevIndex === currentIndex && safety < 50);
+        prevIndex = Math.floor(Math.random() * currentPlaylist.length);
       }
-    }
+      safety++;
+    } while (
+      (dislikedSongs.has(currentPlaylist[prevIndex]?.src) || prevIndex === currentIndex) 
+      && safety < currentPlaylist.length * 2
+    );
 
     const prevSong = currentPlaylist[prevIndex];
-    if (prevSong) playSong(prevSong);
+    if (prevSong && !dislikedSongs.has(prevSong.src)) playSong(prevSong);
+    else if (safety >= currentPlaylist.length * 2) {
+      console.warn("全被拉黑了，停止播放");
+      audio.pause();
+    }
   }
 
   /* ================= 12. 播放模式 ================= */
@@ -465,18 +603,15 @@
     try { localStorage.setItem('music-play-mode', playMode); } catch {}
   });
 
-  // 👇 修改：ended 事件复用 playNext，单曲循环自然播完仍重播
   audio.addEventListener('ended', () => {
     if (currentPlaylist.length === 0 || !currentSongObj) return;
 
-    // 单曲循环：自然播完重头再来；手动切歌已在 playNext/playPrev 中跳出
     if (playMode === 1) {
       audio.currentTime = 0;
       audio.play().catch(handlePlayError);
       return;
     }
 
-    // 列表循环 / 随机：自动下一首
     playNext();
   });
 
@@ -490,7 +625,6 @@
     }
   });
 
-  // 👇 新增：上一首 / 下一首按钮点击事件
   nextBtn.addEventListener('click', () => {
     if (!currentSongObj && currentPlaylist.length > 0) {
       playSong(currentPlaylist[0]);
@@ -530,6 +664,7 @@
     timeDisplay.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
   });
 
+  // ✅ 修复：getBoundingClientFragment → getBoundingClientRect
   playerProgress.addEventListener('click', (e) => {
     if (!audio.duration) return;
     const rect = playerProgress.getBoundingClientRect();
@@ -551,9 +686,8 @@
   closeSongsBtn.addEventListener('click', () => modalManager.close(songsModal));
   closeLyricsBtn.addEventListener('click', () => modalManager.close(lyricsModal));
 
-  /* ================= 16. 全局 keydown（Esc / Tab / 左右键切歌） ================= */
+  /* ================= 16. 全局 keydown ================= */
   document.addEventListener('keydown', (e) => {
-    // 👇 新增：左右键切歌（在输入框里打字时不触发）
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       const tag = e.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -594,6 +728,33 @@
   window.addEventListener('resize', () => {
     document.querySelectorAll('.marquee-text').forEach(checkOverflow);
   });
+
+  /* ================= 19. 右键菜单 & 大图查看 ================= */
+  if (playerCoverWrap) {
+    playerCoverWrap.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      contextMenu.style.left = `${e.clientX}px`;
+      contextMenu.style.top = `${e.clientY}px`;
+      contextMenu.hidden = false;
+    });
+  }
+
+  document.addEventListener('click', () => {
+    if (contextMenu) contextMenu.hidden = true;
+  });
+
+  if (viewCoverBtn) {
+    viewCoverBtn.addEventListener('click', () => {
+      coverLightboxImg.src = playerCover.src;
+      coverLightbox.hidden = false;
+    });
+  }
+
+  if (coverLightbox) {
+    coverLightbox.addEventListener('click', () => {
+      coverLightbox.hidden = true;
+    });
+  }
 
   /* ================= 启动 ================= */
   loadMusic();
