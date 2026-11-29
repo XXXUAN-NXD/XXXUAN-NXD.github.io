@@ -573,8 +573,8 @@
     }
     if (e.key === 'Escape') {
       modalManager.closeTop?.();
-      if (coverLightbox?.classList.contains('show')) coverLightbox.classList.remove('show');
-      if (contextMenu) contextMenu.classList.remove('show');
+      // 👇 这里不需要再手动移除大图的 class 了，因为 modalManager 会栈式管理
+      return;
     }
   });
 
@@ -610,14 +610,16 @@
     e.preventDefault();
     e.stopPropagation();
     contextMenu?.classList.remove('show');
-    if (coverLightbox && coverLightboxImg && playerCover?.src) {
+    if (coverLightboxImg && playerCover?.src) {
       coverLightboxImg.src = playerCover.src;
-      coverLightboxImg.alt = '封面大图';
-      coverLightbox.classList.add('show');
+      // 👇 直接交给 ModalManager 接管！自动处理焦点和背景锁定
+      modalManager.open(coverLightbox, { trigger: playerCoverWrap });
     }
   });
 
-  coverLightbox?.addEventListener('click', () => coverLightbox.classList.remove('show'));
+  coverLightbox?.addEventListener('click', () => {
+    modalManager.close(coverLightbox);
+  });
 
   /* ================= 启动 ================= */
   loadMusic();

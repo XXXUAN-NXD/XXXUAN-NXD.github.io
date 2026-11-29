@@ -73,14 +73,14 @@
 
   <audio id="global-audio" preload="none"></audio>
 
-  <!-- 右键菜单 -->
+  <!-- 右键菜单（保持不变） -->
   <div id="cover-context-menu" class="context-menu" hidden>
     <div class="context-item" id="view-cover-btn">🔍 查看封面</div>
   </div>
 
-  <!-- 封面大图 Lightbox -->
-  <div id="cover-lightbox" class="lightbox">
-    <img id="cover-lightbox-img" src="" alt="">
+  <!-- 封面大图 Lightbox（改造版） -->
+  <div id="cover-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <img id="cover-lightbox-img" src="" alt="封面大图">
   </div>
 
   <script src="common.js"></script>
