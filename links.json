@@ -11,7 +11,12 @@
   },
   {
     "name": "MukdenCraft",
-    "url": "mc.mukdencraft.top/",
+    "url": "https://mukdencraft.top/mc/",
     "desc": "处取意奉天旧城的Minecraft工坊，供生存、营造与闲游。"
+  },
+  {
+    "name": "NB-TTS Studio",
+    "url": "https://api.lsfstudio.top:65535/nbtts/webui",
+    "desc": "牛逼的中文语音合成。由张子安δ主导，张子安δ和07搭建。彭罗斯阶梯和一代目的力作。"
   }
 ]
