@@ -927,82 +927,78 @@
    }
  }
 
- /* ========== 友链分类快捷导航 ========== */
- .links-nav {
-   display: flex;
-   gap: 10px;
-   overflow-x: auto;
-   padding-bottom: 15px;
-   position: sticky;
-   top: -10px;
-   /* 刚好卡在弹窗顶部 */
-   background: rgba(10, 10, 10, 0.9);
-   z-index: 10;
-   backdrop-filter: blur(10px);
-   -webkit-backdrop-filter: blur(10px);
-   scrollbar-width: none;
-   /* 隐藏滚动条 */
- }
+ /* ========== 友情链接弹窗专属布局 ========== */
+/* 让整个弹窗主体变成纵向 Flex 布局，禁止整体滚动 */
+#links-modal .modal-scroll-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 让滚动发生在内部，而不是整个 body */
+  height: calc(100vh - 150px); /* 减去 header 的高度 */
+  padding-bottom: 20px; /* 底部留白 */
+}
 
- .links-nav::-webkit-scrollbar {
-   display: none;
- }
+/* ========== 友链分类快捷导航 ========== */
+.links-nav {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0 15px 0;
+  flex-shrink: 0; /* 保证导航栏在 flex 布局中绝不会被压缩 */
+  scrollbar-width: none; /* 隐藏滚动条 */
+}
+.links-nav::-webkit-scrollbar { display: none; }
 
- .links-nav-btn {
-   padding: 8px 16px;
-   border-radius: 20px;
-   background: rgba(255, 255, 255, 0.05);
-   color: var(--accent);
-   border: 1px solid rgba(var(--accent-rgb), 0.4);
-   cursor: pointer;
-   white-space: nowrap;
-   font-size: 14px;
-   font-weight: bold;
-   transition: all 0.3s ease;
- }
+.links-nav-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+.links-nav-btn:hover {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
+}
 
- .links-nav-btn:hover {
-   background: var(--accent);
-   color: #000;
-   box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
- }
+/* ========== 友链列表滚动区 ========== */
+.essay-content--links {
+  flex: 1; /* 占据剩下的所有空间 */
+  overflow-y: auto; /* 只有这里会滚动 */
+  padding-right: 10px; /* 给滚动条留空间 */
+  /* 注意：去掉了原来的 overflow 限制，让卡片自然排列 */
+}
 
- /* ========== 分类标题（带虚线分割） ========== */
- .link-group {
-   /* 这个非常关键！防止锚点跳转时，标题被吸顶的导航栏挡住 */
-   scroll-margin-top: 70px;
- }
+/* ========== 分类标题（两边带线的分割线效果） ========== */
+.link-category-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 30px 0 20px;
+  letter-spacing: 2px;
+}
 
- /* ========== 分类标题（两边带线的分割线效果） ========== */
- .link-category-title {
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   color: #fff;
-   font-size: 18px;
-   font-weight: bold;
-   margin: 35px 0 25px;
-   letter-spacing: 2px;
- }
+.link-category-title::before,
+.link-category-title::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px dashed rgba(var(--accent-rgb), 0.4); 
+}
+.link-category-title::before { margin-right: 15px; }
+.link-category-title::after { margin-left: 15px; }
 
- /* 左侧的线 */
- .link-category-title::before {
-   content: "";
-   flex: 1;
-   /* 使用你喜欢的虚线，颜色略微透明一点显得高级 */
-   border-bottom: 1px dashed rgba(var(--accent-rgb), 0.4);
-   margin-right: 15px;
- }
+/* 第一个分类的顶部边距稍微小一点 */
+.link-group:first-child .link-category-title { margin-top: 5px; }
 
- /* 右侧的线 */
- .link-category-title::after {
-   content: "";
-   flex: 1;
-   border-bottom: 1px dashed rgba(var(--accent-rgb), 0.4);
-   margin-left: 15px;
- }
-
- /* 第一个分类的顶部边距稍微小一点 */
- .link-group:first-child .link-category-title {
-   margin-top: 15px;
- }
+/* 锚点跳转时的留白 */
+.link-group {
+  scroll-margin-top: 10px; 
+}
