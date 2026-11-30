@@ -207,7 +207,7 @@
   }
   loadConfig();
 
-    // 每次进入页面，静默请求一次统计接口，防止因为没有点开弹窗而漏统计
+  // 每次进入页面，静默请求一次统计接口，防止因为没有点开弹窗而漏统计
   const silentCounter = new Image();
   silentCounter.src = 'https://count.moeyy.cn/@xxxuan-archive';
 
@@ -564,6 +564,9 @@
       const data = await fetchJson('links.json');
       linksContainer.replaceChildren();
 
+      const navContainer = document.getElementById('links-nav');
+      if (navContainer) navContainer.replaceChildren();
+
       if (!Array.isArray(data) || data.length === 0) {
         const p = document.createElement('p');
         p.className = 'essay-empty';
@@ -574,36 +577,71 @@
 
       const frag = document.createDocumentFragment();
 
-      data.forEach((link) => {
-        if (!link || typeof link !== 'object') return;
-        const safeUrl = normalizeUrl(link.url);
-        if (!safeUrl) return;
+      data.forEach((group, index) => {
+        if (!group || !Array.isArray(group.links)) return;
 
-        const a = document.createElement('a');
-        a.href = safeUrl;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.className = 'friend-link';
+        const categoryId = `link-group-${index}`;
 
-        const infoDiv = document.createElement('div');
-        infoDiv.className = 'friend-info';
+        // 1. 生成顶部的快捷跳转按钮
+        if (navContainer) {
+          const btn = document.createElement('button');
+          btn.className = 'links-nav-btn';
+          btn.textContent = group.category || '未命名分类';
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(categoryId);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+          navContainer.appendChild(btn);
+        }
 
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'friend-name';
-        nameSpan.textContent = link.name || '未命名站点';
+        // 2. 生成分类区块
+        const groupWrap = document.createElement('div');
+        groupWrap.className = 'link-group';
+        groupWrap.id = categoryId;
 
-        const urlSpan = document.createElement('span');
-        urlSpan.className = 'friend-url';
-        urlSpan.textContent = safeUrl;
+        // 分类标题（自带下划线）
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'link-category-title';
+        titleEl.textContent = group.category || '未命名分类';
+        groupWrap.appendChild(titleEl);
 
-        infoDiv.append(nameSpan, urlSpan);
+        // 遍历该分类下的友链
+        group.links.forEach((link) => {
+          if (!link || typeof link !== 'object') return;
+          const safeUrl = normalizeUrl(link.url);
+          if (!safeUrl) return;
 
-        const descSpan = document.createElement('span');
-        descSpan.className = 'friend-desc';
-        descSpan.textContent = link.desc ? `${link.desc} →` : '访问 →';
+          const a = document.createElement('a');
+          a.href = safeUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'friend-link';
+          a.style.marginBottom = '15px'; // 让卡片之间有间距
 
-        a.append(infoDiv, descSpan);
-        frag.appendChild(a);
+          const infoDiv = document.createElement('div');
+          infoDiv.className = 'friend-info';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'friend-name';
+          nameSpan.textContent = link.name || '未命名站点';
+
+          const urlSpan = document.createElement('span');
+          urlSpan.className = 'friend-url';
+          urlSpan.textContent = safeUrl;
+
+          infoDiv.append(nameSpan, urlSpan);
+
+          const descSpan = document.createElement('span');
+          descSpan.className = 'friend-desc';
+          descSpan.textContent = link.desc ? `${link.desc} →` : '访问 →';
+
+          a.append(infoDiv, descSpan);
+          groupWrap.appendChild(a);
+        });
+
+        frag.appendChild(groupWrap);
       });
 
       if (!frag.childNodes.length) {
@@ -624,7 +662,6 @@
       });
     }
   }
-
   /* ============================================================
      十一、UI 交互 + 懒加载接入
      ============================================================ */
@@ -687,7 +724,7 @@
   }
 
   let savedColor = null;
-  try { savedColor = localStorage.getItem('archive-theme-color'); } catch {}
+  try { savedColor = localStorage.getItem('archive-theme-color'); } catch { }
   const normalizedSaved = normalizeHex6(savedColor);
   if (normalizedSaved && hexToRgb(normalizedSaved)) {
     applyThemeColor(normalizedSaved);
@@ -697,7 +734,7 @@
   function handleColorChange(e) {
     const newColor = e.target.value;
     applyThemeColor(newColor);
-    try { localStorage.setItem('archive-theme-color', newColor); } catch {}
+    try { localStorage.setItem('archive-theme-color', newColor); } catch { }
   }
 
   colorPicker.addEventListener('input', handleColorChange);

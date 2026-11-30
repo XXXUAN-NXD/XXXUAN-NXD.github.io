@@ -1,22 +1,42 @@
 [
   {
-    "name": "Aerifox's Meadow",
-    "url": "http://symetro.net/",
-    "desc": "A space for imagination, creativity and endless possibilities. "
+    "category": "赛博小窝——在数字中留下自己的一方天地",
+    "links": [
+      {
+        "name": "Aerifox's Meadow",
+        "url": "http://symetro.net/",
+        "desc": "A space for imagination, creativity and endless possibilities. "
+      },
+      {
+        "name": "XEYcmd",
+        "url": "https://blog.xeycmd.ccwu.cc/",
+        "desc": "写代码，也写生活。在终端和二次元之间游走。"
+      },
+      {
+        "name": "Isfdc的小窝",
+        "url": "https://www.lsfstudio.top",
+        "desc": "本网站由张子安07和张子安δ赞助播出，你可以搁里边注册账号发文章，我忘宣传了。"
+      }
+    ]
   },
   {
-    "name": "XEYcmd",
-    "url": "https://blog.xeycmd.ccwu.cc/",
-    "desc": "写代码，也写生活。在终端和二次元之间游走。"
+    "category": "交流平台——通过网络寻觅珍稀的同好",
+    "links": [
+      {
+        "name": "MukdenCraft",
+        "url": "https://mukdencraft.top/mc/",
+        "desc": "处取意奉天旧城的Minecraft工坊，供生存、营造与闲游。"
+      }
+    ]
   },
   {
-    "name": "MukdenCraft",
-    "url": "https://mukdencraft.top/mc/",
-    "desc": "处取意奉天旧城的Minecraft工坊，供生存、营造与闲游。"
-  },
-  {
-    "name": "NB-TTS Studio",
-    "url": "https://api.lsfstudio.top:65535/nbtts/webui",
-    "desc": "牛逼的中文语音合成。由张子安δ主导，张子安δ和07搭建。彭罗斯阶梯和一代目的力作。"
+    "category": "实用工具——牛逼的实用向网站",
+    "links": [
+      {
+        "name": "NB-TTS Studio",
+        "url": "https://api.lsfstudio.top:65535/nbtts/webui",
+        "desc": "牛逼的中文语音合成。由张子安δ主导，张子安δ和07搭建。彭罗斯阶梯和一代目的力作。"
+      }
+    ]
   }
 ]
