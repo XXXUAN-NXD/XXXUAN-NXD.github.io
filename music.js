@@ -601,16 +601,44 @@
     }
   });
 
-  /* ================= 17. 返回 ================= */
-  $('back-to-home')?.addEventListener('click', (e) => {
-    e.preventDefault();
+   /* ================= 17. 返回分流 ================= */
+  // 抽离出原来的渐弱退出逻辑
+  function exitToHome() {
     const targetUrl = 'index.html';
     if (audio?.paused) { window.location.href = targetUrl; return; }
+    
     let vol = audio.volume;
     const fade = setInterval(() => {
-      if (vol > 0.05) { vol -= 0.05; audio.volume = vol; }
-      else { clearInterval(fade); audio.pause(); window.location.href = targetUrl; }
+      if (vol > 0.05) { 
+        vol -= 0.05; 
+        audio.volume = vol; 
+      } else { 
+        clearInterval(fade); 
+        audio.pause(); 
+        window.location.href = targetUrl; 
+      }
     }, 50);
+  }
+
+  // 点击顶部返回按钮：打开分流弹窗
+  $('back-to-home')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    modalManager.open(leaveModal);
+  });
+
+  // 关闭弹窗
+  closeLeaveBtn?.addEventListener('click', () => modalManager.close(leaveModal));
+
+  // 选择一：直接退出（中断音乐）
+  btnLeaveDirect?.addEventListener('click', () => {
+    modalManager.close(leaveModal);
+    exitToHome();
+  });
+
+  // 选择二：新标签页打开（不中断音乐）
+  btnLeaveNewTab?.addEventListener('click', () => {
+    modalManager.close(leaveModal);
+    window.open('index.html', '_blank');
   });
 
   /* ================= 18. resize ================= */

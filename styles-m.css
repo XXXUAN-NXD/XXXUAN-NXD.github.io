@@ -344,8 +344,8 @@ body.modal-open {
   filter: drop-shadow(0 0 4px rgba(255, 100, 100, 0.6)); /* 加一点发光的破碎感 */
 }
 
-/* 不喜欢卡片的全局灰化（让心碎图标保持鲜艳） */
-.song-card.disliked { opacity: 0.5; }
-.song-card.disliked .song-info { filter: grayscale(1); }
-.song-card.disliked .song-cover-thumb { filter: grayscale(1); }
-.song-card.disliked .dislike-btn { filter: grayscale(0); opacity: 1; }
+/* 不喜欢卡片的全局灰化（简单粗暴，统一变灰） */
+.song-card.disliked { 
+  opacity: 0.4; 
+  filter: grayscale(1); 
+}

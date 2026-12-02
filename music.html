@@ -73,6 +73,27 @@
 
   <audio id="global-audio" preload="none"></audio>
 
+    <!-- 离开音乐馆的分流弹窗 -->
+  <div id="leave-modal" class="essay-modal" role="dialog" aria-modal="true" aria-labelledby="leave-title" aria-hidden="true">
+    <div class="essay-header">
+      <div class="modal-title-group">
+        <h2 id="leave-title" class="modal-title">离开音乐馆？</h2>
+        <span class="modal-hint">🎵 当前音乐正在播放，您希望以何种方式返回档案馆？</span>
+      </div>
+      <button id="close-leave" class="close-btn" type="button" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-scroll-body" style="padding-top: 30px;">
+      <div class="essay-content essay-content--narrow" style="display: flex; gap: 20px; flex-direction: column;">
+        <button id="leave-new-tab" class="intro-btn" type="button" style="padding: 15px; font-size: 16px;">
+          🧷 新标签页打开档案馆（不中断音乐）
+        </button>
+        <button id="leave-direct" class="intro-btn" type="button" style="padding: 15px; font-size: 16px; border-color: #ff8a80; color: #ff8a80;">
+          🚪 直接退出音乐馆（渐弱并中断音乐）
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- 右键菜单（保持不变） -->
   <div id="cover-context-menu" class="context-menu" hidden>
     <div class="context-item" id="view-cover-btn">🔍 查看封面</div>
