@@ -10,15 +10,15 @@
     if (!container) return;
     container.innerHTML = `<p style="color:#ff6666;text-align:center;width:100%;">${msg}</p>`;
   });
-  const trapFocus = XXXUAN.trapFocus || (() => {});
+  const trapFocus = XXXUAN.trapFocus || (() => { });
   const ModalManager = XXXUAN.ModalManager || class {
     open(el) { el?.classList?.add('is-open'); }
     close(el) { el?.classList?.remove('is-open'); }
-    closeTop() {}
+    closeTop() { }
   };
   const hexToRgb = XXXUAN.hexToRgb || ((hex) => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result ? `${parseInt(result[1],16)}, ${parseInt(result[2],16)}, ${parseInt(result[3],16)}` : '0,255,204';
+    return result ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : '0,255,204';
   });
 
   /* ================= 1. 主题色同步 ================= */
@@ -68,6 +68,10 @@
   const viewCoverBtn = $('view-cover-btn');
   const coverLightbox = $('cover-lightbox');
   const coverLightboxImg = $('cover-lightbox-img');
+  const leaveModal = $('leave-modal');
+  const closeLeaveBtn = $('close-leave');
+  const btnLeaveNewTab = $('leave-new-tab');
+  const btnLeaveDirect = $('leave-direct');
 
   /* ================= 3. ModalManager ================= */
   const pageRegions = [
@@ -86,20 +90,20 @@
   try {
     const savedMode = parseInt(localStorage.getItem('music-play-mode'), 10);
     if (!isNaN(savedMode)) playMode = Math.min(2, Math.max(0, savedMode));
-  } catch {}
+  } catch { }
 
   let dislikedSongs = new Set();
   try {
     const saved = JSON.parse(localStorage.getItem('disliked_songs') || '[]');
     if (Array.isArray(saved)) dislikedSongs = new Set(saved);
-  } catch {}
+  } catch { }
 
   /* ================= 5. 工具 ================= */
   function formatTime(seconds) {
     if (isNaN(seconds) || seconds < 0) return '00:00';
     const m = Math.floor(seconds / 60);
     const s = Math.floor(seconds % 60);
-    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
   function checkOverflow(el) {
@@ -383,7 +387,7 @@
       } else {
         dislikeBtn.textContent = '🤍';
       }
-      
+
       dislikeBtn.addEventListener('click', (e) => {
         e.stopPropagation(); // 阻止触发播放
         toggleDislike(song, songCard, dislikeBtn);
@@ -465,9 +469,9 @@
       if (!kw) { renderSongs(currentAlbum.songs); return; }
       const filtered = (currentAlbum.songs || []).filter(song => {
         if (!song) return false;
-        return (song.title||'').toLowerCase().includes(kw) ||
-               (song.artist||'').toLowerCase().includes(kw) ||
-               (song.notes||'').toLowerCase().includes(kw);
+        return (song.title || '').toLowerCase().includes(kw) ||
+          (song.artist || '').toLowerCase().includes(kw) ||
+          (song.notes || '').toLowerCase().includes(kw);
       });
       renderSongs(filtered);
     }, 300);
@@ -485,7 +489,7 @@
       if (btn) { btn.textContent = '💔'; btn.classList.add('active'); }
       if (currentSongObj?.src === song.src) playNext();
     }
-    try { localStorage.setItem('disliked_songs', JSON.stringify([...dislikedSongs])); } catch {}
+    try { localStorage.setItem('disliked_songs', JSON.stringify([...dislikedSongs])); } catch { }
   }
 
   function togglePlay(song) {
@@ -540,7 +544,7 @@
   playModeBtn?.addEventListener('click', () => {
     playMode = (playMode + 1) % 3;
     updateModeUI();
-    try { localStorage.setItem('music-play-mode', playMode); } catch {}
+    try { localStorage.setItem('music-play-mode', playMode); } catch { }
   });
 
   audio?.addEventListener('ended', () => {
@@ -589,7 +593,7 @@
   /* ================= 16. 键盘 ================= */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
       e.preventDefault();
       e.key === 'ArrowLeft' ? playPrev() : playNext();
       return;
@@ -601,41 +605,45 @@
     }
   });
 
-   /* ================= 17. 返回分流 ================= */
-  // 抽离出原来的渐弱退出逻辑
+  /* ================= 17. 返回分流 ================= */
   function exitToHome() {
     const targetUrl = 'index.html';
     if (audio?.paused) { window.location.href = targetUrl; return; }
-    
+
     let vol = audio.volume;
     const fade = setInterval(() => {
-      if (vol > 0.05) { 
-        vol -= 0.05; 
-        audio.volume = vol; 
-      } else { 
-        clearInterval(fade); 
-        audio.pause(); 
-        window.location.href = targetUrl; 
+      if (vol > 0.05) {
+        vol -= 0.05;
+        audio.volume = vol;
+      } else {
+        clearInterval(fade);
+        audio.pause();
+        window.location.href = targetUrl;
       }
     }, 50);
   }
 
-  // 点击顶部返回按钮：打开分流弹窗
   $('back-to-home')?.addEventListener('click', (e) => {
     e.preventDefault();
+    
+    // 👇 核心判断：如果没有当前歌曲，或者音频是暂停状态（没在播）
+    if (!currentSongObj || audio?.paused) {
+      // 直接走原来的老路，不弹窗！
+      window.location.href = 'index.html';
+      return;
+    }
+
+    // 只有在真正“边听歌边想走”的时候，才弹窗分流
     modalManager.open(leaveModal);
   });
 
-  // 关闭弹窗
   closeLeaveBtn?.addEventListener('click', () => modalManager.close(leaveModal));
 
-  // 选择一：直接退出（中断音乐）
   btnLeaveDirect?.addEventListener('click', () => {
     modalManager.close(leaveModal);
     exitToHome();
   });
 
-  // 选择二：新标签页打开（不中断音乐）
   btnLeaveNewTab?.addEventListener('click', () => {
     modalManager.close(leaveModal);
     window.open('index.html', '_blank');
