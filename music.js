@@ -17,9 +17,28 @@
     closeTop() { }
   };
   const hexToRgb = XXXUAN.hexToRgb || ((hex) => {
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : '0,255,204';
+    const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return '0, 255, 204';
+    let h = m[1];
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    return `${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)}`;
   });
+
+  /* 轻量 toast：替代会阻塞线程的 alert，复用 noscript-warning 的视觉风格 */
+  let toastTimer = null;
+  function showToast(message) {
+    let el = document.getElementById('xxxuan-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'xxxuan-toast';
+      el.className = 'noscript-warning';
+      el.style.bottom = '120px';
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el?.remove(); toastTimer = null; }, 3000);
+  }
 
   /* ================= 1. 主题色同步 ================= */
   try {
@@ -64,6 +83,7 @@
 
   const playerCover = $('player-cover');
   const playerCoverWrap = $('player-cover-wrap');
+  const playerNotes = $('player-notes');
   const contextMenu = $('cover-context-menu');
   const viewCoverBtn = $('view-cover-btn');
   const coverLightbox = $('cover-lightbox');
@@ -173,6 +193,9 @@
   function updatePlayerInfo(song) {
     setText(playerTitle, song.title || '未知曲目');
     setText(playerArtist, song.artist || '未知曲师');
+    setText(playerNotes, song.notes || ''); // 👈 新增这行
+
+    // 更新封面
     const safeCover = (song.cover && normalizeUrl(song.cover))
       || (currentAlbum?.album_cover && normalizeUrl(currentAlbum.album_cover))
       || 'music/Musical-XXXUAN.webp';
@@ -181,7 +204,9 @@
     requestAnimationFrame(() => {
       const titleDist = checkOverflow(playerTitle);
       const artistDist = checkOverflow(playerArtist);
-      const maxDist = Math.max(titleDist, artistDist);
+      const notesDist = checkOverflow(playerNotes); // 👈 加上简介的检测
+      const maxDist = Math.max(titleDist, artistDist, notesDist);
+
       if (maxDist > 0) {
         const scrollTime = Math.max(3, maxDist / 40);
         const totalTime = scrollTime * 2 + 2;
@@ -196,6 +221,7 @@
         };
         if (titleDist > 0) applyTime(playerTitle);
         if (artistDist > 0) applyTime(playerArtist);
+        if (notesDist > 0) applyTime(playerNotes); // 👈 加上简介的动画应用
       }
     });
   }
@@ -210,7 +236,7 @@
   function handlePlayError(err) {
     console.error('播放失败', err);
     syncPlayState();
-    alert('无法播放该音频，请检查路径或网络。');
+    showToast('无法播放该音频，请检查路径或网络。');
   }
 
   /* ================= 6. 加载数据 ================= */
@@ -625,7 +651,7 @@
 
   $('back-to-home')?.addEventListener('click', (e) => {
     e.preventDefault();
-    
+
     // 👇 核心判断：如果没有当前歌曲，或者音频是暂停状态（没在播）
     if (!currentSongObj || audio?.paused) {
       // 直接走原来的老路，不弹窗！

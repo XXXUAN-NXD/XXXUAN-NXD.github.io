@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const { normalizeUrl, sanitizeToFragment, setText, setSanitizedHtml, fetchJson, renderError, trapFocus, ModalManager, hexToRgb, normalizeHex6 } = window.XXXUAN;
+  const { setText, setSanitizedHtml, fetchJson, renderError, trapFocus, ModalManager, hexToRgb, normalizeHex6 } = window.XXXUAN;
 
   /* ============================================================
      一、28小时制时钟逻辑
@@ -10,43 +10,44 @@
   const clockDateEl = document.getElementById('clock-date');
   const clockTextEl = document.getElementById('clock-text');
 
+  // 提为模块常量：避免每秒重建
+  const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  // 时段文案查表：按小时命中，替代长 if-else
+  const TIME_TEXTS = [
+    { start: 4, end: 6, text: '难道说还没休息嘛（惊讶）~或者我该说早上好……？' },
+    { start: 6, end: 8, text: '一日之计在于晨~今日も今日とて最高です！' },
+    { start: 8, end: 12, text: '上午好——不来杯“上午茶”吗？' },
+    { start: 12, end: 18, text: '下午好——休息一下吧……啊！难道说是在摸鱼？' },
+    { start: 18, end: 24, text: '日落而息，欢迎取回你的时间——或者还有事要忙？' },
+    { start: 0, end: 1, text: '位于时间的延长线上——当人们谈起今夜……' },
+    { start: 1, end: 4, text: '25点以后的时间只属于还清醒的人——' }
+  ];
+
+  function getTimeText(h) {
+    for (const seg of TIME_TEXTS) {
+      if (h >= seg.start && h < seg.end) return seg.text;
+    }
+    return '';
+  }
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+
   function updateClock() {
     const now = new Date();
     const h = now.getHours();
     const m = now.getMinutes();
     const s = now.getSeconds();
-    let displayH = h;
-    let text = "";
 
-    if (h < 4) {
-      displayH = h + 24;
-      if (displayH === 24) text = "位于时间的延长线上——当人们谈起今夜……";
-      else if (displayH >= 25 && displayH <= 27) text = "夜深了，时间只属于还清醒的人";
-    } else if (h >= 4 && h < 12) {
-      text = "上午好——在忙吗？还是在摸鱼……";
-    } else if (h >= 12 && h < 18) {
-      text = "下午好——放松一下吧，何必如此（？装作）忙碌呢";
-    } else {
-      text = "日暮而息——欢迎取回你的时间……或者还有事要忙？";
-    }
+    // 0-3 点显示为 24-27 点，日期回退一天
+    const isLateNight = h < 4;
+    const displayH = isLateNight ? h + 24 : h;
+    const displayDate = isLateNight
+      ? new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
+      : now;
 
-    const displayDate = new Date(now);
-    if (h < 4) {
-      displayDate.setDate(displayDate.getDate() - 1);
-    }
-
-    const year = displayDate.getFullYear();
-    const month = displayDate.getMonth() + 1;
-    const date = displayDate.getDate();
-    const days = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-    const dayOfWeek = days[displayDate.getDay()];
-
-    const dateStr = `${year}年${month}月${date}日 ${dayOfWeek}`;
-    const timeStr = `${String(displayH).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-
-    clockTimeEl.textContent = timeStr;
-    clockDateEl.textContent = dateStr;
-    clockTextEl.textContent = text;
+    clockTimeEl.textContent = `${pad2(displayH)}:${pad2(m)}:${pad2(s)}`;
+    clockDateEl.textContent = `${displayDate.getFullYear()}年${displayDate.getMonth() + 1}月${displayDate.getDate()}日 ${WEEKDAYS[displayDate.getDay()]}`;
+    clockTextEl.textContent = getTimeText(h);
   }
 
   let clockTimer = null;
@@ -81,34 +82,39 @@
   let bgmToggling = false;
   let bgmErrorTimer = null;
 
+  function showBgmInfo(text) {
+    bgmInfo.textContent = text;
+    bgmInfo.hidden = false;
+    bgmInfo.classList.add('show');
+    bgmInfo.setAttribute('aria-hidden', 'false');
+  }
+
+  function hideBgmInfo() {
+    bgmInfo.classList.remove('show');
+    bgmInfo.setAttribute('aria-hidden', 'true');
+    // 等淡出过渡结束再 hidden，避免打断动画
+    setTimeout(() => {
+      if (!bgmInfo.classList.contains('show')) bgmInfo.hidden = true;
+    }, 400);
+  }
+
   function setBgmUI(playing) {
     musicBtn.textContent = playing ? '⏸ 夜幕の静謐戻る' : '▶ ２５時の旋律';
     musicBtn.setAttribute('aria-pressed', String(playing));
     if (playing) {
       if (bgmErrorTimer) { clearTimeout(bgmErrorTimer); bgmErrorTimer = null; }
-      bgmInfo.textContent = BGM_TEXT;
-      bgmInfo.classList.add('show');
-      bgmInfo.setAttribute('aria-hidden', 'false');
-    } else {
-      if (!bgmErrorTimer) {
-        bgmInfo.classList.remove('show');
-        bgmInfo.setAttribute('aria-hidden', 'true');
-      }
+      showBgmInfo(BGM_TEXT);
+    } else if (!bgmErrorTimer) {
+      hideBgmInfo();
     }
   }
 
   function showBgmError() {
     if (bgmErrorTimer) clearTimeout(bgmErrorTimer);
-    bgmInfo.textContent = '音频加载失败，请检查网络后重试';
-    bgmInfo.classList.add('show');
-    bgmInfo.setAttribute('aria-hidden', 'false');
+    showBgmInfo('音频加载失败，请检查网络后重试');
     bgmErrorTimer = setTimeout(() => {
       bgmErrorTimer = null;
-      if (bgm.paused) {
-        bgmInfo.textContent = BGM_TEXT;
-        bgmInfo.classList.remove('show');
-        bgmInfo.setAttribute('aria-hidden', 'true');
-      }
+      if (bgm.paused) hideBgmInfo();
     }, 3000);
   }
 
@@ -140,27 +146,32 @@
   /* ============================================================
      三、渐弱跳转音乐馆
      ============================================================ */
+  const FADE_STEP = 0.05;
+  const FADE_INTERVAL = 50;
+
   let leavingToMusic = false;
 
   document.getElementById('go-to-music').addEventListener('click', () => {
     if (leavingToMusic) return;
     leavingToMusic = true;
 
-    if (!bgm.paused) {
-      let vol = bgm.volume;
-      const fadeOut = setInterval(() => {
-        if (vol > 0.05) {
-          vol -= 0.05;
-          bgm.volume = vol;
-        } else {
-          clearInterval(fadeOut);
-          bgm.pause();
-          window.location.href = 'music.html';
-        }
-      }, 50);
-    } else {
+    if (bgm.paused) {
       window.location.href = 'music.html';
+      return;
     }
+
+    const originalVolume = bgm.volume;
+    let vol = originalVolume;
+    const fadeOut = setInterval(() => {
+      vol = Math.max(0, vol - FADE_STEP);
+      bgm.volume = vol;
+      if (vol <= 0) {
+        clearInterval(fadeOut);
+        bgm.pause();
+        bgm.volume = originalVolume; // 还原，避免下次进来是静音
+        window.location.href = 'music.html';
+      }
+    }, FADE_INTERVAL);
   });
 
   /* ============================================================
@@ -171,7 +182,6 @@
   /* ============================================================
      五、弹窗统一管理（ModalManager 由公共层提供）
      ============================================================ */
-
   const pageRegions = [
     document.querySelector('.content'),
     document.querySelector('.projects'),
@@ -184,13 +194,12 @@
   /* ============================================================
      六、数据统计模块加载
      ============================================================ */
+  const SITE_START_MS = new Date(2026, 9, 19).getTime(); // 2026-10-19 网站建立
+
   function calculateDays() {
-    const startDate = new Date('2026-10-19T00:00:00');
     const now = new Date();
-    const startMs = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate()).getTime();
     const nowMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const diffMs = nowMs - startMs;
-    const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const days = Math.floor((nowMs - SITE_START_MS) / (1000 * 60 * 60 * 24));
     document.getElementById('stat-days').textContent = Math.max(0, days + 1) + ' DAYS';
   }
   calculateDays();
@@ -294,22 +303,57 @@
     } catch (err) {
       console.error('加载自我介绍失败：', err);
       introLoaded = false;
-      renderError(introArea, `数据加载失败：${err.message}`, () => {
-        loadIntro();
-      });
+      renderError(introArea, `数据加载失败：${err.message}`, loadIntro);
     }
   }
 
   /* ============================================================
      七·五、字数统计工具
      ============================================================ */
+  const WORD_COUNT_STRIP_RE = /[\s\n\r\t，。！？、,.!?;；：“”"'‘’（）()《》「」]/g;
+
   function getWordCount(html) {
     if (!html) return 0;
-    // 去掉 HTML 标签，保留换行符
-    let text = html.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
-    // 去掉所有空白符、标点和特殊字符（不算标点符号）
-    text = text.replace(/[\s\n\r\t，。！？、,.!?;；：“”"'‘’（）()《》「」]/g, '');
-    return text.length;
+    // 去掉 HTML 标签（保留换行），再剔除空白与标点后统计字符数
+    const text = html.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
+    return text.replace(WORD_COUNT_STRIP_RE, '').length;
+  }
+
+  /* ============================================================
+     卡片构建工具（作品 / 随笔通用）
+     ============================================================ */
+  function createCard({ title, ariaLabel, metaText, summary, onActivate }) {
+    const card = document.createElement('div');
+    card.className = 'essay-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', ariaLabel);
+
+    const h3 = document.createElement('h3');
+    setText(h3, title);
+    card.appendChild(h3);
+
+    if (metaText) {
+      const meta = document.createElement('span');
+      meta.className = 'essay-date';
+      setText(meta, metaText);
+      card.appendChild(meta);
+    }
+
+    if (summary != null) {
+      const p = document.createElement('p');
+      setText(p, summary);
+      card.appendChild(p);
+    }
+
+    card.addEventListener('click', () => onActivate(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onActivate(card);
+      }
+    });
+    return card;
   }
 
   /* ============================================================
@@ -338,43 +382,18 @@
     }
 
     const frag = document.createDocumentFragment();
-
     worksData.forEach((work, index) => {
-      const card = document.createElement('div');
-      card.className = 'essay-card';
-      card.setAttribute('role', 'button');
-      card.setAttribute('tabindex', '0');
-
       const title = String(work.title || '无标题');
-      card.setAttribute('aria-label', `查看作品：${title}`);
-
-      const h3 = document.createElement('h3');
-      setText(h3, title);
-
       const chapterCount = Array.isArray(work.chapters) ? work.chapters.length : 0;
-      let totalCount = 0;
-      if (Array.isArray(work.chapters)) {
-        work.chapters.forEach(ch => { totalCount += getWordCount(ch.content); });
-      }
-      const span = document.createElement('span');
-      span.className = 'essay-date';
-      setText(span, `共 ${chapterCount} 个章节 · ${totalCount} 字`);
-
-      const p = document.createElement('p');
-      setText(p, work.summary || '');
-
-      card.append(h3, span, p);
-      card.addEventListener('click', () => openCatalog(index, card));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openCatalog(index, card);
-        }
-      });
-
-      frag.appendChild(card);
+      const totalCount = (work.chapters || []).reduce((sum, ch) => sum + getWordCount(ch.content), 0);
+      frag.appendChild(createCard({
+        title,
+        ariaLabel: `查看作品：${title}`,
+        metaText: `共 ${chapterCount} 个章节 · ${totalCount} 字`,
+        summary: work.summary || '',
+        onActivate: (card) => openCatalog(index, card)
+      }));
     });
-
     worksListContainer.appendChild(frag);
   }
 
@@ -384,12 +403,12 @@
       const data = await fetchJson('works.json');
       if (!Array.isArray(data)) throw new Error('请敲打开发者：“JSON 顶层必须是数组”');
       worksData = data.filter(item => item && typeof item === 'object' && !Array.isArray(item));
+      worksLoaded = true;
       renderWorks();
     } catch (err) {
       console.error('加载工坊失败：', err);
       worksLoaded = false;
       renderError(worksListContainer, `数据加载失败：${err.message}`, () => {
-        worksLoaded = true;
         loadWorks();
       });
     }
@@ -409,36 +428,16 @@
       catalogListContainer.appendChild(p);
     } else {
       const frag = document.createDocumentFragment();
-
       work.chapters.forEach((chapter) => {
-        const card = document.createElement('div');
-        card.className = 'essay-card';
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-
         const chapterTitle = String(chapter.title || '无标题');
-        card.setAttribute('aria-label', `阅读章节：${chapterTitle}`);
-
-        const h3 = document.createElement('h3');
-        setText(h3, chapterTitle);
-
-        const date = document.createElement('span');
-        date.className = 'essay-date';
         const chapterCount = getWordCount(chapter.content);
-        setText(date, `${chapter.date || ''}${chapter.date ? ' · ' : ''}${chapterCount} 字`);
-
-        card.append(h3, date);
-        card.addEventListener('click', () => openWorkDetail(chapter, work.title, card));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openWorkDetail(chapter, work.title, card);
-          }
-        });
-
-        frag.appendChild(card);
+        frag.appendChild(createCard({
+          title: chapterTitle,
+          ariaLabel: `阅读章节：${chapterTitle}`,
+          metaText: `${chapter.date || ''}${chapter.date ? ' · ' : ''}${chapterCount} 字`,
+          onActivate: (card) => openWorkDetail(chapter, work.title, card)
+        }));
       });
-
       catalogListContainer.appendChild(frag);
     }
 
@@ -498,39 +497,17 @@
     }
 
     const frag = document.createDocumentFragment();
-
     essaysData.forEach((essay, index) => {
-      const card = document.createElement('div');
-      card.className = 'essay-card';
-      card.setAttribute('role', 'button');
-      card.setAttribute('tabindex', '0');
-
       const title = String(essay.title || '无标题');
-      card.setAttribute('aria-label', `阅读随笔：${title}`);
-
-      const h3 = document.createElement('h3');
-      setText(h3, title);
-
       const count = getWordCount(essay.content);
-      const date = document.createElement('span');
-      date.className = 'essay-date';
-      setText(date, `${essay.date || ''}${essay.date ? ' · ' : ''}${count} 字`);
-
-      const p = document.createElement('p');
-      setText(p, essay.summary || '');
-
-      card.append(h3, date, p);
-      card.addEventListener('click', () => openEssayDetail(index, card));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openEssayDetail(index, card);
-        }
-      });
-
-      frag.appendChild(card);
+      frag.appendChild(createCard({
+        title,
+        ariaLabel: `阅读随笔：${title}`,
+        metaText: `${essay.date || ''}${essay.date ? ' · ' : ''}${count} 字`,
+        summary: essay.summary || '',
+        onActivate: (card) => openEssayDetail(index, card)
+      }));
     });
-
     listContainer.appendChild(frag);
   }
 
@@ -540,12 +517,12 @@
       const data = await fetchJson('essays.json');
       if (!Array.isArray(data)) throw new Error('JSON 顶层必须是数组');
       essaysData = data.filter(item => item && typeof item === 'object' && !Array.isArray(item));
+      essaysLoaded = true;
       renderEssays();
     } catch (err) {
       console.error('加载随笔失败：', err);
       essaysLoaded = false;
       renderError(listContainer, `数据加载失败：${err.message}`, () => {
-        essaysLoaded = true;
         loadEssays();
       });
     }
@@ -576,6 +553,7 @@
       }
 
       const frag = document.createDocumentFragment();
+      let validCount = 0;
 
       data.forEach((group, index) => {
         if (!group || !Array.isArray(group.links)) return;
@@ -586,12 +564,11 @@
         if (navContainer) {
           const btn = document.createElement('button');
           btn.className = 'links-nav-btn';
+          btn.type = 'button';
           btn.textContent = group.category || '未命名分类';
           btn.addEventListener('click', () => {
-            const target = document.getElementById(categoryId);
-            if (target) {
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            document.getElementById(categoryId)
+              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
           navContainer.appendChild(btn);
         }
@@ -601,13 +578,11 @@
         groupWrap.className = 'link-group';
         groupWrap.id = categoryId;
 
-        // 分类标题（自带下划线）
         const titleEl = document.createElement('h3');
         titleEl.className = 'link-category-title';
         titleEl.textContent = group.category || '未命名分类';
         groupWrap.appendChild(titleEl);
 
-        // 遍历该分类下的友链
         group.links.forEach((link) => {
           if (!link || typeof link !== 'object') return;
           const safeUrl = normalizeUrl(link.url);
@@ -618,7 +593,6 @@
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           a.className = 'friend-link';
-          a.style.marginBottom = '15px'; // 让卡片之间有间距
 
           const infoDiv = document.createElement('div');
           infoDiv.className = 'friend-info';
@@ -639,12 +613,13 @@
 
           a.append(infoDiv, descSpan);
           groupWrap.appendChild(a);
+          validCount += 1;
         });
 
         frag.appendChild(groupWrap);
       });
 
-      if (!frag.childNodes.length) {
+      if (!validCount) {
         const p = document.createElement('p');
         p.className = 'essay-empty';
         p.textContent = '这里还空空如也……';
@@ -653,56 +628,46 @@
       }
 
       linksContainer.appendChild(frag);
+      linksLoaded = true;
     } catch (err) {
       console.error('加载友链失败：', err);
       linksLoaded = false;
       renderError(linksContainer, `友链数据加载失败：${err.message}`, () => {
-        linksLoaded = true;
         loadLinks();
       });
     }
   }
+
   /* ============================================================
      十一、UI 交互 + 懒加载接入
      ============================================================ */
-  document.getElementById('open-essays').addEventListener('click', (e) => {
-    modalManager.open(essayModal, { trigger: e.currentTarget });
-    if (!essaysLoaded) { essaysLoaded = true; loadEssays(); }
-  });
-  document.getElementById('close-essay').addEventListener('click', () => modalManager.close(essayModal));
+  function bindOpenClose(openId, closeId, modal, loadFn, loadedFlag) {
+    const openBtn = document.getElementById(openId);
+    const closeBtn = document.getElementById(closeId);
+    openBtn?.addEventListener('click', (e) => {
+      modalManager.open(modal, { trigger: e.currentTarget });
+      if (loadFn && !loadedFlag()) { loadedFlag(); loadFn(); }
+    });
+    closeBtn?.addEventListener('click', () => modalManager.close(modal));
+  }
 
-  document.getElementById('open-works').addEventListener('click', (e) => {
-    modalManager.open(worksModal, { trigger: e.currentTarget });
-    if (!worksLoaded) { worksLoaded = true; loadWorks(); }
-  });
-  document.getElementById('close-works').addEventListener('click', () => modalManager.close(worksModal));
-  document.getElementById('close-catalog').addEventListener('click', () => modalManager.close(catalogModal));
-
-  document.getElementById('open-intro').addEventListener('click', (e) => {
-    modalManager.open(introModal, { trigger: e.currentTarget });
-    if (!introLoaded) { introLoaded = true; loadIntro(); }
-  });
-  document.getElementById('close-intro').addEventListener('click', () => modalManager.close(introModal));
+  bindOpenClose('open-essays', 'close-essay', essayModal, loadEssays, () => essaysLoaded);
+  bindOpenClose('open-works', 'close-works', worksModal, loadWorks, () => worksLoaded);
+  bindOpenClose('open-intro', 'close-intro', introModal, loadIntro, () => introLoaded);
+  bindOpenClose('open-links', 'close-links', linksModal, loadLinks, () => linksLoaded);
 
   const statsModal = document.getElementById('stats-modal');
   document.getElementById('open-stats').addEventListener('click', (e) => {
     modalManager.open(statsModal, { trigger: e.currentTarget });
   });
   document.getElementById('close-stats').addEventListener('click', () => modalManager.close(statsModal));
-
-  document.getElementById('open-links').addEventListener('click', (e) => {
-    modalManager.open(linksModal, { trigger: e.currentTarget });
-    if (!linksLoaded) { linksLoaded = true; loadLinks(); }
-  });
-  document.getElementById('close-links').addEventListener('click', () => modalManager.close(linksModal));
+  document.getElementById('close-catalog').addEventListener('click', () => modalManager.close(catalogModal));
 
   detailBackBtn.addEventListener('click', () => modalManager.closeTop());
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (modalManager.top) {
-        modalManager.closeTop();
-      }
+      if (modalManager.top) modalManager.closeTop();
       return;
     }
     const top = modalManager.top;
@@ -724,20 +689,19 @@
   }
 
   let savedColor = null;
-  try { savedColor = localStorage.getItem('archive-theme-color'); } catch { }
+  try { savedColor = localStorage.getItem('archive-theme-color'); } catch { /* 忽略隐私模式异常 */ }
   const normalizedSaved = normalizeHex6(savedColor);
   if (normalizedSaved && hexToRgb(normalizedSaved)) {
     applyThemeColor(normalizedSaved);
     colorPicker.value = normalizedSaved;
   }
 
-  function handleColorChange(e) {
-    const newColor = e.target.value;
-    applyThemeColor(newColor);
-    try { localStorage.setItem('archive-theme-color', newColor); } catch { }
-  }
-
-  colorPicker.addEventListener('input', handleColorChange);
-  colorPicker.addEventListener('change', handleColorChange);
+  // 仅监听 input：拖动过程实时生效；change 在取色器关闭时再落盘一次即可
+  colorPicker.addEventListener('input', (e) => {
+    applyThemeColor(e.target.value);
+  });
+  colorPicker.addEventListener('change', (e) => {
+    try { localStorage.setItem('archive-theme-color', e.target.value); } catch { /* 忽略 */ }
+  });
 
 })();
