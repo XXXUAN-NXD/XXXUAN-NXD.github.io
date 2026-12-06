@@ -244,12 +244,29 @@
     musicData = [];
     try {
       const data = await fetchJson('music.json');
-      if (!Array.isArray(data)) throw new Error('music.json 顶层必须是数组');
+      if (!Array.isArray(data)) throw new Error('请敲打开发者：music.json 顶层必须是数组');
+
       musicData = data.filter(a => a && typeof a === 'object' && !Array.isArray(a));
 
+      // 👇 新增：写一个通用排序函数
+      const sortSongs = (songList) => {
+        if (!Array.isArray(songList)) return;
+        songList.sort((a, b) => {
+          // 取标题，转小写，如果为空则当做空字符串处理
+          const titleA = (a.title || '').toLowerCase();
+          const titleB = (b.title || '').toLowerCase();
+          // 使用 localeCompare 进行自然语言排序（中文按拼音，日文按五十音，英文按字母）
+          return titleA.localeCompare(titleB, 'zh-CN');
+        });
+      };
+
       const allSongs = [];
+
+      // 1. 先让每个独立的专辑内部按首字母自动排序
       musicData.forEach(album => {
         if (Array.isArray(album.songs) && album.songs.length > 0) {
+          sortSongs(album.songs); // 👈 触发专辑内部排序
+
           album.songs.forEach(song => {
             if (song && typeof song === 'object') {
               allSongs.push(Object.assign({}, song, { _originAlbum: album.album_name }));
@@ -257,6 +274,9 @@
           });
         }
       });
+
+      // 2. 再让“全部歌曲”的虚拟专辑也按首字母排序
+      sortSongs(allSongs); // 👈 触发全部歌曲排序
 
       const virtualAlbum = {
         album_name: 'Musical-XXXUAN',
@@ -266,11 +286,12 @@
         songs: allSongs,
         isVirtual: true
       };
+
       musicData.unshift(virtualAlbum);
       renderAlbums();
     } catch (err) {
       console.error('加载音乐数据失败:', err);
-      renderError(albumContainer, `加载失败：${err.message}。请检查 music.json 路径和网络。`, loadMusic);
+      renderError(albumContainer, `加载失败：${err.message}。请检查网络稍后再试。（可选）敲打开发者：检查music.json 路径。`, loadMusic);
     }
   }
 

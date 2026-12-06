@@ -3,9 +3,9 @@
     "category": "赛博小窝——在数字中留下自己的一方天地",
     "links": [
       {
-        "name": "Aerifox's Meadow",
+        "name": "Aerifox's Healle",
         "url": "http://symetro.net/",
-        "desc": "A space for imagination, creativity and endless possibilities. "
+        "desc": "Stōw for wundrum, wyrcunge, and ungerīmendum þingum. （奇观的殿堂，匠作的所在，容纳无尽万物的地方。）"
       },
       {
         "name": "XEYcmd",
@@ -15,7 +15,7 @@
       {
         "name": "Isfdc的小窝",
         "url": "https://www.lsfstudio.top",
-        "desc": "本网站由张子安07和张子安δ赞助播出，你可以搁里边注册账号发文章，我忘宣传了。"
+        "desc": "本网站由张子安07和张子安δ赞助播出“你可以搁里边注册账号发文章，我忘宣传了。”"
       }
     ]
   },
@@ -35,7 +35,7 @@
       {
         "name": "NB-TTS Studio",
         "url": "https://api.lsfstudio.top:65535/nbtts/webui",
-        "desc": "牛逼的中文语音合成。由张子安δ主导，张子安δ和07搭建。彭罗斯阶梯和一代目的力作。"
+        "desc": "牛逼的中文语音合成。由张子安δ和07搭建。彭罗斯阶梯和一代目的力作。"
       }
     ]
   }
