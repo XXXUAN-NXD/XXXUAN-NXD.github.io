@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-    const { normalizeUrl, setText, setSanitizedHtml, fetchJson, renderError, trapFocus, ModalManager, hexToRgb, normalizeHex6 } = window.XXXUAN;
+  const { normalizeUrl, setText, setSanitizedHtml, fetchJson, renderError, trapFocus, ModalManager, hexToRgb, normalizeHex6 } = window.XXXUAN;
 
   /* ============================================================
      一、28小时制时钟逻辑
@@ -216,9 +216,27 @@
   }
   loadConfig();
 
-  // 每次进入页面，静默请求一次统计接口，防止因为没有点开弹窗而漏统计
-  const silentCounter = new Image();
-  silentCounter.src = 'https://count.moeyy.cn/@xxxuan-archive';
+  // ============================================================
+  // 访客统计（防刷版：同一天只计一次）
+  // ============================================================
+  // 说明：用 localStorage 记录当天日期，当天已访问过就不再请求，
+  // 防止同一访客反复刷新/多开被恶意多刷。无痕模式下 localStorage 会抛
+  // 异常，直接 catch 跳过、不计数，同样起到防刷作用。
+  try {
+    const today = new Date().toDateString();
+    const lastVisit = localStorage.getItem('archive-last-visit');
+
+    // 只有当天没访问过，才发送一次计数请求
+    if (lastVisit !== today) {
+      localStorage.setItem('archive-last-visit', today);
+      const silentCounter = new Image();
+      // 想让一次访问记 5，把下面地址末尾加回 ?num=5 即可
+      silentCounter.src = 'https://count.moeyy.cn/@xxxuan-archive-v2';
+    }
+  } catch (e) {
+    // 隐私模式/禁用存储时无法读写 localStorage，则不统计，防止被恶意多刷
+    console.log('隐私模式下，不增加访问量');
+  }
 
   /* ============================================================
      六·五、更新日志模块
