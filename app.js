@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const { setText, setSanitizedHtml, fetchJson, renderError, trapFocus, ModalManager, hexToRgb, normalizeHex6 } = window.XXXUAN;
+    const { normalizeUrl, setText, setSanitizedHtml, fetchJson, renderError, trapFocus, ModalManager, hexToRgb, normalizeHex6 } = window.XXXUAN;
 
   /* ============================================================
      一、28小时制时钟逻辑
