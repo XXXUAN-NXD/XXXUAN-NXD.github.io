@@ -203,6 +203,22 @@
         "src": "music/heretheworld.ogg",
         "notes": "TV动画《BanG Dream! It's MyGO!!!!!》第1话插入曲/Sumimi出道单曲。",
         "lyrics": ""
+      },
+      {
+        "title": "焚音打",
+        "artist": "MyGO!!!!!",
+        "cover": "music/mygo.webp",
+        "src": "music/tanebi.ogg",
+        "notes": "《BanG Dream! Ave Mujica》第13话插入曲。",
+        "lyrics": ""
+      },
+      {
+        "title": "聿日箋秋",
+        "artist": "MyGO!!!!!",
+        "cover": "music/mygo.webp",
+        "src": "music/ichijitsusenshu.ogg",
+        "notes": "《BanG Dream! Ave Mujica》第13话插入曲。",
+        "lyrics": ""
       }
     ]
   },
