@@ -101,7 +101,8 @@ body.modal-open {
 
 .modal-scroll {
   position: absolute;
-  top: 80px; left: 40px; right: 40px; bottom: 70px;
+  top: 80px; left: 40px; right: 40px; 
+  bottom: 100px; /* 👈 从 70px 改成 100px，把原来被播放器吃掉的高度还回来 */
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: 10px;
@@ -139,6 +140,7 @@ body.modal-open {
 .songs-grid {
   max-width: 1000px; margin: 0 auto;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+  padding-bottom: 20px; /* 👈 加一点底部内边距，让最后一行卡片不要紧贴着滚动条边缘 */
 }
 
 /* ========== 单曲卡片（强制等高） ========== */
