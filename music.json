@@ -14,6 +14,7 @@
     "songs": [
       {
         "title": "DEMON'S SHOT",
+        "sort_key": "demonshot",
         "artist": "AIOBAHN +81 feat. DEMONDICE",
         "cover": "music/DEMONS-SHOT.webp",
         "src": "music/DEMONS-SHOT.ogg",
@@ -22,6 +23,7 @@
       },
       {
         "title": "インドア系ならトラックメイカー",
+        "sort_key": "indoorkeinotrackmaker",
         "artist": "Yunomi",
         "cover": "music/indoorkeinotrackmaker.webp",
         "src": "music/indoorkeinotrackmaker.ogg",
@@ -30,6 +32,7 @@
       },
       {
         "title": "恋愛サーキュレーション",
+        "sort_key": "renaicirculation",
         "artist": "花澤香菜",
         "cover": "music/renaicirculation.webp",
         "src": "music/renaicirculation.ogg",
@@ -38,6 +41,7 @@
       },
       {
         "title": "天天天国地獄国",
+        "sort_key": "tantantangokujigokukoku",
         "artist": "AIOBAHN +81 feat. ななひら & P丸様",
         "cover": "music/tttgkjgkkk.webp",
         "src": "music/tttgkjgkkk.ogg",
@@ -46,6 +50,7 @@
       },
       {
         "title": "チカっとチカ千花っ♡",
+        "sort_key": "chikattochikachika",
         "artist": "小原好美",
         "cover": "music/chika.webp",
         "src": "music/chika.ogg",
@@ -54,6 +59,7 @@
       },
       {
         "title": "Cryogenic (feat. Petra Gurin)",
+        "sort_key": "cryogenicfeatpetragurin",
         "artist": "かめりあ (camellia)/Petra Gurin",
         "cover": "music/cryogenic.webp",
         "src": "music/cryogenic.ogg",
@@ -62,6 +68,7 @@
       },
       {
         "title": "彼方へ、名もなき海辺より",
+        "sort_key": "kanataenamonakiumibeyori",
         "artist": "打打だいず ft. 月乃",
         "cover": "music/kanataenamonakiumibeyori.webp",
         "src": "music/kanataenamonakiumibeyori.ogg",
@@ -70,6 +77,7 @@
       },
       {
         "title": "Lemon",
+        "sort_key": "lemon",
         "artist": "米津玄師 (よねづ けんし)",
         "cover": "music/lemon.webp",
         "src": "music/lemon.ogg",
@@ -78,6 +86,7 @@
       },
       {
         "title": "RE:Aoharu（PV ver.）",
+        "sort_key": "reaoharupvver",
         "artist": "Nor",
         "cover": "music/reaoharu1.webp",
         "src": "music/reaoharu1.ogg",
@@ -86,6 +95,7 @@
       },
       {
         "title": "RE:Aoharu（OST ver.）",
+        "sort_key": "reaoharuostver",
         "artist": "Nor",
         "cover": "music/reaoharu.webp",
         "src": "music/reaoharu.ogg",
@@ -94,6 +104,7 @@
       },
       {
         "title": "センチメンタルクライシス",
+        "sort_key": "sentimentalcrisis",
         "artist": "halca (はるか)",
         "cover": "music/sentimentalcrisis.webp",
         "src": "music/sentimentalcrisis.ogg",
@@ -102,6 +113,7 @@
       },
       {
         "title": "刹那の誓い (feat. 由崎司)",
+        "sort_key": "setsunanochikaifeatyuuzakitsukasa",
         "artist": "NekoHacker",
         "cover": "music/setsunanochikai.webp",
         "src": "music/setsunanochikai.ogg",
@@ -110,6 +122,7 @@
       },
       {
         "title": "月と星空",
+        "sort_key": "tsukitohoshizora",
         "artist": "カノエラナ (KanoeRana)",
         "cover": "music/tsukitohoshizora.webp",
         "src": "music/tsukitohoshizora.ogg",
@@ -118,6 +131,7 @@
       },
       {
         "title": "打上花火",
+        "sort_key": "uchiagehanabi",
         "artist": "DAOKO (ダヲコ)/米津玄師 (よねづ けんし)",
         "cover": "music/uchiagehanabi.webp",
         "src": "music/uchiagehanabi.ogg",
@@ -133,71 +147,80 @@
     "copyright": "℗ Bushiroad Music　© BanG Dream!Project-本专辑音频及图片素材来源于MyGO_official及MyGO_Ave Mujica，仅供个人编程学习、测试与欣赏使用，版权归原曲作者及BanG Dream!官方所有，请勿用于任何商业用途。",
     "songs": [
       {
-        "title": "春日影（CRYCHIC ver.）",
+        "title": "春日影（haruhikage）（CRYCHIC ver.）",
+        "sort_key": "haruhikagecrychicver",
         "artist": "CRYCHIC",
         "cover": "music/crychic.webp",
         "src": "music/haruhikageC.ogg",
-        "notes": "《BanG Dream! It's MyGO!!!!!》第3话插入曲。",
+        "notes": "TV动画《BanG Dream! It's MyGO!!!!!》第3话插入曲。",
         "lyrics": ""
       },
       {
-        "title": "春日影(MyGO!!!!! ver.)",
+        "title": "春日影（Haruhikage）（MyGO!!!!! ver.）",
+        "sort_key": "haruhikagemygover",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/haruhikageM.ogg",
-        "notes": "《BanG Dream! It's MyGO!!!!!》第7话插入曲。“为什么要演奏《春日影》？”",
+        "notes": "TV动画《BanG Dream! It's MyGO!!!!!》第7话插入曲。“为什么要演奏《春日影》？”",
         "lyrics": "春日影 (MyGO!!!!! ver.) - MyGO!!!!!\n词：織田あすか\n曲：藤田淳平\n悴んだ心 ふるえる眼差し世界で\n冻僵的心 颤抖的目光 在这世界里\n僕は ひとりぼっちだった\n我一直孤身一人\n散ることしか知らない春は\n只懂得凋零的春天\n毎年 冷たくあしらう\n每年都冷漠地将我拒之门外\n暗がりの中 一方通行に\n在黑暗之中 沿着单行道\nただ ただ 言葉を書き殴って\n只是 只是 胡乱涂写着话语\n期待するだけ\n仅仅是在期待\nむなしいと分かっていても\n即使明知那只是徒劳\n救いを求め続けた\n也一直在寻求救赎\n（せつなくて いとおしい）\n（令人心碎 又令人怜爱）\n今ならば 分かる気がする\n现在的我 似乎能够明白\n（しあわせで くるおしい）\n（幸福得 令人发狂）\nあの日泣けなかった僕を\n那天没能哭出来的我\n光は やさしく連れ立つよ\n光温柔地牵起我的手\n雲間をぬって きらりきらり\n穿透云隙 闪闪发亮\n心満たしては 溢れ\n填满心房 又满溢而出\nいつしか頬を きらりきらり\n不知不觉间 在脸颊上 闪闪发亮\n熱く 熱く濡らしてゆく\n滚烫地 滚烫地浸湿\n君の手は\n你的手\nどうしてこんなにも温かいの?\n为什么 会如此温暖？\nねぇお願い\n呐 求求你\nどうかこのまま 離さないでいて\n请就这样 不要放开我\n縁を結んでは ほどきほどかれ\n结起缘分 又解开、被解开\n誰しもがそれを喜び 悲しみながら\n无论是谁 都在其中欢喜 又在其中悲伤\n愛を数えてゆく\n细数着爱\n鼓動を確かめるように\n像是在确认心跳\n（うれしくて さびしくて）\n（欣喜 又寂寞）\n今だから 分かる気がした\n正因为是现在 我似乎明白了\n（たいせつで こわくって）\n（珍贵 又令人害怕）\nあの日泣けなかった僕を\n那天没能哭出来的我\n光は やさしく抱きしめた\n被光温柔地拥抱了\n照らされた世界 咲き誇る大切な人\n被照亮的世界 盛放的重要之人\nあたたかさを知った春は\n知晓了温暖的春天\n僕のため 君のための 涙を流すよ\n会为了我 为了你 流下眼泪\nあぁ なんて眩しいんだろう\n啊 多么耀眼啊\nあぁ なんて美しいんだろう\n啊 多么美丽啊\n雲間をぬって きらりきらり\n穿透云隙 闪闪发亮\n心満たしては 溢れ\n填满心房 又满溢而出\nいつしか頬を きらりきらり\n不知不觉间 在脸颊上 闪闪发亮\n熱く 熱く濡らしてゆく\n滚烫地 滚烫地浸湿\n君の手は\n你的手\nどうしてこんなにも温かいの?\n为什么 会如此温暖？\nねぇお願い\n呐 求求你\nどうかこのまま 離さないでいて\n请就这样 不要放开我\nずっと ずっと 離さないでいて\n永远 永远 不要放开我\n\n\n\n\n"
       },
       {
-        "title": "碧天伴走（Live）",
+        "title": "碧天伴走（Hekitenbansou）（Live）",
+        "sort_key": "hekitenbansoulive",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/hekitenbansou.ogg",
-        "notes": "《BanG Dream! It's MyGO!!!!!》第7话插入曲。",
+        "notes": "TV动画《BanG Dream! It's MyGO!!!!!》第7话插入曲。",
         "lyrics": ""
       },
       {
-        "title": "迷星叫（Live）",
+        "title": "迷星叫（Mayoiuta）（Live）",
+        "sort_key": "mayoiutalive",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/mayoiuta.ogg",
-        "notes": "《BanG Dream! It's MyGO!!!!!》第12话插入曲。",
+        "notes": "TV动画《BanG Dream! It's MyGO!!!!!》第12话插入曲。",
         "lyrics": ""
       },
       {
-        "title": "迷路日々（Live）",
+        "title": "迷路日々（Melody）（Live）",
+        "sort_key": "melodylive",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/melody.ogg",
-        "notes": "《BanG Dream! It's MyGO!!!!!》第12话插入曲。",
+        "notes": "TV动画《BanG Dream! It's MyGO!!!!!》第12话插入曲。",
         "lyrics": ""
       },
       {
-        "title": "栞",
+        "title": "栞（Shiori）",
+        "sort_key": "shiori",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/shiori.ogg",
-        "notes": "《BanG Dream! It's MyGO!!!!!》TV动画片尾曲。",
+        "notes": "TV动画《BanG Dream! It's MyGO!!!!!》TV动画片尾曲。",
         "lyrics": ""
       },
       {
-        "title": "壱雫空",
+        "title": "壱雫空（Hitoshizuku）",
+        "sort_key": "hitoshizuku",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/hitoshizuku.ogg",
-        "notes": "《BanG Dream! It's MyGO!!!!!》TV动画片头曲。",
+        "notes": "TV动画《BanG Dream! It's MyGO!!!!!》TV动画片头曲。",
         "lyrics": ""
       },
       {
-        "title": "詩超絆（Live）",
+        "title": "詩超絆（Utakotoba）（Live）",
+        "sort_key": "utakotobalive",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/utakotoba.ogg",
-        "notes": "《BanG Dream! It's MyGO!!!!!》第10话插入曲。",
+        "notes": "TV动画《BanG Dream! It's MyGO!!!!!》第10话插入曲。",
         "lyrics": ""
       },
       {
         "title": "Here, the world!",
+        "sort_key": "heretheworld",
         "artist": "Sumimi",
         "cover": "music/sumimi.webp",
         "src": "music/heretheworld.ogg",
@@ -205,19 +228,21 @@
         "lyrics": ""
       },
       {
-        "title": "焚音打（Live）",
+        "title": "焚音打（Tanebi）（Live）",
+        "sort_key": "tanebilive",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/tanebi.ogg",
-        "notes": "《BanG Dream! Ave Mujica》第13话插入曲。",
+        "notes": "TV动画《BanG Dream! Ave Mujica》第13话插入曲。",
         "lyrics": ""
       },
       {
-        "title": "聿日箋秋（Live）",
+        "title": "聿日箋秋（Ichijitsusenshu）（Live）",
+        "sort_key": "ichijitsusenshulive",
         "artist": "MyGO!!!!!",
         "cover": "music/mygo.webp",
         "src": "music/ichijitsusenshu.ogg",
-        "notes": "《BanG Dream! Ave Mujica》第13话插入曲。",
+        "notes": "TV动画《BanG Dream! Ave Mujica》第13话插入曲。",
         "lyrics": ""
       }
     ]
@@ -230,22 +255,25 @@
     "songs": [
       {
         "title": "顔（Alter Ego）（Live）",
+        "sort_key": "alteregolive",
         "artist": "Ave Mujica",
         "cover": "music/avemujica.webp",
         "src": "music/alterego.ogg",
-        "notes": "《BanG Dream! Ave Mujica》第13话插入曲。",
+        "notes": "TV动画《BanG Dream! Ave Mujica》第13话插入曲。",
         "lyrics": ""
       },
       {
         "title": "Crucifix X（Live）",
+        "sort_key": "crucifixxlive",
         "artist": "Ave Mujica",
         "cover": "music/avemujica.webp",
         "src": "music/crucifix10.ogg",
-        "notes": "《BanG Dream! Ave Mujica》第10话插入曲。",
+        "notes": "TV动画《BanG Dream! Ave Mujica》第10话插入曲。",
         "lyrics": ""
       },
       {
         "title": "Georgette Me, Georgette You",
+        "sort_key": "georgettemegeorgetteyou",
         "artist": "Ave Mujica",
         "cover": "music/avemujica.webp",
         "src": "music/geogette.ogg",
@@ -254,14 +282,16 @@
       },
       {
         "title": "Imprisoned XII（Live）",
+        "sort_key": "imprisonedxiilive",
         "artist": "Ave Mujica",
         "cover": "music/avemujica.webp",
         "src": "music/imprisoned12.ogg",
-        "notes": "《BanG Dream! Ave Mujica》第10话插入曲。",
+        "notes": "TV动画《BanG Dream! Ave Mujica》第10话插入曲。",
         "lyrics": ""
       },
       {
         "title": "KiLLKiSS",
+        "sort_key": "killkiss",
         "artist": "Ave Mujica",
         "cover": "music/avemujica.webp",
         "src": "music/killkiss.ogg",
@@ -270,26 +300,29 @@
       },
       {
         "title": "天球のMúsica（Musica Caelestis）（Live）",
+        "sort_key": "musicacaelestislive",
         "artist": "Ave Mujica",
         "cover": "music/avemujica.webp",
         "src": "music/musicacaelestis.ogg",
-        "notes": "《BanG Dream! Ave Mujica》第13话插入曲。",
+        "notes": "TV动画《BanG Dream! Ave Mujica》第13话插入曲。",
         "lyrics": ""
       },
       {
         "title": "八芒星ダンス（Octagram Dance）（Live）",
+        "sort_key": "octagramdancelive",
         "artist": "Ave Mujica",
         "cover": "music/avemujica.webp",
         "src": "music/octagramdance.ogg",
-        "notes": "《BanG Dream! Ave Mujica》第13话插入曲。",
+        "notes": "TV动画《BanG Dream! Ave Mujica》第13话插入曲。",
         "lyrics": ""
       },
       {
-        "title": "人間になりたいうたⅡ",
+        "title": "人間になりたいうたⅡ（想要成为人类之歌Ⅱ）",
+        "sort_key": "ningenninaritaiutaii",
         "artist": "CRYCHIC",
         "cover": "music/crychic.webp",
         "src": "music/renlei.ogg",
-        "notes": "《BanG Dream! Ave Mujica》第7话插入曲。/烤羊警告！",
+        "notes": "TV动画《BanG Dream! Ave Mujica》第7话插入曲。/烤羊警告！",
         "lyrics": ""
       }
     ]
@@ -302,6 +335,7 @@
     "songs": [
       {
         "title": "Distorted Fate",
+        "sort_key": "distortedfate",
         "artist": "Sakuzyo",
         "cover": "music/DF.webp",
         "src": "music/DF.ogg",
@@ -310,6 +344,7 @@
       },
       {
         "title": "Desultory Signals",
+        "sort_key": "desultorysignals",
         "artist": "technoplanet",
         "cover": "music/DS.webp",
         "src": "music/DS.ogg",
@@ -318,6 +353,7 @@
       },
       {
         "title": "Exoplanetary Mirage",
+        "sort_key": "exoplanetarymirage",
         "artist": "かめりあ",
         "cover": "music/EM.webp",
         "src": "music/EM.ogg",
@@ -326,6 +362,7 @@
       },
       {
         "title": "Entrance to the Chaos",
+        "sort_key": "entrancetothechaos",
         "artist": "打打だいず vs. siromaru",
         "cover": "music/ETChaos.webp",
         "src": "music/ETChaos.ogg",
@@ -334,6 +371,7 @@
       },
       {
         "title": "ハテ",
+        "sort_key": "hate",
         "artist": "rN||Frums",
         "cover": "music/HATE.webp",
         "src": "music/HATE.ogg",
@@ -342,6 +380,7 @@
       },
       {
         "title": "What do you want more than a Happy ending?",
+        "sort_key": "whatdoyouwantmorethanahappyending",
         "artist": "Apo11o ''HALO'' program ft.安月名 莉子 × 大濑良あい",
         "cover": "music/HE.webp",
         "src": "music/HE.ogg",
@@ -350,14 +389,16 @@
       },
       {
         "title": "Message",
+        "sort_key": "message",
         "artist": "くるぶっこちゃん",
         "cover": "music/Message.webp",
         "src": "music/Message.ogg",
-        "notes": "Phigros Main Story Chapter 9 “Geopelia's love 2u”",
+        "notes": "Phigros Main Story Chapter 9 穹顶孤舟 “Geopelia's love 2u”",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
         "title": "Petrichor",
+        "sort_key": "petrichor",
         "artist": "void(Mournfinale)",
         "cover": "music/Petrichor.webp",
         "src": "music/Petrichor.ogg",
@@ -366,6 +407,7 @@
       },
       {
         "title": "夢の降る日に",
+        "sort_key": "yumefuruhinichi",
         "artist": "seatrus",
         "cover": "music/Yumenofuruhini.webp",
         "src": "music/Yumenofuruhini.ogg",
@@ -374,6 +416,7 @@
       },
       {
         "title": "Der Richer",
+        "sort_key": "derricher",
         "artist": "Ωμεγα",
         "cover": "music/derricher.webp",
         "src": "music/derricher.ogg",
@@ -390,6 +433,7 @@
     "songs": [
       {
         "title": "Alfheim's faith",
+        "sort_key": "alfheimsfaith",
         "artist": "影虎。",
         "cover": "music/Alfheimsfaith.webp",
         "src": "music/Alfheimsfaith.ogg",
@@ -398,6 +442,7 @@
       },
       {
         "title": "Arbitration",
+        "sort_key": "arbitration",
         "artist": "Jun Kuroda",
         "cover": "music/Arbitration.webp",
         "src": "music/Arbitration.ogg",
@@ -406,6 +451,7 @@
       },
       {
         "title": "翠杜",
+        "sort_key": "suito",
         "artist": "隣の庭は青い(庭師+Aoi)",
         "cover": "music/cuidu.webp",
         "src": "music/cuidu.ogg",
@@ -414,6 +460,7 @@
       },
       {
         "title": "ephemeralization",
+        "sort_key": "ephemeralization",
         "artist": "ぴれんどらー",
         "cover": "music/ephemeralization.webp",
         "src": "music/ephemeralization.ogg",
@@ -422,6 +469,7 @@
       },
       {
         "title": "epitaxy",
+        "sort_key": "epitaxy",
         "artist": "Camellia",
         "cover": "music/epitaxy.webp",
         "src": "music/epitaxy.ogg",
@@ -430,6 +478,7 @@
       },
       {
         "title": "GALACTIC WARZONE",
+        "sort_key": "galacticwarzone",
         "artist": "Akira Complex",
         "cover": "music/galacticwarzone.webp",
         "src": "music/galacticwarzone.ogg",
@@ -438,6 +487,7 @@
       },
       {
         "title": "悔_",
+        "sort_key": "hui",
         "artist": "Essbee",
         "cover": "music/hui-.webp",
         "src": "music/hui-.ogg",
@@ -446,6 +496,7 @@
       },
       {
         "title": "Inverted World",
+        "sort_key": "invertedworld",
         "artist": "ARForest",
         "cover": "music/IW.webp",
         "src": "music/IW.ogg",
@@ -454,6 +505,7 @@
       },
       {
         "title": "六天照來",
+        "sort_key": "mutenshorai",
         "artist": "Se-U-Ra",
         "cover": "music/liutianzhaolai.webp",
         "src": "music/liutianzhaolai.ogg",
@@ -462,6 +514,7 @@
       },
       {
         "title": "Quadruplicity",
+        "sort_key": "quadruplicity",
         "artist": "LucaProject vs. NeLiME",
         "cover": "music/Quadruplicity.webp",
         "src": "music/Quadruplicity.ogg",
@@ -470,6 +523,7 @@
       },
       {
         "title": "The Promised Land (NewEra Remix)",
+        "sort_key": "thepromisedlandneweraremix",
         "artist": "HyuN relays to Iris",
         "cover": "music/TPLN.webp",
         "src": "music/TPLN.ogg",
@@ -478,6 +532,7 @@
       },
       {
         "title": "Uchronia",
+        "sort_key": "uchronia",
         "artist": "7mai",
         "cover": "music/Uchronia.webp",
         "src": "music/Uchronia.ogg",
@@ -486,6 +541,7 @@
       },
       {
         "title": "伊天珀凌",
+        "sort_key": "yitianboling",
         "artist": "南愁Nanchou",
         "cover": "music/yitianboling.webp",
         "src": "music/yitianboling.ogg",
@@ -494,6 +550,7 @@
       },
       {
         "title": "Fractured Skies",
+        "sort_key": "fracturedskies",
         "artist": "Flay! feat. xia & Yoominel",
         "cover": "music/fracturedskies.webp",
         "src": "music/fracturedskies.ogg",
@@ -517,6 +574,7 @@
     "songs": [
       {
         "title": "BITE!咬合力",
+        "sort_key": "biteyaoheli",
         "artist": "雷雨心/HOYO-Mix",
         "cover": "music/bite.webp",
         "src": "music/bite.ogg",
@@ -525,6 +583,7 @@
       },
       {
         "title": "Blazing Heart",
+        "sort_key": "blazingheart",
         "artist": "Chrissy Costanza/HOYO-Mix",
         "cover": "music/blazingheart.webp",
         "src": "music/blazingheart.ogg",
@@ -533,6 +592,7 @@
       },
       {
         "title": "不眠之夜",
+        "sort_key": "bumianzhiye",
         "artist": "张杰/HOYO-Mix",
         "cover": "music/bumianzhiye.webp",
         "src": "music/bumianzhiye.ogg",
@@ -541,6 +601,7 @@
       },
       {
         "title": "痴人说梦",
+        "sort_key": "chirenshuomeng",
         "artist": "HOYO-Mix",
         "cover": "music/chirenshuomeng.webp",
         "src": "music/chirenshuomeng.ogg",
@@ -549,6 +610,7 @@
       },
       {
         "title": "拂晓",
+        "sort_key": "fuxiao",
         "artist": "NIDA/HOYO-Mix",
         "cover": "music/fuxiao.webp",
         "src": "music/fuxiao.ogg",
@@ -557,6 +619,7 @@
       },
       {
         "title": "献向镜水的月光 Song to the Mirrored Moon",
+        "sort_key": "xianxiangjingshuideyueguangsongtothemirroredmoon",
         "artist": "HOYO-Mix",
         "cover": "music/glby.webp",
         "src": "music/glby.ogg",
@@ -565,6 +628,7 @@
       },
       {
         "title": "何者",
+        "sort_key": "hezhe",
         "artist": "谭晶/HOYO-Mix",
         "cover": "music/hezhe.webp",
         "src": "music/hezhe.ogg",
@@ -573,6 +637,7 @@
       },
       {
         "title": "Moon Halo",
+        "sort_key": "moonhalo",
         "artist": "茶理理/TetraCalyx/Hanser/HOYO-Mix",
         "cover": "music/moonhalo.webp",
         "src": "music/moonhalo.ogg",
@@ -581,6 +646,7 @@
       },
       {
         "title": "轻涟 La vaguelette",
+        "sort_key": "qinglianlavaguelette",
         "artist": "Cécilia Cara/HOYO-Mix",
         "cover": "music/qinglian.webp",
         "src": "music/qinglian.ogg",
@@ -589,6 +655,7 @@
       },
       {
         "title": "日冕 Coronal Radiance",
+        "sort_key": "rimiancoronalradiance",
         "artist": "HOYO-Mix",
         "cover": "music/xingyumingtu.webp",
         "src": "music/rimian.ogg",
@@ -597,6 +664,7 @@
       },
       {
         "title": "TruE",
+        "sort_key": "true",
         "artist": "黄龄/HOYO-Mix",
         "cover": "music/true.webp",
         "src": "music/true.ogg",
@@ -605,6 +673,7 @@
       },
       {
         "title": "昔涟",
+        "sort_key": "xilian",
         "artist": "张韶涵/HOYO-Mix",
         "cover": "music/xilian.webp",
         "src": "music/xilian.ogg",
@@ -613,6 +682,7 @@
       },
       {
         "title": "星间旅行",
+        "sort_key": "xingjianlvxing",
         "artist": "茶理理理子/HOYO-Mix",
         "cover": "music/xingjianlvxing.webp",
         "src": "music/xingjianlvxing.ogg",
@@ -621,6 +691,7 @@
       },
       {
         "title": "耀斑",
+        "sort_key": "yaoban",
         "artist": "YMIR/HOYO-Mix",
         "cover": "music/yaoban.webp",
         "src": "music/yaoban.ogg",
@@ -629,6 +700,7 @@
       },
       {
         "title": "野火 WildFire",
+        "sort_key": "yehuowildfire",
         "artist": "Jonathan Steingard/HOYO-Mix",
         "cover": "music/yehuo.webp",
         "src": "music/yehuo.ogg",
@@ -637,6 +709,7 @@
       },
       {
         "title": "再度和你 With You Once More",
+        "sort_key": "zaiduheniwithyouoncemore",
         "artist": "HOYO-Mix",
         "cover": "music/xingyumingtu.webp",
         "src": "music/zaiduheni.ogg",
@@ -653,6 +726,7 @@
     "songs": [
       {
         "title": "在银河中孤独摇摆",
+        "sort_key": "zaiyinhezhongguduyaobai",
         "artist": "知更鸟/HOYO-Mix/chevy",
         "cover": "music/bird1234.webp",
         "src": "music/bird1.ogg",
@@ -661,6 +735,7 @@
       },
       {
         "title": "使一颗心免于哀伤",
+        "sort_key": "shiyikexinmianyuaishang",
         "artist": "知更鸟/HOYO-Mix/chevy",
         "cover": "music/bird1234.webp",
         "src": "music/bird2.ogg",
@@ -669,6 +744,7 @@
       },
       {
         "title": "希望有羽毛和翅膀",
+        "sort_key": "xiwangyouyumaohechibang",
         "artist": "知更鸟/HOYO-Mix/chevy",
         "cover": "music/bird1234.webp",
         "src": "music/bird3.ogg",
@@ -677,6 +753,7 @@
       },
       {
         "title": "若我不曾见过太阳",
+        "sort_key": "ruowobucengjianguotaiyang",
         "artist": "知更鸟/HOYO-Mix/chevy",
         "cover": "music/bird1234.webp",
         "src": "music/bird4.ogg",
@@ -685,6 +762,7 @@
       },
       {
         "title": "唯有追赶风的方向",
+        "sort_key": "weiyouzhuiganfengdefangxiang",
         "artist": "知更鸟/HOYO-Mix/chevy",
         "cover": "music/bird5.webp",
         "src": "music/bird5.ogg",
