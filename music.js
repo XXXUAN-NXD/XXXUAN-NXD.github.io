@@ -248,15 +248,22 @@
 
       musicData = data.filter(a => a && typeof a === 'object' && !Array.isArray(a));
 
-      // 👇 新增：写一个通用排序函数
       const sortSongs = (songList) => {
         if (!Array.isArray(songList)) return;
+
+        // 使用字母表规则的本地化比较器
+        const collator = new Intl.Collator('en', {
+          sensitivity: 'base', // 忽略大小写差异
+          numeric: true        // 数字按大小排（比如 2 排在 10 前面）
+        });
+
         songList.sort((a, b) => {
-          // 取标题，转小写，如果为空则当做空字符串处理
-          const titleA = (a.title || '').toLowerCase();
-          const titleB = (b.title || '').toLowerCase();
-          // 使用 localeCompare 进行自然语言排序（中文按拼音，日文按五十音，英文按字母）
-          return titleA.localeCompare(titleB, 'zh-CN');
+          // 优先使用 sort_key，如果没有（比如以后新加的歌忘了填），就回退用 title 转小写
+          const keyA = (a.sort_key || a.title || '').toLowerCase().trim();
+          const keyB = (b.sort_key || b.title || '').toLowerCase().trim();
+
+          // 此时 keyA 和 keyB 应该都是纯英文小写字母了，直接比大小
+          return collator.compare(keyA, keyB);
         });
       };
 
