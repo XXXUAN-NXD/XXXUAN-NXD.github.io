@@ -50,6 +50,31 @@
     }
   } catch (e) { console.warn('主题色加载失败:', e); }
 
+  /* ================= 1.5 背景同步（跟随主页） ================= */
+  (async () => {
+    try {
+      if (location.protocol === 'file:') return;
+      const savedId = localStorage.getItem('archive-bg-id');
+      const data = await fetchJson('bg.json');
+      if (!Array.isArray(data) || !data.length) return;
+
+      const bg = data.find(b => b && b.id === savedId) || data[0];
+      if (!bg || !bg.file) return;
+
+      const file = String(bg.file).trim();
+      if (/^(javascript|vbscript|data):/i.test(file)) return;
+
+      const img = new Image();
+      img.onload = () => {
+        document.documentElement.style.setProperty(
+          '--bg-image',
+          `url("${file.replace(/"/g, '\\"')}")`
+        );
+      };
+      img.src = file;
+    } catch { /* 静默失败，CSS 的 fallback 会兜底 */ }
+  })();
+
   /* ================= 2. DOM 元素（全部加 ?. 保护） ================= */
   const $ = (id) => document.getElementById(id);
   const albumContainer = $('album-container');
@@ -514,23 +539,42 @@
   }
 
   /* ================= 10. 搜索 ================= */
+  // ✨ 新增：净化字符串工具函数（去除所有空格和特殊标点，统一转小写）
+  function normalizeStr(str) {
+    if (!str) return '';
+    // \p{L} 匹配任何语言文字（中英日等），\p{N} 匹配数字。
+    // [^\p{L}\p{N}] 就是“除了文字和数字以外的所有东西”（包括空格、符号）。
+    return String(str).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  }
+
   let searchTimer;
   searchInput?.addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
       if (!currentAlbum || !currentAlbum.isVirtual) return;
-      const kw = searchInput.value.trim().toLowerCase();
+
+      // 👈 改动 1：把搜索词也净化一遍
+      const kw = normalizeStr(searchInput.value);
       if (!kw) { renderSongs(currentAlbum.songs); return; }
+
       const filtered = (currentAlbum.songs || []).filter(song => {
         if (!song) return false;
-        return (song.title || '').toLowerCase().includes(kw) ||
-          (song.artist || '').toLowerCase().includes(kw) ||
-          (song.notes || '').toLowerCase().includes(kw);
+
+        // 👈 改动 2：把目标字段净化，并且把 sort_key 加入搜索池
+        const titleStr = normalizeStr(song.title);
+        const artistStr = normalizeStr(song.artist);
+        const notesStr = normalizeStr(song.notes);
+        const sortKeyStr = normalizeStr(song.sort_key);
+
+        return titleStr.includes(kw) ||
+          artistStr.includes(kw) ||
+          notesStr.includes(kw) ||
+          sortKeyStr.includes(kw); // 👈 核心：sort_key 进池
       });
+
       renderSongs(filtered);
     }, 300);
   });
-
   /* ================= 11. 播放 ================= */
   function toggleDislike(song, card, btn) {
     if (dislikedSongs.has(song.src)) {

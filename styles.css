@@ -41,7 +41,7 @@
  body {
    min-height: 100%;
    margin: 0;
-   background: #0a0f12 url('XXXUANBG.webp') no-repeat center center / cover fixed;
+   background: #0a0f12 var(--bg-image, url('XXXUANBG.webp')) no-repeat center center / cover fixed;
    color: #fff;
    font-family: var(--font-sans);
    overflow: hidden;
@@ -885,6 +885,11 @@
      right: 24px;
    }
 
+   .ui-toggle-wrap {
+     bottom: 75px;
+     right: 64px;
+   }
+
    .terminal-panel {
      padding: 20px;
    }
@@ -1021,4 +1026,160 @@
  /* 锚点跳转时的留白 */
  .link-group {
    scroll-margin-top: 10px;
+ }
+
+ /* ========== 背景画廊卡片 ========== */
+ .bg-card {
+   position: relative;
+   background: rgba(255, 255, 255, 0.05);
+   border: 1px solid rgba(var(--accent-rgb), 0.3);
+   border-radius: 15px;
+   padding: 15px;
+   cursor: pointer;
+   transition: all 0.3s;
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+ }
+
+ .bg-card:hover,
+ .bg-card:focus-visible {
+   background: rgba(255, 255, 255, 0.1);
+   border-color: var(--accent);
+   box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.2);
+   transform: translateY(-3px);
+ }
+
+ .bg-card:focus-visible {
+   outline: 2px solid var(--accent);
+   outline-offset: 3px;
+ }
+
+ .bg-card.is-active {
+   border-color: var(--accent);
+   box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.35);
+ }
+
+ .bg-card.is-active::after {
+   content: '✓ 当前';
+   position: absolute;
+   top: 10px;
+   right: 10px;
+   background: var(--accent);
+   color: #000;
+   font-size: 12px;
+   font-weight: bold;
+   padding: 3px 10px;
+   border-radius: 12px;
+ }
+
+ .bg-thumb {
+   width: 100%;
+   aspect-ratio: 16 / 9;
+   object-fit: cover;
+   border-radius: 10px;
+   background: #111;
+ }
+
+ .bg-name {
+   font-size: 15px;
+   font-weight: bold;
+   color: var(--accent);
+ }
+
+ .bg-credit {
+   font-size: 12px;
+   color: #aaa;
+   line-height: 1.6;
+ }
+
+ /* ========== 换行支持（\n → 视觉换行） ========== */
+ .clock-text,
+ .essay-card p,
+ .friend-name,
+ .friend-desc,
+ .album-name,
+ .copyright-text,
+ .term-label,
+ .term-subtext,
+ .essay-empty,
+ .essay-error,
+ .modal-hint,
+ .noscript-warning,
+ .bg-note,
+ .bg-name,
+ .bg-credit {
+   white-space: pre-line;
+ }
+ /* ========== 隐藏 UI 按钮 ========== */
+ .ui-toggle-wrap {
+   position: fixed;
+   bottom: 75px;
+   right: 65px;
+   width: 32px;
+   height: 32px;
+   border-radius: 50%;
+   background-color: var(--panel);
+   border: 1px solid var(--accent);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+   z-index: 100;
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+   transition: transform 0.3s, box-shadow 0.3s, opacity 0.35s ease;
+ }
+
+ .ui-toggle-wrap:hover {
+   transform: scale(1.1);
+   box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.4);
+ }
+
+ .ui-toggle-wrap:focus-visible {
+   outline: 2px solid var(--accent);
+   outline-offset: 3px;
+ }
+
+ .ui-toggle-icon {
+   font-size: 16px;
+   pointer-events: none;
+   color: var(--accent);
+ }
+
+ /* ========== 隐藏 UI 模式 ========== */
+ .content,
+ .projects,
+ .footer {
+   transition: opacity 0.35s ease;
+ }
+
+ body.ui-hidden .content,
+ body.ui-hidden .projects,
+ body.ui-hidden .footer,
+ body.ui-hidden .music-btn,
+ body.ui-hidden .color-picker-wrap,
+ body.ui-hidden .ui-toggle-wrap,
+ body.ui-hidden .top-info {
+   opacity: 0;
+   visibility: hidden;
+   pointer-events: none;
+ }
+
+ /* ========== 恢复提示条 ========== */
+ .restore-hint {
+   position: fixed;
+   bottom: 40px;
+   left: 50%;
+   transform: translateX(-50%);
+   background: rgba(0, 0, 0, 0.85);
+   border: 1px solid var(--accent);
+   color: var(--accent);
+   padding: 10px 22px;
+   border-radius: 30px;
+   font-size: 14px;
+   letter-spacing: 1px;
+   z-index: 200;
+   pointer-events: none;
+   white-space: nowrap;
+   animation: fadeIn 0.3s ease both;
  }

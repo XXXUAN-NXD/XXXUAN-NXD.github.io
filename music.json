@@ -776,7 +776,107 @@
     "album_cover": "music/liuxingdeguiji.webp",
     "description": "收录原神交响乐",
     "copyright": "©HOYO-Mix/miHoYo-本专辑音频及图片素材来源于HOYO-Mix官方，仅供个人编程学习、测试与欣赏使用，版权归上海米哈游网络科技所有，请勿用于任何商业用途。",
-    "songs": []
+    "songs": [
+      {
+        "title": "苍原的颂灵歌 Anthem of the Savannah",
+        "sort_key": "cangyuandesonglinggeanthemofthesavannah",
+        "artist": "HOYO-Mix",
+        "cover": "music/nata.webp",
+        "src": "music/AnthemoftheSavannah.ogg",
+        "notes": "《原神-炽炎交逐之原 Land of Tleyaoyotl/纳塔战簿 Battles of Natlan》",
+        "lyrics": ""
+      },
+      {
+        "title": "枫丹 Fontaine",
+        "sort_key": "fengdanfontaine",
+        "artist": "HOYO-Mix",
+        "cover": "music/fengdan.webp",
+        "src": "music/Fontaine.ogg",
+        "notes": "《白露澈明之泉 Fountain of Belleau/律典的颂诗 Chanson of Justice and Impartiality》",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "God-Devouring Mania 噬神巨蛇的狂舞",
+        "sort_key": "goddevouringmaniashishenjushedekuangwu",
+        "artist": "HOYO-Mix",
+        "cover": "music/xumi2.webp",
+        "src": "music/God-DevouringMania.ogg",
+        "notes": "《啁哳流变之砂 The Unfathomable Sand Dunes/须弥斗战篇2 Battles of Sumeru 2》",
+        "lyrics": ""
+      },
+      {
+        "title": "纳塔 Natlan",
+        "sort_key": "natanatlan",
+        "artist": "HOYO-Mix",
+        "cover": "music/nata.webp",
+        "src": "music/Natlan.ogg",
+        "notes": "《原神-炽炎交逐之原 Land of Tleyaoyotl/万火燎烈的祭场 Altar of Ardor Ablaze》",
+        "lyrics": ""
+      },
+      {
+        "title": "挪德卡莱 Nod Krai",
+        "sort_key": "nuodekalainodkrai",
+        "artist": "HOYO-Mix&AURORA",
+        "cover": "music/nuodekalai.webp",
+        "src": "music/Nod-Krai.ogg",
+        "notes": "《幽暮衬映之月 Outside It Is Growing Dark/霭空下的宁处 Peace Dropping from The Veils of The Moonlight》",
+        "lyrics": ""
+      },
+      {
+        "title": "Polumnia Omnia 三千娑世御咏歌",
+        "sort_key": "polumniaomniasanqiansuoshiyuyongge",
+        "artist": "HOYO-Mix",
+        "cover": "music/xumi2.webp",
+        "src": "music/PolumniaOmnia.ogg",
+        "notes": "《啁哳流变之砂 The Unfathomable Sand Dunes/须弥斗战篇2 Battles of Sumeru 2》",
+        "lyrics": ""
+      },
+      {
+        "title": "花与剑的轮舞 Rondeau des fleurs et des rapieres",
+        "sort_key": "huayujiandelunwurondeaudesfleursetdesrapieres",
+        "artist": "HOYO-Mix",
+        "cover": "music/fengdan.webp",
+        "src": "music/Rondeaudesfleursetdesrapieres.ogg",
+        "notes": "《白露澈明之泉 Fountain of Belleau/枫丹战记 La bataille de Fontaine》",
+        "lyrics": ""
+      },
+      {
+        "title": "至冬 Snezhnaya",
+        "sort_key": "zhidongsnezhnaya",
+        "artist": "HOYO-Mix",
+        "cover": "music/zhidong.webp",
+        "src": "music/Snezhnaya.ogg",
+        "notes": "《悯宥慈怜之垠 Where Mercy Endures/漫卷霜色 Swept in Frost》",
+        "lyrics": ""
+      },
+      {
+        "title": "须弥 Sumeru",
+        "sort_key": "xumisumeru",
+        "artist": "HOYO-Mix",
+        "cover": "music/xumi1.webp",
+        "src": "music/Sumeru.ogg",
+        "notes": "《智妙明论之林 Forest of Jnana and Vidya/掩冉众叶的居所 Dwelling Where Everlasting Spring Abides》",
+        "lyrics": ""
+      },
+      {
+        "title": "洄映的漩流 Swirls of the Stream",
+        "sort_key": "huiyingdexuanliuswirlsofthestream",
+        "artist": "HOYO-Mix",
+        "cover": "music/xumi1.webp",
+        "src": "music/SwirlsoftheStream.ogg",
+        "notes": "《智妙明论之林 Forest of Jnana and Vidya/须弥斗战篇 Battles of Sumeru》",
+        "lyrics": ""
+      },
+      {
+        "title": "冰湖的凯旋礼 Triumphant Helce",
+        "sort_key": "binghudekaixuanlitriumphanthelce",
+        "artist": "HOYO-Mix",
+        "cover": "music/zhidong.webp",
+        "src": "music/Triumphanthelce.ogg",
+        "notes": "《悯宥慈怜之垠 Where Mercy Endures/恍影憧憧 Shifting Shadows, Wavering Minds》",
+        "lyrics": ""
+      }
+    ]
   },
   {
     "album_name": "Alan Walker精选集",

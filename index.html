@@ -17,7 +17,7 @@
   <noscript>
     <div class="noscript-warning">本站需要启用 JavaScript 才能加载随笔手记与友情链接。</div>
   </noscript>
-  <div class="top-info" id="bgm-info" role="status" aria-live="polite" hidden>BGM：25時の情熱Inst. -カンザキイオリ<br>© SEGA / ©
+  <div class="top-info" id="bgm-info" role="status" aria-live="polite" hidden>BGM：25時の情熱Inst. -カンザキイオリ<br>Copyrights:© SEGA / ©
     Colorful Palette Inc.</div>
 
   <div class="content">
@@ -32,6 +32,8 @@
       <button id="open-intro" class="intro-btn" type="button">👤 关于开发者</button>
       <button id="open-links" class="intro-btn" type="button">🔗 友情链接</button>
       <button id="open-stats" class="intro-btn" type="button">📊 终端监控</button>
+      <!-- 👇 新增 -->
+      <button id="open-bg" class="intro-btn" type="button">🖼️ 更换背景</button>
     </div>
   </div>
 
@@ -198,6 +200,22 @@
     </div>
   </div>
 
+  <!-- 👇 新增：背景画廊弹窗 -->
+  <div id="bg-modal" class="essay-modal" role="dialog" aria-modal="true" aria-labelledby="bg-modal-title" aria-hidden="true">
+    <div class="essay-header">
+      <div class="modal-title-group">
+        <h2 id="bg-modal-title" class="modal-title">背景画廊 - Background Gallery</h2>
+        <span class="modal-hint">💡 点击卡片切换背景</span>
+      </div>
+      <button id="close-bg" class="close-btn" type="button" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-scroll-body">
+      <div class="essay-content" id="bg-list-container">
+        <p class="essay-empty">正在加载背景...</p>
+      </div>
+    </div>
+  </div>
+
   <!-- ========== 通用详情页 ========== -->
   <div id="essay-detail-view" class="essay-detail-view" role="dialog" aria-modal="true" aria-labelledby="detail-title"
     aria-hidden="true">
@@ -227,6 +245,11 @@
   <div class="color-picker-wrap" title="自定义主题色">
     <input type="color" id="theme-color-picker" value="#00ffcc" aria-label="自定义主题色">
     <span class="color-picker-icon">🎨</span>
+  </div>
+
+  <!-- 👇 新增：隐藏 UI 按钮 -->
+  <div class="ui-toggle-wrap" id="ui-toggle-wrap" title="隐藏界面 (Alt + D)" role="button" tabindex="0" aria-label="隐藏界面">
+    <span class="ui-toggle-icon">👁</span>
   </div>
 
   <script src="common.js"></script>

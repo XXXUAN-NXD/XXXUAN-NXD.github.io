@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五十音图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 30%, #e8eaf6 70%, #e0f7fa 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            color: #4a148c;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7b1fa2;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        /* Tab 导航 */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            background: white;
+            color: #6a1b9a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #7b1fa2, #4a148c);
+            color: white;
+        }
+
+        /* 表格通用样式 */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            text-align: center;
+            color: #4a148c;
+            margin: 20px 0 15px;
+            font-size: 1.3em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .header-row th {
+            background: linear-gradient(135deg, #7b1fa2, #4a148c);
+            color: white;
+            padding: 12px 8px;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        .row-label {
+            background: linear-gradient(135deg, #ce93d8, #ab47bc);
+            color: white;
+            font-weight: bold;
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 1em;
+            width: 60px;
+        }
+
+        .kana-cell {
+            padding: 0;
+            text-align: center;
+            border: 1px solid #f3e5f5;
+            transition: all 0.2s ease;
+            cursor: default;
+            position: relative;
+        }
+
+        .kana-cell:hover {
+            background: #f3e5f5;
+            transform: scale(1.05);
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(123, 31, 162, 0.3);
+        }
+
+        .kana-inner {
+            padding: 10px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .kana-char {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #2e1065;
+            line-height: 1.2;
+        }
+
+        .kana-romaji {
+            font-size: 0.75em;
+            color: #e91e63;
+            font-weight: 600;
+        }
+
+        .kana-hira {
+            font-size: 0.85em;
+            color: #6a1b9a;
+        }
+
+        /* 空单元格 */
+        .empty-cell {
+            background: #fafafa;
+            color: #ccc;
+        }
+
+        /* 特殊单元格颜色 */
+        .kana-cell.vowel {
+            background: #fff3e0;
+        }
+        .kana-cell.vowel .kana-char {
+            color: #e65100;
+        }
+
+        .kana-cell.k-row {
+            background: #e8f5e9;
+        }
+        .kana-cell.k-row .kana-char {
+            color: #1b5e20;
+        }
+
+        .kana-cell.s-row {
+            background: #e3f2fd;
+        }
+        .kana-cell.s-row .kana-char {
+            color: #0d47a1;
+        }
+
+        .kana-cell.t-row {
+            background: #fce4ec;
+        }
+        .kana-cell.t-row .kana-char {
+            color: #880e4f;
+        }
+
+        .kana-cell.n-row {
+            background: #f1f8e9;
+        }
+        .kana-cell.n-row .kana-char {
+            color: #33691e;
+        }
+
+        .kana-cell.h-row {
+            background: #e0f7fa;
+        }
+        .kana-cell.h-row .kana-char {
+            color: #006064;
+        }
+
+        .kana-cell.m-row {
+            background: #fff8e1;
+        }
+        .kana-cell.m-row .kana-char {
+            color: #f57f17;
+        }
+
+        .kana-cell.y-row {
+            background: #f3e5f5;
+        }
+        .kana-cell.y-row .kana-char {
+            color: #6a1b9a;
+        }
+
+        .kana-cell.r-row {
+            background: #ffebee;
+        }
+        .kana-cell.r-row .kana-char {
+            color: #b71c1c;
+        }
+
+        .kana-cell.w-row {
+            background: #e8eaf6;
+        }
+        .kana-cell.w-row .kana-char {
+            color: #1a237e;
+        }
+
+        /* 浊音颜色 */
+        .dakuten .kana-char {
+            color: #b71c1c !important;
+        }
+        .dakuten {
+            background: #fff0f0;
+        }
+
+        .handakuten .kana-char {
+            color: #0d47a1 !important;
+        }
+        .handakuten {
+            background: #f0f7ff;
+        }
+
+        /* 发音提示 */
+        .tip-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #7b1fa2;
+        }
+
+        .tip-box h3 {
+            color: #4a148c;
+            margin-bottom: 10px;
+        }
+
+        .tip-box p, .tip-box li {
+            color: #555;
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+
+        .tip-box ul {
+            padding-left: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            .kana-char { font-size: 1.3em; }
+            .kana-romaji { font-size: 0.65em; }
+            .kana-hira { font-size: 0.75em; }
+            .row-label { width: 40px; font-size: 0.85em; }
+            .header-row th { font-size: 0.85em; padding: 8px 4px; }
+            table { font-size: 0.9em; }
+        }
+
+        @media (max-width: 480px) {
+            .kana-char { font-size: 1.1em; }
+            .kana-inner { padding: 6px 3px; }
+            .row-label { width: 35px; font-size: 0.75em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌸 五十音图 🌸</h1>
+        <p class="subtitle">Hiragana & Katakana Chart — 日语学习必备</p>
+
+        <!-- Tab 导航 -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('gojuon')">清音（五十音）</button>
+            <button class="tab-btn" onclick="switchTab('dakuten')">浊音・半浊音</button>
+            <button class="tab-btn" onclick="switchTab('youon')">拗音</button>
+        </div>
+
+        <!-- ===== 清音 ===== -->
+        <div class="tab-content active" id="tab-gojuon">
+            <p class="section-title">📖 平假名 + 片假名 + 罗马音</p>
+            <table>
+                <tr class="header-row">
+                    <th>段</th>
+                    <th>あ段 (a)</th>
+                    <th>い段 (i)</th>
+                    <th>う段 (u)</th>
+                    <th>え段 (e)</th>
+                    <th>お段 (o)</th>
+                </tr>
+                <!-- あ行 -->
+                <tr>
+                    <td class="row-label vowel">あ<br>行</td>
+                    <td class="kana-cell vowel"><div class="kana-inner"><span class="kana-char">あア</span><span class="kana-romaji">a</span><span class="kana-hira">a</span></div></td>
+                    <td class="kana-cell vowel"><div class="kana-inner"><span class="kana-char">いイ</span><span class="kana-romaji">i</span><span class="kana-hira">i</span></div></td>
+                    <td class="kana-cell vowel"><div class="kana-inner"><span class="kana-char">うウ</span><span class="kana-romaji">u</span><span class="kana-hira">u</span></div></td>
+                    <td class="kana-cell vowel"><div class="kana-inner"><span class="kana-char">えエ</span><span class="kana-romaji">e</span><span class="kana-hira">e</span></div></td>
+                    <td class="kana-cell vowel"><div class="kana-inner"><span class="kana-char">おオ</span><span class="kana-romaji">o</span><span class="kana-hira">o</span></div></td>
+                </tr>
+                <!-- か行 -->
+                <tr>
+                    <td class="row-label k-row">か<br>行</td>
+                    <td class="kana-cell k-row"><div class="kana-inner"><span class="kana-char">かカ</span><span class="kana-romaji">ka</span><span class="kana-hira">ka</span></div></td>
+                    <td class="kana-cell k-row"><div class="kana-inner"><span class="kana-char">きキ</span><span class="kana-romaji">ki</span><span class="kana-hira">ki</span></div></td>
+                    <td class="kana-cell k-row"><div class="kana-inner"><span class="kana-char">くク</span><span class="kana-romaji">ku</span><span class="kana-hira">ku</span></div></td>
+                    <td class="kana-cell k-row"><div class="kana-inner"><span class="kana-char">けケ</span><span class="kana-romaji">ke</span><span class="kana-hira">ke</span></div></td>
+                    <td class="kana-cell k-row"><div class="kana-inner"><span class="kana-char">こコ</span><span class="kana-romaji">ko</span><span class="kana-hira">ko</span></div></td>
+                </tr>
+                <!-- さ行 -->
+                <tr>
+                    <td class="row-label s-row">さ<br>行</td>
+                    <td class="kana-cell s-row"><div class="kana-inner"><span class="kana-char">さサ</span><span class="kana-romaji">sa</span><span class="kana-hira">sa</span></div></td>
+                    <td class="kana-cell s-row"><div class="kana-inner"><span class="kana-char">しシ</span><span class="kana-romaji">shi</span><span class="kana-hira">si</span></div></td>
+                    <td class="kana-cell s-row"><div class="kana-inner"><span class="kana-char">すス</span><span class="kana-romaji">su</span><span class="kana-hira">su</span></div></td>
+                    <td class="kana-cell s-row"><div class="kana-inner"><span class="kana-char">せセ</span><span class="kana-romaji">se</span><span class="kana-hira">se</span></div></td>
+                    <td class="kana-cell s-row"><div class="kana-inner"><span class="kana-char">そソ</span><span class="kana-romaji">so</span><span class="kana-hira">so</span></div></td>
+                </tr>
+                <!-- た行 -->
+                <tr>
+                    <td class="row-label t-row">た<br>行</td>
+                    <td class="kana-cell t-row"><div class="kana-inner"><span class="kana-char">たタ</span><span class="kana-romaji">ta</span><span class="kana-hira">ta</span></div></td>
+                    <td class="kana-cell t-row"><div class="kana-inner"><span class="kana-char">ちチ</span><span class="kana-romaji">chi</span><span class="kana-hira">ti</span></div></td>
+                    <td class="kana-cell t-row"><div class="kana-inner"><span class="kana-char">つツ</span><span class="kana-romaji">tsu</span><span class="kana-hira">tu</span></div></td>
+                    <td class="kana-cell t-row"><div class="kana-inner"><span class="kana-char">てテ</span><span class="kana-romaji">te</span><span class="kana-hira">te</span></div></td>
+                    <td class="kana-cell t-row"><div class="kana-inner"><span class="kana-char">とト</span><span class="kana-romaji">to</span><span class="kana-hira">to</span></div></td>
+                </tr>
+                <!-- な行 -->
+                <tr>
+                    <td class="row-label n-row">な<br>行</td>
+                    <td class="kana-cell n-row"><div class="kana-inner"><span class="kana-char">なナ</span><span class="kana-romaji">na</span><span class="kana-hira">na</span></div></td>
+                    <td class="kana-cell n-row"><div class="kana-inner"><span class="kana-char">にニ</span><span class="kana-romaji">ni</span><span class="kana-hira">ni</span></div></td>
+                    <td class="kana-cell n-row"><div class="kana-inner"><span class="kana-char">ぬヌ</span><span class="kana-romaji">nu</span><span class="kana-hira">nu</span></div></td>
+                    <td class="kana-cell n-row"><div class="kana-inner"><span class="kana-char">ねネ</span><span class="kana-romaji">ne</span><span class="kana-hira">ne</span></div></td>
+                    <td class="kana-cell n-row"><div class="kana-inner"><span class="kana-char">のノ</span><span class="kana-romaji">no</span><span class="kana-hira">no</span></div></td>
+                </tr>
+                <!-- は行 -->
+                <tr>
+                    <td class="row-label h-row">は<br>行</td>
+                    <td class="kana-cell h-row"><div class="kana-inner"><span class="kana-char">はハ</span><span class="kana-romaji">ha</span><span class="kana-hira">ha</span></div></td>
+                    <td class="kana-cell h-row"><div class="kana-inner"><span class="kana-char">ひヒ</span><span class="kana-romaji">hi</span><span class="kana-hira">hi</span></div></td>
+                    <td class="kana-cell h-row"><div class="kana-inner"><span class="kana-char">ふフ</span><span class="kana-romaji">fu</span><span class="kana-hira">hu</span></div></td>
+                    <td class="kana-cell h-row"><div class="kana-inner"><span class="kana-char">へヘ</span><span class="kana-romaji">he</span><span class="kana-hira">he</span></div></td>
+                    <td class="kana-cell h-row"><div class="kana-inner"><span class="kana-char">ほホ</span><span class="kana-romaji">ho</span><span class="kana-hira">ho</span></div></td>
+                </tr>
+                <!-- ま行 -->
+                <tr>
+                    <td class="row-label m-row">ま<br>行</td>
+                    <td class="kana-cell m-row"><div class="kana-inner"><span class="kana-char">まマ</span><span class="kana-romaji">ma</span><span class="kana-hira">ma</span></div></td>
+                    <td class="kana-cell m-row"><div class="kana-inner"><span class="kana-char">みミ</span><span class="kana-romaji">mi</span><span class="kana-hira">mi</span></div></td>
+                    <td class="kana-cell m-row"><div class="kana-inner"><span class="kana-char">むム</span><span class="kana-romaji">mu</span><span class="kana-hira">mu</span></div></td>
+                    <td class="kana-cell m-row"><div class="kana-inner"><span class="kana-char">めメ</span><span class="kana-romaji">me</span><span class="kana-hira">me</span></div></td>
+                    <td class="kana-cell m-row"><div class="kana-inner"><span class="kana-char">もモ</span><span class="kana-romaji">mo</span><span class="kana-hira">mo</span></div></td>
+                </tr>
+                <!-- や行 -->
+                <tr>
+                    <td class="row-label y-row">や<br>行</td>
+                    <td class="kana-cell y-row"><div class="kana-inner"><span class="kana-char">やヤ</span><span class="kana-romaji">ya</span><span class="kana-hira">ya</span></div></td>
+                    <td class="kana-cell empty-cell"><div class="kana-inner"><span class="kana-char">—</span></div></td>
+                    <td class="kana-cell y-row"><div class="kana-inner"><span class="kana-char">ゆユ</span><span class="kana-romaji">yu</span><span class="kana-hira">yu</span></div></td>
+                    <td class="kana-cell empty-cell"><div class="kana-inner"><span class="kana-char">—</span></div></td>
+                    <td class="kana-cell y-row"><div class="kana-inner"><span class="kana-char">よヨ</span><span class="kana-romaji">yo</span><span class="kana-hira">yo</span></div></td>
+                </tr>
+                <!-- ら行 -->
+                <tr>
+                    <td class="row-label r-row">ら<br>行</td>
+                    <td class="kana-cell r-row"><div class="kana-inner"><span class="kana-char">らラ</span><span class="kana-romaji">ra</span><span class="kana-hira">ra</span></div></td>
+                    <td class="kana-cell r-row"><div class="kana-inner"><span class="kana-char">りリ</span><span class="kana-romaji">ri</span><span class="kana-hira">ri</span></div></td>
+                    <td class="kana-cell r-row"><div class="kana-inner"><span class="kana-char">るル</span><span class="kana-romaji">ru</span><span class="kana-hira">ru</span></div></td>
+                    <td class="kana-cell r-row"><div class="kana-inner"><span class="kana-char">れレ</span><span class="kana-romaji">re</span><span class="kana-hira">re</span></div></td>
+                    <td class="kana-cell r-row"><div class="kana-inner"><span class="kana-char">ろロ</span><span class="kana-romaji">ro</span><span class="kana-hira">ro</span></div></td>
+                </tr>
+                <!-- わ行 -->
+                <tr>
+                    <td class="row-label w-row">わ<br>行</td>
+                    <td class="kana-cell w-row"><div class="kana-inner"><span class="kana-char">わワ</span><span class="kana-romaji">wa</span><span class="kana-hira">wa</span></div></td>
+                    <td class="kana-cell empty-cell"><div class="kana-inner"><span class="kana-char">—</span></div></td>
+                    <td class="kana-cell empty-cell"><div class="kana-inner"><span class="kana-char">—</span></div></td>
+                    <td class="kana-cell w-row"><div class="kana-inner"><span class="kana-char">をヲ</span><span class="kana-romaji">wo</span><span class="kana-hira">wo</span></div></td>
+                    <td class="kana-cell empty-cell"><div class="kana-inner"><span class="kana-char">—</span></div></td>
+                </tr>
+                <!-- ん -->
+                <tr>
+                    <td class="row-label" style="background:#bdbdbd;">ん<br>行</td>
+                    <td class="kana-cell" style="background:#f5f5f5;"><div class="kana-inner"><span class="kana-char">んン</span><span class="kana-romaji">n</span><span class="kana-hira">n</span></div></td>
+                    <td class="kana-cell empty-cell" colspan="4"><div class="kana-inner"><span style="color:#999;font-size:0.9em;">「ん」是拨音，单独占一格，可接在任何假名之后</span></div></td>
+                </tr>
+            </table>
+
+            <div class="tip-box">
+                <h3>💡 记忆小技巧</h3>
+                <ul>
+                    <li><b>あいうえお</b> 是五个元音，其他假名都是「辅音 + 元音」的组合</li>
+                    <li>每一<b>行</b>辅音相同（か行 = k + 五个元音），每一<b>段</b>元音相同（あ段 = 各辅音 + a）</li>
+                    <li>平假名（あ）用于日语固有词和语法，片假名（ア）用于外来语和强调</li>
+                    <li>「し」读 shi、「ち」读 chi、「つ」读 tsu、「ふ」读 fu，这几个是特殊读音要重点记忆</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== 浊音・半浊音 ===== -->
+        <div class="tab-content" id="tab-dakuten">
+            <p class="section-title">📖 浊音（濁音）・半浊音（半濁音）</p>
+            <table>
+                <tr class="header-row">
+                    <th>段</th>
+                    <th>あ段 (a)</th>
+                    <th>い段 (i)</th>
+                    <th>う段 (u)</th>
+                    <th>え段 (e)</th>
+                    <th>お段 (o)</th>
+                </tr>
+                <!-- が行 -->
+                <tr>
+                    <td class="row-label k-row">が<br>行</td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">がガ</span><span class="kana-romaji">ga</span><span class="kana-hira">ga</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぎギ</span><span class="kana-romaji">gi</span><span class="kana-hira">gi</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぐグ</span><span class="kana-romaji">gu</span><span class="kana-hira">gu</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">げゲ</span><span class="kana-romaji">ge</span><span class="kana-hira">ge</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ごゴ</span><span class="kana-romaji">go</span><span class="kana-hira">go</span></div></td>
+                </tr>
+                <!-- ざ行 -->
+                <tr>
+                    <td class="row-label s-row">ざ<br>行</td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ざザ</span><span class="kana-romaji">za</span><span class="kana-hira">za</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">じジ</span><span class="kana-romaji">ji</span><span class="kana-hira">zi</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ずズ</span><span class="kana-romaji">zu</span><span class="kana-hira">zu</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぜゼ</span><span class="kana-romaji">ze</span><span class="kana-hira">ze</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぞゾ</span><span class="kana-romaji">zo</span><span class="kana-hira">zo</span></div></td>
+                </tr>
+                <!-- だ行 -->
+                <tr>
+                    <td class="row-label t-row">だ<br>行</td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">だダ</span><span class="kana-romaji">da</span><span class="kana-hira">da</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぢヂ</span><span class="kana-romaji">ji</span><span class="kana-hira">di</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">づヅ</span><span class="kana-romaji">zu</span><span class="kana-hira">du</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">でデ</span><span class="kana-romaji">de</span><span class="kana-hira">de</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">どド</span><span class="kana-romaji">do</span><span class="kana-hira">do</span></div></td>
+                </tr>
+                <!-- ば行 -->
+                <tr>
+                    <td class="row-label h-row">ば<br>行</td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ばバ</span><span class="kana-romaji">ba</span><span class="kana-hira">ba</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">びビ</span><span class="kana-romaji">bi</span><span class="kana-hira">bi</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぶブ</span><span class="kana-romaji">bu</span><span class="kana-hira">bu</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">べベ</span><span class="kana-romaji">be</span><span class="kana-hira">be</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぼボ</span><span class="kana-romaji">bo</span><span class="kana-hira">bo</span></div></td>
+                </tr>
+                <!-- ぱ行（半浊音） -->
+                <tr>
+                    <td class="row-label h-row">ぱ<br>行</td>
+                    <td class="kana-cell handakuten"><div class="kana-inner"><span class="kana-char">ぱパ</span><span class="kana-romaji">pa</span><span class="kana-hira">pa</span></div></td>
+                    <td class="kana-cell handakuten"><div class="kana-inner"><span class="kana-char">ぴピ</span><span class="kana-romaji">pi</span><span class="kana-hira">pi</span></div></td>
+                    <td class="kana-cell handakuten"><div class="kana-inner"><span class="kana-char">ぷプ</span><span class="kana-romaji">pu</span><span class="kana-hira">pu</span></div></td>
+                    <td class="kana-cell handakuten"><div class="kana-inner"><span class="kana-char">ぺペ</span><span class="kana-romaji">pe</span><span class="kana-hira">pe</span></div></td>
+                    <td class="kana-cell handakuten"><div class="kana-inner"><span class="kana-char">ぽポ</span><span class="kana-romaji">po</span><span class="kana-hira">po</span></div></td>
+                </tr>
+            </table>
+
+            <div class="tip-box">
+                <h3>💡 浊音・半浊音说明</h3>
+                <ul>
+                    <li><b>浊音（゛）</b>：在假名右上角加两个点，表示声带振动。か→が、さ→ざ、た→だ、は→ば</li>
+                    <li><b>半浊音（゜）</b>：仅在は行上加小圆圈，表示轻爆破音。は→ぱ（pa/pi/pu/pe/po）</li>
+                    <li>「ぢ」和「じ」发音相同（ji），「づ」和「ず」发音相同（zu），但写法不同，用于不同词汇</li>
+                    <li>が行在词中时，常读作鼻音 nga（如 かがく→kangaku）</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== 拗音 ===== -->
+        <div class="tab-content" id="tab-youon">
+            <p class="section-title">📖 拗音（ようおん）— 由「い段假名 + や/ゆ/よ」缩小构成</p>
+            <table>
+                <tr class="header-row">
+                    <th>段</th>
+                    <th>や (ya)</th>
+                    <th>ゆ (yu)</th>
+                    <th>よ (yo)</th>
+                </tr>
+                <!-- き行 -->
+                <tr>
+                    <td class="row-label k-row">き<br>行</td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">きゃキャ</span><span class="kana-romaji">kya</span><span class="kana-hira">kya</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">きゅキュ</span><span class="kana-romaji">kyu</span><span class="kana-hira">kyu</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">きょキョ</span><span class="kana-romaji">kyo</span><span class="kana-hira">kyo</span></div></td>
+                </tr>
+                <!-- し行 -->
+                <tr>
+                    <td class="row-label s-row">し<br>行</td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">しゃシャ</span><span class="kana-romaji">sha</span><span class="kana-hira">sya</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">しゅシュ</span><span class="kana-romaji">shu</span><span class="kana-hira">syu</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">しょショ</span><span class="kana-romaji">sho</span><span class="kana-hira">syo</span></div></td>
+                </tr>
+                <!-- ち行 -->
+                <tr>
+                    <td class="row-label t-row">ち<br>行</td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">ちゃチャ</span><span class="kana-romaji">cha</span><span class="kana-hira">tya</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">ちゅチュ</span><span class="kana-romaji">chu</span><span class="kana-hira">tyu</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">ちょチョ</span><span class="kana-romaji">cho</span><span class="kana-hira">tyo</span></div></td>
+                </tr>
+                <!-- に行 -->
+                <tr>
+                    <td class="row-label n-row">に<br>行</td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">にゃニャ</span><span class="kana-romaji">nya</span><span class="kana-hira">nya</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">にゅニュ</span><span class="kana-romaji">nyu</span><span class="kana-hira">nyu</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">にょニョ</span><span class="kana-romaji">nyo</span><span class="kana-hira">nyo</span></div></td>
+                </tr>
+                <!-- ひ行 -->
+                <tr>
+                    <td class="row-label h-row">ひ<br>行</td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">ひゃヒャ</span><span class="kana-romaji">hya</span><span class="kana-hira">hya</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">ひゅヒュ</span><span class="kana-romaji">hyu</span><span class="kana-hira">hyu</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">ひょヒョ</span><span class="kana-romaji">hyo</span><span class="kana-hira">hyo</span></div></td>
+                </tr>
+                <!-- み行 -->
+                <tr>
+                    <td class="row-label m-row">み<br>行</td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">みゃミャ</span><span class="kana-romaji">mya</span><span class="kana-hira">mya</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">みゅミュ</span><span class="kana-romaji">myu</span><span class="kana-hira">myu</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">みょミョ</span><span class="kana-romaji">myo</span><span class="kana-hira">myo</span></div></td>
+                </tr>
+                <!-- り行 -->
+                <tr>
+                    <td class="row-label r-row">り<br>行</td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">りゃリャ</span><span class="kana-romaji">rya</span><span class="kana-hira">rya</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">りゅリュ</span><span class="kana-romaji">ryu</span><span class="kana-hira">ryu</span></div></td>
+                    <td class="kana-cell"><div class="kana-inner"><span class="kana-char">りょリョ</span><span class="kana-romaji">ryo</span><span class="kana-hira">ryo</span></div></td>
+                </tr>
+                <!-- ぎ行 -->
+                <tr>
+                    <td class="row-label k-row">ぎ<br>行</td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぎゃギャ</span><span class="kana-romaji">gya</span><span class="kana-hira">gya</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぎゅギュ</span><span class="kana-romaji">gyu</span><span class="kana-hira">gyu</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">ぎょギョ</span><span class="kana-romaji">gyo</span><span class="kana-hira">gyo</span></div></td>
+                </tr>
+                <!-- じ行 -->
+                <tr>
+                    <td class="row-label s-row">じ<br>行</td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">じゃジャ</span><span class="kana-romaji">ja</span><span class="kana-hira">zya</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">じゅジュ</span><span class="kana-romaji">ju</span><span class="kana-hira">zyu</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">じょジョ</span><span class="kana-romaji">jo</span><span class="kana-hira">zyo</span></div></td>
+                </tr>
+                <!-- び行 -->
+                <tr>
+                    <td class="row-label h-row">び<br>行</td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">びゃビャ</span><span class="kana-romaji">bya</span><span class="kana-hira">bya</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">びゅビュ</span><span class="kana-romaji">byu</span><span class="kana-hira">byu</span></div></td>
+                    <td class="kana-cell dakuten"><div class="kana-inner"><span class="kana-char">びょビョ</span><span class="kana-romaji">byo</span><span class="kana-hira">byo</span></div></td>
+                </tr>
+                <!-- ぴ行 -->
+                <tr>
+                    <td class="row-label h-row">ぴ<br>行</td>
+                    <td class="kana-cell handakuten"><div class="kana-inner"><span class="kana-char">ぴゃピャ</span><span class="kana-romaji">pya</span><span class="kana-hira">pya</span></div></td>
+                    <td class="kana-cell handakuten"><div class="kana-inner"><span class="kana-char">ぴゅピュ</span><span class="kana-romaji">pyu</span><span class="kana-hira">pyu</span></div></td>
+                    <td class="kana-cell handakuten"><div class="kana-inner"><span class="kana-char">ぴょピョ</span><span class="kana-romaji">pyo</span><span class="kana-hira">pyo</span></div></td>
+                </tr>
+            </table>
+
+            <div class="tip-box">
+                <h3>💡 拗音说明</h3>
+                <ul>
+                    <li>拗音由<b>い段假名</b> + <b>小写的や/ゆ/よ</b>（ゃ/ゅ/ょ）组合而成，发音为一个音节</li>
+                    <li>书写时，や/ゆ/よ要写得<b>比一般假名小</b>（约一半大小），表示它与前面的假名拼在一起</li>
+                    <li>常见的拗音词：<b>きょう</b>（今日 kyou）、<b>しゅくだい</b>（宿題 shukudai）、<b>ちょっと</b>（chotto）</li>
+                    <li>じゃ/じゅ/じょ 也常写作 ぢゃ/ぢゅ/ぢょ，发音相同</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🌸 五十音图 · 日语学习必备工具 · 建议每天默写一遍加深记忆 🌸</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // 隐藏所有 tab 内容
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // 取消所有按钮高亮
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('active');
+            });
+            // 显示选中的 tab
+            document.getElementById('tab-' + tabName).classList.add('active');
+            // 高亮选中的按钮
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

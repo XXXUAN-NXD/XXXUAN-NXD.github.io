@@ -30,12 +30,22 @@
     ]
   },
   {
-    "category": "实用工具——牛逼的实用向网站",
+    "category": "实用工具——牛逼的实用工具",
     "links": [
       {
         "name": "NB-TTS Studio",
         "url": "https://api.lsfstudio.top:65535/nbtts/webui",
         "desc": "牛逼的中文语音合成。由张子安δ和07搭建。彭罗斯阶梯和一代目的力作。"
+      },
+      {
+        "name": "日语五十音图",
+        "url": "links/50on.html",
+        "desc": "牛逼的日语五十音图助力学习。由XXXUAN编写。"
+      },
+      {
+        "name": "价层电子排布课件",
+        "url": "links/jiacengdianziduikejian.html",
+        "desc": "牛逼的价层电子排布课件。本素材来源于网络，若侵权请联系开发者删除。"
       }
     ]
   }

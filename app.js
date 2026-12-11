@@ -10,24 +10,41 @@
   const clockDateEl = document.getElementById('clock-date');
   const clockTextEl = document.getElementById('clock-text');
 
-  // 提为模块常量：避免每秒重建
   const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-  // 时段文案查表：按小时命中，替代长 if-else
+
+  // 👇 把所有时间换成“从 0 点开始的分钟数”，方便精确到 11:30
   const TIME_TEXTS = [
-    { start: 4, end: 6, text: '难道说还没休息嘛（惊讶）~或者我该说早上好……？' },
-    { start: 6, end: 8, text: '一日之计在于晨~今日も今日とて最高です！' },
-    { start: 8, end: 12, text: '上午好——不来杯“上午茶”吗？' },
-    { start: 12, end: 18, text: '下午好——休息一下吧……啊！难道说是在摸鱼？' },
-    { start: 18, end: 24, text: '日落而息，欢迎取回你的时间——或者还有事要忙？' },
-    { start: 0, end: 1, text: '位于时间的延长线上——当人们谈起今夜……' },
-    { start: 1, end: 4, text: '25点以后的时间只属于还清醒的人——' }
+    { start: 240, end: 360, text: '难道说还没休息嘛（惊讶）~或者我该说早上好……？' }, // 4:00 - 6:00
+    { start: 360, end: 480, text: '一日之计在于晨~今日も今日とて最高です！' },         // 6:00 - 8:00
+    { start: 480, end: 690, text: '上午好——不来杯“上午茶”吗？' },                   // 8:00 - 11:30
+    { start: 690, end: 750, text: '很高兴在饭店看见你，快给我看看有什么好吃的——原来没有我的嘛……' },     // 11:30 - 12:30 (新增)
+    { start: 750, end: 1080, text: '下午好——休息一下吧……啊！难道说是在摸鱼？' },     // 12:30 - 18:00
+    { start: 1080, end: 1440, text: '日落而息，欢迎取回你的时间——或者还有事要忙？' }, // 18:00 - 24:00
+    { start: 0, end: 60, text: '位于时间的延长线上——当人们谈起今夜……' },            // 0:00 - 1:00
+    { start: 60, end: 240, text: '25点以后的时间只属于还清醒的人——' }                // 1:00 - 4:00
   ];
 
-  function getTimeText(h) {
-    for (const seg of TIME_TEXTS) {
-      if (h >= seg.start && h < seg.end) return seg.text;
+  // 👇 新增：彩蛋文案池
+  const EASTER_EGG_TEXTS = [
+    '不管各位的世界有没有昼夜的概念总之祝你早上中午晚上好！',
+    'おはこんにかんばちは~'
+  ];
+
+  // 👇 时钟状态记录
+  let currentSegmentIndex = -1; // 当前处于第几个时间段
+  let isEasterEggActive = false; // 当前时间段是否触发了彩蛋
+  let currentEasterEggText = ''; // 当前触发的彩蛋内容
+
+  // 获取当前时间段文本和索引
+  function getTimeText(h, m) {
+    const totalMinutes = h * 60 + m;
+    for (let i = 0; i < TIME_TEXTS.length; i++) {
+      const seg = TIME_TEXTS[i];
+      if (totalMinutes >= seg.start && totalMinutes < seg.end) {
+        return { text: seg.text, index: i };
+      }
     }
-    return '';
+    return { text: '', index: -1 };
   }
 
   const pad2 = (n) => String(n).padStart(2, '0');
@@ -47,7 +64,29 @@
 
     clockTimeEl.textContent = `${pad2(displayH)}:${pad2(m)}:${pad2(s)}`;
     clockDateEl.textContent = `${displayDate.getFullYear()}年${displayDate.getMonth() + 1}月${displayDate.getDate()}日 ${WEEKDAYS[displayDate.getDay()]}`;
-    clockTextEl.textContent = getTimeText(h);
+
+    // 👇 时钟文案核心逻辑
+    const result = getTimeText(h, m);
+
+    // 如果跨越了新的时间段（或者第一次加载），掷一次 5% 的骰子
+    if (result.index !== currentSegmentIndex) {
+      currentSegmentIndex = result.index;
+
+      // 5% 概率触发彩蛋
+      isEasterEggActive = Math.random() < 0.05;
+
+      if (isEasterEggActive) {
+        // 如果中了，随机选一句彩蛋文案
+        currentEasterEggText = EASTER_EGG_TEXTS[Math.floor(Math.random() * EASTER_EGG_TEXTS.length)];
+      }
+    }
+
+    // 根据是否触发彩蛋，决定显示什么
+    if (isEasterEggActive) {
+      clockTextEl.textContent = currentEasterEggText;
+    } else {
+      clockTextEl.textContent = result.text;
+    }
   }
 
   let clockTimer = null;
@@ -78,7 +117,7 @@
   const bgm = document.getElementById('bgm');
   const musicBtn = document.getElementById('music-btn');
   const bgmInfo = document.getElementById('bgm-info');
-  const BGM_TEXT = 'BGM：25時の情熱Inst. -カンザキイオリ\n©SEGA / ©Colorful Palette Inc.';
+  const BGM_TEXT = 'BGM：25時の情熱Inst. -カンザキイオリ\nCopyrights:© SEGA / © Colorful Palette Inc.';
   let bgmToggling = false;
   let bgmErrorTimer = null;
 
@@ -99,7 +138,7 @@
   }
 
   function setBgmUI(playing) {
-    musicBtn.textContent = playing ? '⏸ 夜幕の静謐戻る' : '▶ ２５時の旋律';
+    musicBtn.textContent = playing ? '⏸ 静謐戻る' : '▶ ２５時の旋律';
     musicBtn.setAttribute('aria-pressed', String(playing));
     if (playing) {
       if (bgmErrorTimer) { clearTimeout(bgmErrorTimer); bgmErrorTimer = null; }
@@ -186,7 +225,8 @@
     document.querySelector('.content'),
     document.querySelector('.projects'),
     document.querySelector('.music-btn'),
-    document.querySelector('.color-picker-wrap')
+    document.querySelector('.color-picker-wrap'),
+    document.querySelector('.ui-toggle-wrap')   // 👈 新增
   ].filter(Boolean);
 
   const modalManager = new ModalManager(pageRegions);
@@ -215,7 +255,7 @@
     }
   }
   loadConfig();
-  
+
   /* ============================================================
      六·五、更新日志模块
      ============================================================ */
@@ -698,6 +738,229 @@
   });
   colorPicker.addEventListener('change', (e) => {
     try { localStorage.setItem('archive-theme-color', e.target.value); } catch { /* 忽略 */ }
+  });
+
+  /* ============================================================
+     十三、动态背景模块
+     ============================================================ */
+  const BG_STORAGE_KEY = 'archive-bg-id';
+  const bgModal = document.getElementById('bg-modal');
+  const bgListContainer = document.getElementById('bg-list-container');
+  const bgNoteEl = document.querySelector('.bg-note');
+
+  let bgList = [];
+  let bgLoaded = false;
+  let bgLoading = false;
+  let currentBgId = null;
+
+  function isSafeBgUrl(raw) {
+    if (typeof raw !== 'string' || !raw.trim()) return null;
+    const s = raw.trim();
+    if (/^(javascript|vbscript|data):/i.test(s)) return null;
+    return s;
+  }
+
+  function applyBackground(bg) {
+    if (!bg || !bg.file) return;
+    const finalUrl = isSafeBgUrl(bg.file);
+    if (!finalUrl) return;
+
+    const img = new Image();
+    img.onload = () => {
+      document.documentElement.style.setProperty(
+        '--bg-image',
+        `url("${finalUrl.replace(/"/g, '\\"')}")`
+      );
+    };
+    img.onerror = () => console.warn('背景图加载失败：', finalUrl);
+    img.src = finalUrl;
+
+    if (bgNoteEl && bg.credit) setText(bgNoteEl, bg.credit);
+
+    currentBgId = bg.id;
+    try { localStorage.setItem(BG_STORAGE_KEY, bg.id); } catch { }
+  }
+
+  function getSavedBgId() {
+    try { return localStorage.getItem(BG_STORAGE_KEY); } catch { return null; }
+  }
+
+  async function loadBackgrounds() {
+    if (bgLoading) return;
+    bgLoading = true;
+    try {
+      if (location.protocol === 'file:') throw new Error('请用 Live Server 或部署到线上。');
+      const data = await fetchJson('bg.json');
+      if (!Array.isArray(data) || !data.length) throw new Error('bg.json 为空或格式不正确');
+      bgList = data.filter(item => item && typeof item === 'object' && item.id && item.file);
+      if (!bgList.length) throw new Error('bg.json 中没有有效条目');
+
+      const target = bgList.find(b => b.id === getSavedBgId()) || bgList[0];
+      applyBackground(target);
+      bgLoaded = true;
+    } catch (err) {
+      console.error('加载背景失败：', err);
+      bgList = [];
+      bgLoaded = false;
+      throw err;
+    } finally {
+      bgLoading = false;
+    }
+  }
+
+  function renderBgGallery() {
+    if (!bgListContainer) return;
+    bgListContainer.replaceChildren();
+
+    if (!bgList.length) {
+      const p = document.createElement('p');
+      p.className = 'essay-empty';
+      p.textContent = '暂无可用背景。';
+      bgListContainer.appendChild(p);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    bgList.forEach(bg => {
+      const card = document.createElement('div');
+      card.className = 'bg-card' + (bg.id === currentBgId ? ' is-active' : '');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `切换背景：${bg.name || bg.id}`);
+
+      const thumb = document.createElement('img');
+      thumb.className = 'bg-thumb';
+      thumb.src = bg.file;
+      thumb.alt = String(bg.name || '');
+      thumb.loading = 'lazy';
+      thumb.addEventListener('error', () => { thumb.style.visibility = 'hidden'; });
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'bg-name';
+      setText(nameEl, bg.name || bg.id);
+
+      const creditEl = document.createElement('div');
+      creditEl.className = 'bg-credit';
+      setText(creditEl, bg.credit || '');
+
+      card.append(thumb, nameEl, creditEl);
+
+      const activate = () => {
+        if (bg.id === currentBgId) return;
+        applyBackground(bg);
+        bgListContainer.querySelectorAll('.bg-card').forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+      };
+
+      card.addEventListener('click', activate);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+
+      frag.appendChild(card);
+    });
+    bgListContainer.appendChild(frag);
+  }
+
+  const openBgBtn = document.getElementById('open-bg');
+  if (openBgBtn && bgModal) {
+    const openBg = async () => {
+      modalManager.open(bgModal, { trigger: openBgBtn });
+      if (!bgLoaded) {
+        try { await loadBackgrounds(); }
+        catch (err) {
+          renderError(bgListContainer, `背景数据加载失败：${err.message}`, () => {
+            bgListContainer.replaceChildren();
+            openBg();
+          });
+          return;
+        }
+      }
+      renderBgGallery();
+    };
+    openBgBtn.addEventListener('click', openBg);
+    document.getElementById('close-bg')?.addEventListener('click', () => modalManager.close(bgModal));
+  }
+
+  // 启动时预加载背景（不打开弹窗）
+  (async () => {
+    try {
+      if (location.protocol === 'file:') return;
+      await loadBackgrounds();
+    } catch { /* 静默失败，用户打开弹窗时会重试 */ }
+  })();
+
+  /* ============================================================
+     十四、隐藏 UI 模式
+     ============================================================ */
+  const uiToggleWrap = document.getElementById('ui-toggle-wrap');
+  let uiHidden = false;
+  let restoreClickHandler = null;
+  let restoreHintEl = null;
+  let restoreHintTimer = null;
+
+  function showRestoreHint() {
+    if (restoreHintEl) return;
+    restoreHintEl = document.createElement('div');
+    restoreHintEl.className = 'restore-hint';
+    restoreHintEl.textContent = '点击任意处恢复界面（或按 Alt + D）';
+    document.body.appendChild(restoreHintEl);
+    restoreHintTimer = setTimeout(hideRestoreHint, 3500);
+  }
+
+  function hideRestoreHint() {
+    if (restoreHintTimer) { clearTimeout(restoreHintTimer); restoreHintTimer = null; }
+    if (restoreHintEl) { restoreHintEl.remove(); restoreHintEl = null; }
+  }
+
+  function hideUI() {
+    if (uiHidden) return;
+    while (modalManager.top) modalManager.closeTop();
+    uiHidden = true;
+    document.body.classList.add('ui-hidden');
+    showRestoreHint();
+    restoreClickHandler = () => restoreUI();
+    // 延迟到下一轮事件循环再绑，避免当前点击事件立刻触发恢复
+    setTimeout(() => {
+      if (uiHidden && restoreClickHandler) {
+        document.addEventListener('click', restoreClickHandler);
+      }
+    }, 0);
+  }
+
+  function restoreUI() {
+    if (!uiHidden) return;
+    uiHidden = false;
+    document.body.classList.remove('ui-hidden');
+    hideRestoreHint();
+    if (restoreClickHandler) {
+      document.removeEventListener('click', restoreClickHandler);
+      restoreClickHandler = null;
+    }
+  }
+
+  function toggleUI() {
+    if (uiHidden) restoreUI(); else hideUI();
+  }
+
+  if (uiToggleWrap) {
+    uiToggleWrap.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hideUI();
+    });
+    uiToggleWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        hideUI();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey && (e.key === 'd' || e.key === 'D')) {
+      e.preventDefault();
+      toggleUI();
+    }
   });
 
 })();
