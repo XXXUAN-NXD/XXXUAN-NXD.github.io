@@ -905,7 +905,7 @@
     restoreHintEl.className = 'restore-hint';
     restoreHintEl.textContent = '点击任意处恢复界面（或按 Alt + D）';
     document.body.appendChild(restoreHintEl);
-    restoreHintTimer = setTimeout(hideRestoreHint, 3500);
+    restoreHintTimer = setTimeout(hideRestoreHint, 1000);
   }
 
   function hideRestoreHint() {
