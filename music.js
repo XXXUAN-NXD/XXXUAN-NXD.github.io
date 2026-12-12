@@ -54,11 +54,15 @@
   (async () => {
     try {
       if (location.protocol === 'file:') return;
-      const savedId = localStorage.getItem('archive-bg-id');
+      const savedFile = localStorage.getItem('archive-bg-file'); // 👈 匹配新的 key
       const data = await fetchJson('bg.json');
       if (!Array.isArray(data) || !data.length) return;
 
-      const bg = data.find(b => b && b.id === savedId) || data[0];
+      const validList = data.filter(b => b && b.file);
+      if (!validList.length) return;
+
+      // 👈 匹配 file
+      const bg = (savedFile && validList.find(b => b.file === savedFile)) || validList[0];
       if (!bg || !bg.file) return;
 
       const file = String(bg.file).trim();
@@ -74,7 +78,6 @@
       img.src = file;
     } catch { /* 静默失败，CSS 的 fallback 会兜底 */ }
   })();
-
   /* ================= 2. DOM 元素（全部加 ?. 保护） ================= */
   const $ = (id) => document.getElementById(id);
   const albumContainer = $('album-container');

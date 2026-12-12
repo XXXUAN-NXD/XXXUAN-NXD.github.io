@@ -743,7 +743,7 @@
   /* ============================================================
      十三、动态背景模块
      ============================================================ */
-  const BG_STORAGE_KEY = 'archive-bg-id';
+  const BG_STORAGE_KEY = 'archive-bg-file'; // 👈 改个名字，避免跟以前存的 id 冲突
   const bgModal = document.getElementById('bg-modal');
   const bgListContainer = document.getElementById('bg-list-container');
   const bgNoteEl = document.querySelector('.bg-note');
@@ -751,7 +751,7 @@
   let bgList = [];
   let bgLoaded = false;
   let bgLoading = false;
-  let currentBgId = null;
+  let currentBgFile = null; // 👈 记录当前文件的路径
 
   function isSafeBgUrl(raw) {
     if (typeof raw !== 'string' || !raw.trim()) return null;
@@ -777,11 +777,11 @@
 
     if (bgNoteEl && bg.credit) setText(bgNoteEl, bg.credit);
 
-    currentBgId = bg.id;
-    try { localStorage.setItem(BG_STORAGE_KEY, bg.id); } catch { }
+    currentBgFile = bg.file; // 👈 记录当前文件路径
+    try { localStorage.setItem(BG_STORAGE_KEY, bg.file); } catch { }
   }
 
-  function getSavedBgId() {
+  function getSavedBgFile() {
     try { return localStorage.getItem(BG_STORAGE_KEY); } catch { return null; }
   }
 
@@ -791,11 +791,13 @@
     try {
       if (location.protocol === 'file:') throw new Error('请用 Live Server 或部署到线上。');
       const data = await fetchJson('bg.json');
-      if (!Array.isArray(data) || !data.length) throw new Error('bg.json 为空或格式不正确');
-      bgList = data.filter(item => item && typeof item === 'object' && item.id && item.file);
+      // 👈 过滤掉没有 file 字段的异常数据
+      bgList = data.filter(item => item && typeof item === 'object' && item.file);
       if (!bgList.length) throw new Error('bg.json 中没有有效条目');
 
-      const target = bgList.find(b => b.id === getSavedBgId()) || bgList[0];
+      const savedFile = getSavedBgFile();
+      // 👈 优先匹配存下的 file，否则用第一条
+      const target = (savedFile && bgList.find(b => b.file === savedFile)) || bgList[0];
       applyBackground(target);
       bgLoaded = true;
     } catch (err) {
@@ -823,10 +825,11 @@
     const frag = document.createDocumentFragment();
     bgList.forEach(bg => {
       const card = document.createElement('div');
-      card.className = 'bg-card' + (bg.id === currentBgId ? ' is-active' : '');
+      // 👈 根据 file 判断是否是当前选中的
+      card.className = 'bg-card' + (bg.file === currentBgFile ? ' is-active' : '');
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
-      card.setAttribute('aria-label', `切换背景：${bg.name || bg.id}`);
+      card.setAttribute('aria-label', `切换背景：${bg.name || bg.file}`);
 
       const thumb = document.createElement('img');
       thumb.className = 'bg-thumb';
@@ -837,7 +840,7 @@
 
       const nameEl = document.createElement('div');
       nameEl.className = 'bg-name';
-      setText(nameEl, bg.name || bg.id);
+      setText(nameEl, bg.name || bg.file); // 👈 没填 name 就直接显示文件名
 
       const creditEl = document.createElement('div');
       creditEl.className = 'bg-credit';
@@ -846,7 +849,7 @@
       card.append(thumb, nameEl, creditEl);
 
       const activate = () => {
-        if (bg.id === currentBgId) return;
+        if (bg.file === currentBgFile) return;
         applyBackground(bg);
         bgListContainer.querySelectorAll('.bg-card').forEach(c => c.classList.remove('is-active'));
         card.classList.add('is-active');
@@ -887,7 +890,7 @@
     try {
       if (location.protocol === 'file:') return;
       await loadBackgrounds();
-    } catch { /* 静默失败，用户打开弹窗时会重试 */ }
+    } catch { /* 静默失败 */ }
   })();
 
   /* ============================================================
