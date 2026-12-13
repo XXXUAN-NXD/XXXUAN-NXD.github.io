@@ -1075,7 +1075,7 @@
         "title": "雑踏、僕らの街",
         "sort_key": "zattoubokuranomachi",
         "artist": "トゲナシトゲアリ",
-        "cover": "music/Zattoubokuranomachi.webp",
+        "cover": "music/zattoubokuranomachi.webp",
         "src": "music/zattoubokuranomachi.ogg",
         "notes": "TV动画《Girls Band Cry》片头曲",
         "lyrics": ""
@@ -1084,7 +1084,7 @@
         "title": "空の箱",
         "sort_key": "soranohako",
         "artist": "トゲナシトゲアリ",
-        "cover": "music/Soranohako.webp",
+        "cover": "music/soranohako.webp",
         "src": "music/soranohako.ogg",
         "notes": "TV动画《Girls Band Cry》第1话、第5话等插入曲",
         "lyrics": ""
