@@ -1128,8 +1128,8 @@
         "title": "Chariot of Fire",
         "sort_key": "chariotoffire",
         "artist": "Vangelis",
-        "cover": "music/chariotoffire.webp",
-        "src": "music/chariotoffire.ogg",
+        "cover": "music/ChariotofFire.webp",
+        "src": "music/ChariotofFire.ogg",
         "notes": "《烈火战车》主题曲",
         "lyrics": ""
       }
