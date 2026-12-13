@@ -1,4 +1,22 @@
-[{
+[
+  {
+    "version": "4.1.0",
+    "date": "2026-12-13",
+    "items": [
+      "【音乐馆】",
+      "1. 【Arcaea精选集】更新，收录《Axium Crisis》《Axium Divergence》《Solitary Dream》等12首曲目。",
+      "2. 新增【Blue Archive精选集】，收录《RE:Aoharu》双版本及《優しさの記憶》。",
+      "3. 新增【单曲精选集】，收录《Flower Dance》《Normal No More》《Take Me Hand》《Chariot of Fire》4首优质单曲。",
+      "4. 【Alan Walker精选集】正式落成，收录《Faded》《Alone》《All Falls Down》等6首电音曲目。",
+      "5. 【日系迷音】新增《Girls Band Cry》的《雑踏、僕らの街》与《空の箱》两首歌曲。",
+      "6. 调整音乐馆专辑分类：《RE:Aoharu》从【日系迷音】移出，划归至新成立的【Blue Archive精选集】。",
+      "7. 替换了【Rotaeno精选集】的封面图。",
+      "",
+      "【档案馆】",
+      "8. 背景画廊新增 1 幅背景。"
+    ]
+  },
+  {
     "version": "4.0.2",
     "date": "2026-12-12",
     "items": [

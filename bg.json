@@ -2,46 +2,51 @@
     {
         "name": "XXXUAN",
         "file": "BG/XXXUANBG.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:XXXUAN Copyright:© XXXUAN 2026"
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:XXXUAN Copyright: © XXXUAN 2026"
     },
     {
         "name": "虚空鼓动，劫火高扬2",
         "file": "BG/nahidabg1.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:Nahida-《原神》\nCopyrights:© miHoYo / © HoYoverse"
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:Nahida-《原神》\nCopyrights: © miHoYo / © HoYoverse"
     },
     {
         "name": "Nahida",
         "file": "BG/nahidabg2.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:Nahida-《原神》\nCopyrights:© miHoYo / © HoYoverse\n素材来源于网络，若侵权请联系开发者删除"
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:Nahida-《原神》\nCopyrights: © miHoYo / © HoYoverse\n素材来源于网络，若侵权请联系开发者删除"
     },
     {
         "name": "想画的表情",
         "file": "BG/enabg.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:東雲絵名（しののめ　えな）-《Project SEKAI 描きたくなった表情》\nCopyrights:© SEGA / © Colorful Palette Inc."
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:東雲絵名（しののめ　えな）-《Project SEKAI 描きたくなった表情》\nCopyrights: © SEGA / © Colorful Palette Inc."
     },
     {
         "name": "回忆中的花坛",
         "file": "BG/kanadebg.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:宵崎奏（よいさき　かなで）-《Project SEKAI 思い出の花壇》\nCopyrights:© SEGA / © Colorful Palette Inc."
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:宵崎奏（よいさき　かなで）-《Project SEKAI 思い出の花壇》\nCopyrights: © SEGA / © Colorful Palette Inc."
     },
     {
         "name": "天台友谊1",
         "file": "BG/tiantaiyouyibg.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:《Project SEKAI 屋上のフレンドシップ》\nCopyrights:© SEGA / © Colorful Palette Inc."
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:《Project SEKAI 屋上のフレンドシップ》\nCopyrights: © SEGA / © Colorful Palette Inc."
     },
     {
         "name": "天台友谊2",
         "file": "BG/mizukibg.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:暁山瑞希（あきやま　みずき）-《Project SEKAI 屋上のフレンドシップ》\nCopyrights:© SEGA / © Colorful Palette Inc."
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:暁山瑞希（あきやま　みずき）-《Project SEKAI 屋上のフレンドシップ》\nCopyrights: © SEGA / © Colorful Palette Inc."
     },
     {
         "name": "这种关系的名字是——",
         "file": "BG/soyo-anonbg.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:長崎そよ（ながさき　そよ）＆千早愛音（ちはや　あのん）\n-《BanG Dream!/MyGO!!!!! その関係の名前は》\nCopyrights:© BanG Dream! Project / © Craft Egg Inc. / © bushiroad"
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:長崎そよ（ながさき　そよ）＆千早愛音（ちはや　あのん）\n-《BanG Dream!/MyGO!!!!! その関係の名前は》\nCopyrights: © BanG Dream! Project / © Craft Egg Inc. / © bushiroad"
     },
     {
         "name": "御園苺華",
-        "file": "BG/ichika.webp",
-        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:御園苺華（みその　いちか）-《あまいろショコラータ（Amairo Shokorāta）2》\nCopyright:© Cabbage Soft"
+        "file": "BG/ichikabg.webp",
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:御園苺華（みその　いちか）-《あまいろショコラータ（Amairo Shokorāta）2》\nCopyright: © Cabbage Soft"
+    },
+    {
+        "name": "Far Away",
+        "file": "BG/farawaybg.webp",
+        "credit": "Copyright:2026 XXXUAN,All Rights Reserved. Background:伊洛&荷珀-《Far Away From Rotaeno》\nCopyright: © Dream Engine Games Ltd. & XD."
     }
 ]
