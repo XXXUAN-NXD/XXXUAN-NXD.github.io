@@ -401,6 +401,35 @@
   }
 
   /* ================= 9. 渲染歌曲 ================= */
+  function measureCardMarquee(card, index) {
+    if (card.dataset.marqueeReady === '1') return;
+    card.dataset.marqueeReady = '1';
+
+    const marquees = card.querySelectorAll('.marquee-text');
+    let maxDistance = 0;
+    marquees.forEach(el => {
+      const d = checkOverflow(el);
+      if (d > maxDistance) maxDistance = d;
+    });
+
+    if (maxDistance > 0) {
+      const scrollTime = Math.max(3, maxDistance / 40);
+      const totalTime = scrollTime * 2 + 2;
+      const p1 = (scrollTime / totalTime) * 100;
+      const p2 = ((scrollTime + 1) / totalTime) * 100;
+      const p3 = ((scrollTime * 2 + 1) / totalTime) * 100;
+      const animationName = `marquee-card-${index}`;
+      injectDynamicKeyframes(animationName, p1.toFixed(2), p2.toFixed(2), p3.toFixed(2));
+
+      marquees.forEach(el => {
+        if (el.classList.contains('is-overflowing')) {
+          el.style.setProperty('--total-duration', `${totalTime}s`);
+          el.style.setProperty('--anim-name', animationName);
+        }
+      });
+    }
+  }
+
   function renderSongs(songList) {
     if (!songsContainer) return;
     songsContainer.replaceChildren();
@@ -417,7 +446,7 @@
     }
 
     const frag = document.createDocumentFragment();
-    currentPlaylist.forEach((song) => {
+    currentPlaylist.forEach((song, index) => {
       const songCard = document.createElement('div');
       songCard.className = 'song-card';
       songCard.setAttribute('role', 'button');
@@ -432,6 +461,9 @@
       if (coverUrl) {
         const img = document.createElement('img');
         img.className = 'song-cover-thumb';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.fetchPriority = 'low';
         img.src = coverUrl;
         img.alt = String(song.title || '');
         img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
@@ -447,13 +479,12 @@
       const info = document.createElement('div');
       info.className = 'song-info';
 
-      // 👇 第一行：标题 + 爱心按钮
       const titleRow = document.createElement('div');
       titleRow.className = 'song-title-row';
 
       const titleWrap = document.createElement('div');
       titleWrap.className = 'marquee-container';
-      titleWrap.style.flex = '1'; // 占据除爱心外的空间
+      titleWrap.style.flex = '1';
       const titleEl = document.createElement('p');
       titleEl.className = 'song-title marquee-text';
       setText(titleEl, song.title || '未知曲目');
@@ -462,7 +493,6 @@
       const dislikeBtn = document.createElement('button');
       dislikeBtn.className = 'dislike-btn';
       dislikeBtn.title = '标记为不喜欢（跳过）';
-      // 初始化图标
       if (dislikedSongs.has(song.src)) {
         dislikeBtn.textContent = '💔';
         dislikeBtn.classList.add('active');
@@ -471,7 +501,7 @@
       }
 
       dislikeBtn.addEventListener('click', (e) => {
-        e.stopPropagation(); // 阻止触发播放
+        e.stopPropagation();
         toggleDislike(song, songCard, dislikeBtn);
       });
 
@@ -479,7 +509,6 @@
       titleRow.appendChild(dislikeBtn);
       info.appendChild(titleRow);
 
-      // 👇 第二行：歌手
       const artistWrap = document.createElement('div');
       artistWrap.className = 'marquee-container';
       const artistEl = document.createElement('p');
@@ -488,7 +517,6 @@
       artistWrap.appendChild(artistEl);
       info.appendChild(artistWrap);
 
-      // 👇 第三行：简介 (修复了之前漏写 notesWrap 的 bug)
       if (song.notes) {
         const notesWrap = document.createElement('div');
         notesWrap.className = 'marquee-container';
@@ -496,7 +524,7 @@
         notesEl.className = 'song-notes marquee-text';
         setText(notesEl, song.notes);
         notesWrap.appendChild(notesEl);
-        info.appendChild(notesWrap); // 这里写对了！
+        info.appendChild(notesWrap);
       }
 
       songCard.appendChild(info);
@@ -510,34 +538,14 @@
       songCard.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePlay(song); }
       });
+      songCard.addEventListener('mouseenter', () => measureCardMarquee(songCard, index));
+      songCard.addEventListener('focusin', () => measureCardMarquee(songCard, index));
+
       frag.appendChild(songCard);
     });
     songsContainer.appendChild(frag);
     syncPlayState();
 
-    requestAnimationFrame(() => {
-      const cards = songsContainer.querySelectorAll('.song-card');
-      cards.forEach((card, index) => {
-        const marquees = card.querySelectorAll('.marquee-text');
-        let maxDistance = 0;
-        marquees.forEach(el => { const d = checkOverflow(el); if (d > maxDistance) maxDistance = d; });
-        if (maxDistance > 0) {
-          const scrollTime = Math.max(3, maxDistance / 40);
-          const totalTime = scrollTime * 2 + 2;
-          const p1 = (scrollTime / totalTime) * 100;
-          const p2 = ((scrollTime + 1) / totalTime) * 100;
-          const p3 = ((scrollTime * 2 + 1) / totalTime) * 100;
-          const animationName = `marquee-card-${index}`;
-          injectDynamicKeyframes(animationName, p1.toFixed(2), p2.toFixed(2), p3.toFixed(2));
-          marquees.forEach(el => {
-            if (el.classList.contains('is-overflowing')) {
-              el.style.setProperty('--total-duration', `${totalTime}s`);
-              el.style.setProperty('--anim-name', animationName);
-            }
-          });
-        }
-      });
-    });
     if (currentSongObj) updatePlayerInfo(currentSongObj);
   }
 
@@ -607,7 +615,10 @@
     const safeSrc = normalizeUrl(song.src);
     if (!safeSrc) return;
     currentSongObj = song;
-    if (audio) audio.src = safeSrc;
+    if (audio) {
+      audio.preload = 'auto';
+      audio.src = safeSrc;
+    }
     if (timeDisplay) timeDisplay.textContent = '00:00 / 00:00';
     updatePlayerInfo(song);
     updateLyricButton(song);
