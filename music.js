@@ -319,7 +319,7 @@
         album_name: 'Musical-XXXUAN',
         album_cover: 'music/Musical-XXXUAN.webp',
         description: '全部歌曲',
-        copyright: '音频及图片素材来源于网络，仅供个人编程学习、测试与欣赏使用，请勿用于任何商业用途。',
+        copyright: '音频及图片素材来源于网络，仅供个人编程学习、测试与欣赏使用，请勿用于任何商业用途。\n首次加载可能需要较长时间，请耐心等待',
         songs: allSongs,
         isVirtual: true
       };
