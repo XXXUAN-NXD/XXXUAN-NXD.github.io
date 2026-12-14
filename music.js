@@ -85,6 +85,7 @@
   const closeSongsBtn = $('close-songs');
   const songsContainer = $('songs-container');
   const modalAlbumTitle = $('modal-album-title');
+  const randomSongBtn = $('random-song-btn');
   const copyrightBar = $('modal-copyright-bar');
   const copyrightText = $('modal-copyright-text');
   const searchContainer = $('search-container');
@@ -170,6 +171,7 @@
   }
 
   let dynamicStyleEl = null;
+  let coverObserver = null;
   const injectedKeyframes = new Set();
   function injectDynamicKeyframes(name, p1, p2, p3) {
     if (!dynamicStyleEl) {
@@ -401,6 +403,28 @@
   }
 
   /* ================= 9. 渲染歌曲 ================= */
+  function setupCoverObserver() {
+    if (coverObserver) coverObserver.disconnect();
+
+    coverObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const img = entry.target;
+        const src = img.dataset.src;
+        if (src) {
+          img.src = src;
+          delete img.dataset.src;
+        }
+        coverObserver.unobserve(img);
+      });
+    }, {
+      root: null,
+      rootMargin: '200px 0px',
+      threshold: 0.01
+    });
+  }
+
   function measureCardMarquee(card, index) {
     if (card.dataset.marqueeReady === '1') return;
     card.dataset.marqueeReady = '1';
@@ -436,7 +460,10 @@
     if (dynamicStyleEl) { dynamicStyleEl.remove(); dynamicStyleEl = null; }
     injectedKeyframes.clear();
 
+    setupCoverObserver();
+
     currentPlaylist = Array.isArray(songList) ? songList.slice() : [];
+    if (randomSongBtn) randomSongBtn.disabled = currentPlaylist.length === 0;
     if (currentPlaylist.length === 0) {
       const p = document.createElement('p');
       p.style.cssText = 'color:#888; text-align:center; width:100%;';
@@ -461,12 +488,12 @@
       if (coverUrl) {
         const img = document.createElement('img');
         img.className = 'song-cover-thumb';
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.fetchPriority = 'low';
-        img.src = coverUrl;
         img.alt = String(song.title || '');
+        img.decoding = 'async';
+        img.style.backgroundColor = 'rgba(255,255,255,0.08)';
+        img.dataset.src = coverUrl; // 👈 关键：先不设置 src，不发请求
         img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
+        coverObserver.observe(img); // 👈 进入视口附近才赋值 src
         songCard.appendChild(img);
       } else {
         const ph = document.createElement('div');
@@ -538,11 +565,13 @@
       songCard.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePlay(song); }
       });
+
       songCard.addEventListener('mouseenter', () => measureCardMarquee(songCard, index));
       songCard.addEventListener('focusin', () => measureCardMarquee(songCard, index));
 
       frag.appendChild(songCard);
     });
+
     songsContainer.appendChild(frag);
     syncPlayState();
 
@@ -671,6 +700,35 @@
   });
   nextBtn?.addEventListener('click', () => { if (!currentSongObj && currentPlaylist.length) playSong(currentPlaylist[0]); else playNext(); });
   prevBtn?.addEventListener('click', () => { if (!currentSongObj && currentPlaylist.length) playSong(currentPlaylist[0]); else playPrev(); });
+
+  /* ================= 随机抽取播放 ================= */
+  randomSongBtn?.addEventListener('click', () => {
+    const candidates = (currentPlaylist || []).filter(
+      song => song && song.src && !dislikedSongs.has(song.src)
+    );
+
+    if (!candidates.length) {
+      showToast('当前列表里没有可抽取的歌曲~');
+      return;
+    }
+
+    let pool = candidates;
+    // 如果有多首，尽量避免抽到当前正在播放的那首
+    if (candidates.length > 1 && currentSongObj?.src) {
+      const others = candidates.filter(s => s.src !== currentSongObj.src);
+      if (others.length) pool = others;
+    }
+
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    playSong(picked);
+
+    // 顺手把对应卡片滚到视野中间（如果它在当前列表里）
+    const cards = songsContainer?.querySelectorAll('.song-card') || [];
+    const idx = currentPlaylist.findIndex(s => s?.src === picked.src);
+    if (idx >= 0 && cards[idx]) {
+      cards[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
 
   audio?.addEventListener('play', () => { if (mainPlayBtn) mainPlayBtn.textContent = '⏸'; globalPlayer?.classList.add('show'); syncPlayState(); });
   audio?.addEventListener('pause', () => { if (mainPlayBtn) mainPlayBtn.textContent = '▶'; syncPlayState(); });

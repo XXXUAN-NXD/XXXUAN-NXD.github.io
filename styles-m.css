@@ -874,3 +874,49 @@ body.modal-open {
 .copyright-text {
   white-space: pre-line;
 }
+
+/* ========== 专辑标题行 + 抽取按钮 ========== */
+.album-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.random-song-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.random-song-btn:hover {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45);
+  transform: scale(1.04);
+}
+
+.random-song-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.random-song-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  border-color: #666;
+  color: #666;
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
