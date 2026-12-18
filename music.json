@@ -11,7 +11,134 @@
     "album_cover": "music/25ji.webp",
     "description": "25点，Nighcord见。",
     "copyright": "Copyrights: © SEGA / © Colorful Palette Inc.",
-    "songs": []
+    "songs": [
+      {
+        "title": "２５時の情熱",
+        "sort_key": "25jinojounetsu",
+        "artist": "カンザキイオリ/２５時、ナイトコ―で。 ft. KAITO",
+        "cover": "music/25qingre.webp",
+        "src": "music/25qingre.ogg",
+        "notes": "Project SEKAI 第116期活动 将那天，演奏的音乐 宵崎奏#4",
+        "lyrics": ""
+      },
+      {
+        "title": "D/N/A",
+        "sort_key": "dna",
+        "artist": "Azari/２５時、ナイトコ―で。 ft. 鏡音リン",
+        "cover": "music/DNA.webp",
+        "src": "music/DNA.ogg",
+        "notes": "Project SEKAI 第161期活动 Unreliable Notes 宵崎奏#5",
+        "lyrics": ""
+      },
+      {
+        "title": "演劇",
+        "sort_key": "engeki",
+        "artist": "ﾅﾉｳ/２５時、ナイトコ―で。 ft. 巡音ルカ",
+        "cover": "music/engeki.webp",
+        "src": "music/engeki.ogg",
+        "notes": "Project SEKAI 第100期活动 向戴着面具的我道别 朝比奈真冬#4",
+        "lyrics": ""
+      },
+      {
+        "title": "悔やむと書いてミライ",
+        "sort_key": "kuyamutokaitemirai",
+        "artist": "まふまふ/２５時、ナイトコ―で。 ft. 初音ミク",
+        "cover": "music/huishu.webp",
+        "src": "music/huishu.ogg",
+        "notes": "Project SEKAI ２５時、ナイトコ―で。 主线剧情第19话",
+        "lyrics": ""
+      },
+      {
+        "title": "アイディスマイル(IDSMILE)",
+        "sort_key": "idsmile",
+        "artist": "とあ/２５時、ナイトコ―で。 ft. MEIKO",
+        "cover": "music/IDSMile.webp",
+        "src": "music/IDSMile.ogg",
+        "notes": "Project SEKAI 第19期活动 Secret Distance 晓山瑞希#1",
+        "lyrics": ""
+      },
+      {
+        "title": "命に嫌われている。（世界ver.）",
+        "sort_key": "inochinikirawareteiru",
+        "artist": "カンザキイオリ/宵崎奏、初音ミク",
+        "cover": "music/inochinikirawareteiru.webp",
+        "src": "music/inochinikirawareteiru.ogg",
+        "notes": "Project SEKAI 收录曲",
+        "lyrics": ""
+      },
+      {
+        "title": "カナデトモスソラ",
+        "sort_key": "kanadetomosora",
+        "artist": "Sasanomaly/２５時、ナイトコ―で。 ft. 巡音ルカ",
+        "cover": "music/KanadeTomosora.webp",
+        "src": "music/KanadeTomosora.ogg",
+        "notes": "Project SEKAI 第26期活动 珍藏在心中的康乃馨 宵崎奏#1",
+        "lyrics": ""
+      },
+      {
+        "title": "虚無さん(Mx.Nihil)",
+        "sort_key": "nihilsan",
+        "artist": "¿?shimon/２５時、ナイトコ―で。 ft. 鏡音レン",
+        "cover": "music/nihilsan.webp",
+        "src": "music/nihilsan.ogg",
+        "notes": "Project SEKAI 第165期活动 于是，指针开始转动 朝比奈真冬#6",
+        "lyrics": ""
+      },
+      {
+        "title": "妄想感傷代償連盟（世界ver.）",
+        "sort_key": "mousoukanshoudaishourenmei",
+        "artist": "DECO*27/２５時、ナイトコ―で。 ft. 初音ミク",
+        "cover": "music/MKDR.webp",
+        "src": "music/MKDR.ogg",
+        "notes": "Project SEKAI 收录曲",
+        "lyrics": ""
+      },
+      {
+        "title": "そこに在る、光。",
+        "sort_key": "sokoniaruhikari",
+        "artist": "DECO*27&すりぃ/２５時、ナイトコ―で。",
+        "cover": "music/sokoniaru-hikari.webp",
+        "src": "music/sokoniaru-hikari.ogg",
+        "notes": "剧场版《世界计划 破碎的世界与无法歌唱的MIKU》插入曲",
+        "lyrics": ""
+      },
+      {
+        "title": "その絵の名前は",
+        "sort_key": "sonoenonamaewa",
+        "artist": "蝶々P/２５時、ナイトコ―で。 ft. 初音ミク",
+        "cover": "music/sonoenonamaewa.webp",
+        "src": "music/sonoenonamaewa.ogg",
+        "notes": "Project SEKAI 第183期活动 Colors of Pure Sense 东云绘名#7",
+        "lyrics": ""
+      },
+      {
+        "title": "私は雨",
+        "sort_key": "watashiwaame",
+        "artist": "稲葉曇/２５時、ナイトコ―で。",
+        "cover": "music/watashiwaame.webp",
+        "src": "music/watashiwaame.ogg",
+        "notes": "Project SEKAI 第14期活动 Knowing the Unseen 东云绘名#4",
+        "lyrics": ""
+      },
+      {
+        "title": "限りなく灰色へ",
+        "sort_key": "kagirinakuhaiiroe",
+        "artist": "すりぃ/２５時、ナイトコ―で。 ft. 鏡音リン",
+        "cover": "music/wuxianhui.webp",
+        "src": "music/wuxianhui.ogg",
+        "notes": "Project SEKAI 第14期活动 饱和不了的黯淡色彩 东云绘名#1",
+        "lyrics": ""
+      },
+      {
+        "title": "余花にみとれて",
+        "sort_key": "yokanimitorete",
+        "artist": "keeno/２５時、ナイトコ―で。 ft. MEIKO",
+        "cover": "music/yokanimitorete.webp",
+        "src": "music/yokanimitorete.ogg",
+        "notes": "Project SEKAI 第150期活动 用我们，布满伤痕的双手 东云绘名#5",
+        "lyrics": ""
+      }
+    ]
   },
   {
     "album_name": "It's MyGO!!!!!",
@@ -207,12 +334,12 @@
     "copyright": "Copyright: © Pigeon Games-本专辑音频及图片素材来源于Phigros官方及曲师，仅供个人编程学习、测试与欣赏使用，版权归曲师及南京鸽游网络所有，请勿用于任何商业用途。",
     "songs": [
       {
-        "title": "Distorted Fate",
+        "title": "Distorted Fate(long ver.)",
         "sort_key": "distortedfate",
         "artist": "Sakuzyo",
         "cover": "music/DF.webp",
         "src": "music/DF.ogg",
-        "notes": "Phigros Main Story Chapter 8 凌日潮汐 2nd Boss",
+        "notes": "Phigros Main Story Chapter 8 凌日潮汐 Hidden-Boss",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
@@ -310,7 +437,7 @@
         "artist": "影虎。",
         "cover": "music/Alfheimsfaith.webp",
         "src": "music/Alfheimsfaith.ogg",
-        "notes": "Rotaeno main story chapter 3 泾渭分明之地",
+        "notes": "Rotaeno main story Chapter 3 泾渭分明之地",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
@@ -319,7 +446,7 @@
         "artist": "Jun Kuroda",
         "cover": "music/Arbitration.webp",
         "src": "music/Arbitration.ogg",
-        "notes": "Rotaeno main story chapter 3 泾渭分明之地",
+        "notes": "Rotaeno main story Chapter 3 泾渭分明之地",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
@@ -328,7 +455,7 @@
         "artist": "隣の庭は青い(庭師+Aoi)",
         "cover": "music/cuidu.webp",
         "src": "music/cuidu.ogg",
-        "notes": "Rotaeno main story chapter 3 泾渭分明之地 BOSS",
+        "notes": "Rotaeno main story Chapter 3 泾渭分明之地 BOSS",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
@@ -346,7 +473,7 @@
         "artist": "Camellia",
         "cover": "music/epitaxy.webp",
         "src": "music/epitaxy.ogg",
-        "notes": "Rotaeno main story chapter 3 泾渭分明之地",
+        "notes": "Rotaeno main story Chapter 3 泾渭分明之地",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
@@ -355,7 +482,7 @@
         "artist": "Akira Complex",
         "cover": "music/galacticwarzone.webp",
         "src": "music/galacticwarzone.ogg",
-        "notes": "Rotaeno main story chapter 2 灾难与希望",
+        "notes": "Rotaeno main story Chapter 2 灾难与希望",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
@@ -373,7 +500,7 @@
         "artist": "ARForest",
         "cover": "music/IW.webp",
         "src": "music/IW.ogg",
-        "notes": "Rotaeno main story chapter 1 旅程的开始",
+        "notes": "Rotaeno main story Chapter 1 旅程的开始",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
@@ -400,7 +527,7 @@
         "artist": "HyuN relays to Iris",
         "cover": "music/TPLN.webp",
         "src": "music/TPLN.ogg",
-        "notes": "Rotaeno main story chapter 1 旅程的开始",
+        "notes": "Rotaeno main story Chapter 1 旅程的开始",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
@@ -429,6 +556,132 @@
         "src": "music/fracturedskies.ogg",
         "notes": "星际航行S0《ROCK (Y)OUR WORLD》深渊挑战",
         "lyrics": ""
+      },
+      {
+        "title": "Evermore",
+        "sort_key": "evermore",
+        "artist": "Felysrator feat. Sennzai",
+        "cover": "music/Evermore.webp",
+        "src": "music/Evermore.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Liminal Mechanism",
+        "sort_key": "liminalmechanism",
+        "artist": "Radianth",
+        "cover": "music/LiminalMechanism.webp",
+        "src": "music/LiminalMechanism.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Chronodeluge",
+        "sort_key": "chronodeluge",
+        "artist": "WhiteSakata feat. トガリトガ",
+        "cover": "music/Chronodeluge.webp",
+        "src": "music/Chronodeluge.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Ribbon Strides",
+        "sort_key": "ribbonstrides",
+        "artist": "Yu-dachi",
+        "cover": "music/RibbonStrides.webp",
+        "src": "music/RibbonStrides.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "willing sacrifice",
+        "sort_key": "willingsacrifice",
+        "artist": "Frums",
+        "cover": "music/willingsacrifice.webp",
+        "src": "music/willingsacrifice.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Diffracted Effervescence",
+        "sort_key": "diffractedeffervescence",
+        "artist": "shimaL",
+        "cover": "music/DiffractedEffervescence.webp",
+        "src": "music/DiffractedEffervescence.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "sketchpad!! ♬˚.★",
+        "sort_key": "sketchpad",
+        "artist": "AQUASINE & Silentroom",
+        "cover": "music/sketchpad.webp",
+        "src": "music/sketchpad.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "シオン",
+        "sort_key": "shion",
+        "artist": "wa.",
+        "cover": "music/shion.webp",
+        "src": "music/shion.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Lux Incerta",
+        "sort_key": "luxincerta",
+        "artist": "satella & Taishi",
+        "cover": "music/LuxIncerta.webp",
+        "src": "music/LuxIncerta.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "芙蓉之夢",
+        "sort_key": "fuyounoyume",
+        "artist": "bermei.inazawa feat. 茶太",
+        "cover": "music/fuyounoyume.webp",
+        "src": "music/fuyounoyume.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Starlit_lining",
+        "sort_key": "starlitlining",
+        "artist": "Nego_tiator",
+        "cover": "music/Starlit-lining.webp",
+        "src": "music/Starlit-lining.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Elysian Elegy",
+        "sort_key": "elysianelegy",
+        "artist": "Powerless",
+        "cover": "music/ElysianElegy.webp",
+        "src": "music/ElysianElegy.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花 Boss",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Far away",
+        "sort_key": "faraway",
+        "artist": "Halv & celtix feat. 梨雛",
+        "cover": "music/Faraway.webp",
+        "src": "music/Faraway.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "xenoregalia",
+        "sort_key": "xenoregalia",
+        "artist": "ADA vs. CS4W",
+        "cover": "music/xenoregalia.webp",
+        "src": "music/xenoregalia.ogg",
+        "notes": "Rotaeno main story Chapter 4 枯萎的花 Hidden-Boss",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
       }
     ]
   },
@@ -484,7 +737,7 @@
         "lyrics": ""
       },
       {
-        "title": "Dantalion",
+        "title": "Dantalion(long ver.)",
         "sort_key": "dantalion",
         "artist": "Team Grimoire",
         "cover": "music/Dantalion.webp",
@@ -511,7 +764,7 @@
         "lyrics": ""
       },
       {
-        "title": "Antagonism",
+        "title": "Antagonism(long ver.)",
         "sort_key": "antagonism",
         "artist": "Yooh vs. siromaru",
         "cover": "music/Antagonism.webp",
@@ -520,7 +773,7 @@
         "lyrics": ""
       },
       {
-        "title": "多次元宇宙融合論",
+        "title": "多次元宇宙融合論(long ver.)",
         "sort_key": "extradimensionalcosmicphenomenon",
         "artist": "TAKIO feat. つぐ",
         "cover": "music/ExtradimensionalCosmicPhenomenon.webp",
@@ -1088,8 +1341,42 @@
         "src": "music/soranohako.ogg",
         "notes": "TV动画《Girls Band Cry》第1话、第5话等插入曲",
         "lyrics": ""
+      },
+      {
+        "title": "Bad Apple!!(PV ver.)",
+        "sort_key": "badapple",
+        "artist": "nomico",
+        "cover": "music/badapple.webp",
+        "src": "music/badapple.ogg",
+        "notes": "《【東方】Bad Apple!!PV【影絵】》",
+        "lyrics": ""
+      },
+      {
+        "title": "神のまにまに（世界ver.)",
+        "sort_key": "kaminomanimani",
+        "artist": "Wonderlands×Showtime ft. 初音ミク",
+        "cover": "music/kaminomanimani.webp",
+        "src": "music/kaminomanimani.ogg",
+        "notes": "Project SEKAI 收录曲",
+        "lyrics": ""
+      },
+      {
+        "title": "モア！ジャンプ！モア！（More!Jump!More）",
+        "sort_key": "morejumpmore",
+        "artist": "MORE MORE JUMP! ft. 初音ミク",
+        "cover": "music/morejumpmore.webp",
+        "src": "music/morejumpmore.ogg",
+        "notes": "Project SEKAI 第5期活动 此时此地，再次启程！ 桃井爱莉#1",
+        "lyrics": ""
       }
     ]
+  },
+  {
+    "album_name": "VOCALOID精选集",
+    "album_cover": "music/vocaloid.webp",
+    "description": "世界第一公主殿下与她的伙伴们",
+    "copyright": "Copyright: 本专辑音频及图片素材来源于网络，仅供个人编程学习、测试与欣赏使用，请勿用于任何商业用途。",
+    "songs": []
   },
   {
     "album_name": "单曲精选集",
@@ -1132,6 +1419,42 @@
         "src": "music/ChariotsofFire.ogg",
         "notes": "《烈火战车》主题曲",
         "lyrics": ""
+      },
+      {
+        "title": "Chronomia",
+        "sort_key": "chronomia",
+        "artist": "Lime",
+        "cover": "music/Chronomia.webp",
+        "src": "music/Chronomia.ogg",
+        "notes": "BOFU2016",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Infinity Heaven",
+        "sort_key": "infinityheaven",
+        "artist": "HyuN",
+        "cover": "music/InfinityHeaven.webp",
+        "src": "music/InfinityHeaven.ogg",
+        "notes": "BOFU2016",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "MARENOL",
+        "sort_key": "marenol",
+        "artist": "LeaF",
+        "cover": "music/MARENOL.webp",
+        "src": "music/MARENOL.ogg",
+        "notes": "G2R2018",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Re:End of a Dream",
+        "sort_key": "reendofadream",
+        "artist": "uma vs. モリモリあつし (uma vs. Morimori Atsushi)",
+        "cover": "music/Re-EndofaDream.webp",
+        "src": "music/Re-EndofaDream.ogg",
+        "notes": "BOFU2016",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
       }
     ]
   }

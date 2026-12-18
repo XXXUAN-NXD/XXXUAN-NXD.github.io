@@ -86,6 +86,7 @@
   const songsContainer = $('songs-container');
   const modalAlbumTitle = $('modal-album-title');
   const randomSongBtn = $('random-song-btn');
+  const toggleCoversBtn = $('toggle-covers-btn');
   const copyrightBar = $('modal-copyright-bar');
   const copyrightText = $('modal-copyright-text');
   const searchContainer = $('search-container');
@@ -134,6 +135,8 @@
   let currentPlaylist = [];
   let currentSongObj = null;
   let currentAlbum = null;
+  const COVER_AUTO_HIDE_THRESHOLD = 20;
+  let showCardCovers = false;
   let playMode = 0;
 
   try {
@@ -171,7 +174,6 @@
   }
 
   let dynamicStyleEl = null;
-  let coverObserver = null;
   const injectedKeyframes = new Set();
   function injectDynamicKeyframes(name, p1, p2, p3) {
     if (!dynamicStyleEl) {
@@ -204,6 +206,16 @@
     if (playMode === 0) { playModeBtn.textContent = '🔁'; playModeBtn.title = '列表循环'; }
     else if (playMode === 1) { playModeBtn.textContent = '🔂'; playModeBtn.title = '单曲循环'; }
     else { playModeBtn.textContent = '🔀'; playModeBtn.title = '随机播放'; }
+  }
+
+  function updateCoverToggleUI() {
+    if (!toggleCoversBtn) return;
+    toggleCoversBtn.classList.toggle('is-active', showCardCovers);
+    toggleCoversBtn.textContent = showCardCovers ? '🚫 隐藏封面' : '🖼️ 显示封面';
+    toggleCoversBtn.title = showCardCovers
+      ? '隐藏歌曲卡片上的封面'
+      : '在歌曲卡片上显示封面';
+    toggleCoversBtn.setAttribute('aria-label', toggleCoversBtn.title);
   }
 
   function syncPlayState() {
@@ -319,7 +331,7 @@
         album_name: 'Musical-XXXUAN',
         album_cover: 'music/Musical-XXXUAN.webp',
         description: '全部歌曲',
-        copyright: 'Copyrights:音频及图片素材来源于网络，仅供个人编程学习、测试与欣赏使用，请勿用于任何商业用途。\n首次加载可能需要较长时间，请耐心等待',
+        copyright: 'Copyrights:音频及图片素材来源于网络，仅供个人编程学习、测试与欣赏使用，请勿用于任何商业用途。\n每次更新后首次加载可能需要较长时间，请耐心等待',
         songs: allSongs,
         isVirtual: true
       };
@@ -384,6 +396,10 @@
 
   /* ================= 8. 打开专辑 ================= */
   function openAlbum(album, triggerEl) {
+    const songCount = Array.isArray(album.songs) ? album.songs.length : 0;
+    showCardCovers = songCount <= COVER_AUTO_HIDE_THRESHOLD;
+    updateCoverToggleUI();
+
     currentAlbum = album;
     setText(modalAlbumTitle, album.album_name || '专辑');
     if (album.copyright) {
@@ -402,68 +418,19 @@
     modalManager.open(songsModal, { trigger: triggerEl });
   }
 
-  /* ================= 9. 渲染歌曲 ================= */
-  function setupCoverObserver() {
-    if (coverObserver) coverObserver.disconnect();
-
-    coverObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        const img = entry.target;
-        const src = img.dataset.src;
-        if (src) {
-          img.src = src;
-          delete img.dataset.src;
-        }
-        coverObserver.unobserve(img);
-      });
-    }, {
-      root: null,
-      rootMargin: '200px 0px',
-      threshold: 0.01
-    });
-  }
-
-  function measureCardMarquee(card, index) {
-    if (card.dataset.marqueeReady === '1') return;
-    card.dataset.marqueeReady = '1';
-
-    const marquees = card.querySelectorAll('.marquee-text');
-    let maxDistance = 0;
-    marquees.forEach(el => {
-      const d = checkOverflow(el);
-      if (d > maxDistance) maxDistance = d;
-    });
-
-    if (maxDistance > 0) {
-      const scrollTime = Math.max(3, maxDistance / 40);
-      const totalTime = scrollTime * 2 + 2;
-      const p1 = (scrollTime / totalTime) * 100;
-      const p2 = ((scrollTime + 1) / totalTime) * 100;
-      const p3 = ((scrollTime * 2 + 1) / totalTime) * 100;
-      const animationName = `marquee-card-${index}`;
-      injectDynamicKeyframes(animationName, p1.toFixed(2), p2.toFixed(2), p3.toFixed(2));
-
-      marquees.forEach(el => {
-        if (el.classList.contains('is-overflowing')) {
-          el.style.setProperty('--total-duration', `${totalTime}s`);
-          el.style.setProperty('--anim-name', animationName);
-        }
-      });
-    }
-  }
-
+    /* ================= 9. 渲染歌曲 ================= */
   function renderSongs(songList) {
     if (!songsContainer) return;
     songsContainer.replaceChildren();
     if (dynamicStyleEl) { dynamicStyleEl.remove(); dynamicStyleEl = null; }
     injectedKeyframes.clear();
 
-    setupCoverObserver();
-
     currentPlaylist = Array.isArray(songList) ? songList.slice() : [];
-    if (randomSongBtn) randomSongBtn.disabled = currentPlaylist.length === 0;
+
+    const randomBtn = document.getElementById('random-song-btn');
+    if (randomBtn) randomBtn.disabled = currentPlaylist.length === 0;
+    if (toggleCoversBtn) toggleCoversBtn.disabled = currentPlaylist.length === 0;
+
     if (currentPlaylist.length === 0) {
       const p = document.createElement('p');
       p.style.cssText = 'color:#888; text-align:center; width:100%;';
@@ -473,7 +440,7 @@
     }
 
     const frag = document.createDocumentFragment();
-    currentPlaylist.forEach((song, index) => {
+    currentPlaylist.forEach((song) => {
       const songCard = document.createElement('div');
       songCard.className = 'song-card';
       songCard.setAttribute('role', 'button');
@@ -485,15 +452,12 @@
       const coverUrl = (song.cover && normalizeUrl(song.cover))
         || (currentAlbum?.album_cover && normalizeUrl(currentAlbum.album_cover)) || null;
 
-      if (coverUrl) {
+      if (showCardCovers && coverUrl) {
         const img = document.createElement('img');
         img.className = 'song-cover-thumb';
+        img.src = coverUrl;
         img.alt = String(song.title || '');
-        img.decoding = 'async';
-        img.style.backgroundColor = 'rgba(255,255,255,0.08)';
-        img.dataset.src = coverUrl; // 👈 关键：先不设置 src，不发请求
         img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
-        coverObserver.observe(img); // 👈 进入视口附近才赋值 src
         songCard.appendChild(img);
       } else {
         const ph = document.createElement('div');
@@ -566,18 +530,38 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePlay(song); }
       });
 
-      songCard.addEventListener('mouseenter', () => measureCardMarquee(songCard, index));
-      songCard.addEventListener('focusin', () => measureCardMarquee(songCard, index));
-
       frag.appendChild(songCard);
     });
 
     songsContainer.appendChild(frag);
     syncPlayState();
 
+    requestAnimationFrame(() => {
+      const cards = songsContainer.querySelectorAll('.song-card');
+      cards.forEach((card, index) => {
+        const marquees = card.querySelectorAll('.marquee-text');
+        let maxDistance = 0;
+        marquees.forEach(el => { const d = checkOverflow(el); if (d > maxDistance) maxDistance = d; });
+        if (maxDistance > 0) {
+          const scrollTime = Math.max(3, maxDistance / 40);
+          const totalTime = scrollTime * 2 + 2;
+          const p1 = (scrollTime / totalTime) * 100;
+          const p2 = ((scrollTime + 1) / totalTime) * 100;
+          const p3 = ((scrollTime * 2 + 1) / totalTime) * 100;
+          const animationName = `marquee-card-${index}`;
+          injectDynamicKeyframes(animationName, p1.toFixed(2), p2.toFixed(2), p3.toFixed(2));
+          marquees.forEach(el => {
+            if (el.classList.contains('is-overflowing')) {
+              el.style.setProperty('--total-duration', `${totalTime}s`);
+              el.style.setProperty('--anim-name', animationName);
+            }
+          });
+        }
+      });
+    });
+
     if (currentSongObj) updatePlayerInfo(currentSongObj);
   }
-
   /* ================= 10. 搜索 ================= */
   // ✨ 新增：净化字符串工具函数（去除所有空格和特殊标点，统一转小写）
   function normalizeStr(str) {
@@ -639,15 +623,12 @@
     playSong(song);
   }
 
-  function playSong(song) {
+    function playSong(song) {
     if (!song?.src) return;
     const safeSrc = normalizeUrl(song.src);
     if (!safeSrc) return;
     currentSongObj = song;
-    if (audio) {
-      audio.preload = 'auto';
-      audio.src = safeSrc;
-    }
+    if (audio) audio.src = safeSrc;
     if (timeDisplay) timeDisplay.textContent = '00:00 / 00:00';
     updatePlayerInfo(song);
     updateLyricButton(song);
@@ -700,6 +681,25 @@
   });
   nextBtn?.addEventListener('click', () => { if (!currentSongObj && currentPlaylist.length) playSong(currentPlaylist[0]); else playNext(); });
   prevBtn?.addEventListener('click', () => { if (!currentSongObj && currentPlaylist.length) playSong(currentPlaylist[0]); else playPrev(); });
+
+  /* ================= 歌曲卡片封面显隐 ================= */
+  toggleCoversBtn?.addEventListener('click', () => {
+    if (showCardCovers) {
+      showCardCovers = false;
+      updateCoverToggleUI();
+      renderSongs(currentPlaylist);
+      return;
+    }
+
+    const ok = window.confirm(
+      `此操作将开始下载当前列表的 ${currentPlaylist.length} 张封面，可能造成音频卡顿或中断，是否继续？`
+    );
+    if (!ok) return;
+
+    showCardCovers = true;
+    updateCoverToggleUI();
+    renderSongs(currentPlaylist);
+  });
 
   /* ================= 随机抽取播放 ================= */
   randomSongBtn?.addEventListener('click', () => {
