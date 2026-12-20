@@ -1193,11 +1193,10 @@
  }
 
  #bg-list-container .bg-card {
-   padding: 18px;
-   padding-top: 42px;
-   gap: 8px;
-   min-height: 120px;
- }
+  padding: 20px 18px;
+  gap: 8px;
+  min-height: 120px;
+}
 
  #bg-list-container .bg-name {
    padding-right: 60px;
