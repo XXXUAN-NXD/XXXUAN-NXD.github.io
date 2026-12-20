@@ -825,36 +825,22 @@
     const frag = document.createDocumentFragment();
     bgList.forEach(bg => {
       const card = document.createElement('div');
-      // 👈 根据 file 判断是否是当前选中的
       card.className = 'bg-card' + (bg.file === currentBgFile ? ' is-active' : '');
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
-      card.setAttribute('aria-label', `切换背景：${bg.name || bg.file}`);
-
-      const thumb = document.createElement('img');
-      thumb.className = 'bg-thumb';
-      thumb.src = bg.file;
-      thumb.alt = String(bg.name || '');
-      thumb.loading = 'lazy';
-      thumb.addEventListener('error', () => { thumb.style.visibility = 'hidden'; });
+      card.setAttribute('aria-label', `预览背景：${bg.name || bg.file}`);
 
       const nameEl = document.createElement('div');
       nameEl.className = 'bg-name';
-      setText(nameEl, bg.name || bg.file); // 👈 没填 name 就直接显示文件名
+      setText(nameEl, bg.name || bg.file);
 
       const creditEl = document.createElement('div');
       creditEl.className = 'bg-credit';
       setText(creditEl, bg.credit || '');
 
-      card.append(thumb, nameEl, creditEl);
+      card.append(nameEl, creditEl);
 
-      const activate = () => {
-        if (bg.file === currentBgFile) return;
-        applyBackground(bg);
-        bgListContainer.querySelectorAll('.bg-card').forEach(c => c.classList.remove('is-active'));
-        card.classList.add('is-active');
-      };
-
+      const activate = () => renderBgPreview(bg);
       card.addEventListener('click', activate);
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
@@ -863,6 +849,76 @@
       frag.appendChild(card);
     });
     bgListContainer.appendChild(frag);
+  }
+
+  function renderBgPreview(bg) {
+    if (!bgListContainer) return;
+    bgListContainer.replaceChildren();
+
+    const wrap = document.createElement('div');
+    wrap.className = 'bg-preview';
+
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'bg-preview-img-wrap';
+
+    const img = document.createElement('img');
+    img.className = 'bg-preview-img';
+    img.alt = String(bg.name || '');
+    img.decoding = 'async';
+
+    img.addEventListener('load', () => {
+      imgWrap.classList.add('is-loaded');
+    });
+
+    img.addEventListener('error', () => {
+      img.remove();
+      imgWrap.classList.add('is-error');
+    });
+
+    img.src = bg.file;
+    imgWrap.appendChild(img);
+
+    const meta = document.createElement('div');
+    meta.className = 'bg-preview-meta';
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'bg-name';
+    setText(nameEl, bg.name || bg.file);
+
+    const creditEl = document.createElement('div');
+    creditEl.className = 'bg-credit';
+    setText(creditEl, bg.credit || '');
+
+    meta.append(nameEl, creditEl);
+
+    const actions = document.createElement('div');
+    actions.className = 'bg-preview-actions';
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'bg-preview-btn';
+    backBtn.textContent = '← 返回';
+    backBtn.addEventListener('click', () => renderBgGallery());
+
+    const applyBtn = document.createElement('button');
+    applyBtn.type = 'button';
+    applyBtn.className = 'bg-preview-btn apply';
+
+    const isCurrent = bg.file === currentBgFile;
+    applyBtn.textContent = isCurrent ? '✓ 当前使用中' : '应用此背景';
+
+    if (isCurrent) {
+      applyBtn.disabled = true;
+    } else {
+      applyBtn.addEventListener('click', () => {
+        applyBackground(bg);
+        renderBgGallery();
+      });
+    }
+
+    actions.append(backBtn, applyBtn);
+    wrap.append(imgWrap, meta, actions);
+    bgListContainer.appendChild(wrap);
   }
 
   const openBgBtn = document.getElementById('open-bg');
@@ -883,6 +939,14 @@
     };
     openBgBtn.addEventListener('click', openBg);
     document.getElementById('close-bg')?.addEventListener('click', () => modalManager.close(bgModal));
+
+    bgModal?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && bgListContainer?.querySelector('.bg-preview')) {
+        e.preventDefault();
+        e.stopPropagation();
+        renderBgGallery();
+      }
+    });
   }
 
   // 启动时预加载背景（不打开弹窗）
