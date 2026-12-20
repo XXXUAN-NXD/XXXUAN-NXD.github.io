@@ -136,6 +136,11 @@
   let currentSongObj = null;
   let currentAlbum = null;
   const COVER_AUTO_HIDE_THRESHOLD = 20;
+  const COVER_UNLOCK_STORAGE_KEY = 'archive-covers-unlocked';
+  let coversUnlocked = false;
+  try {
+    coversUnlocked = localStorage.getItem(COVER_UNLOCK_STORAGE_KEY) === '1';
+  } catch { }
   let showCardCovers = false;
   let playMode = 0;
 
@@ -397,7 +402,7 @@
   /* ================= 8. 打开专辑 ================= */
   function openAlbum(album, triggerEl) {
     const songCount = Array.isArray(album.songs) ? album.songs.length : 0;
-    showCardCovers = songCount <= COVER_AUTO_HIDE_THRESHOLD;
+    showCardCovers = songCount <= COVER_AUTO_HIDE_THRESHOLD || coversUnlocked;
     updateCoverToggleUI();
 
     currentAlbum = album;
@@ -691,10 +696,16 @@
       return;
     }
 
-    const ok = window.confirm(
-      `此操作将开始下载当前列表的 ${currentPlaylist.length} 张封面，可能造成音频卡顿或中断，是否继续？`
-    );
-    if (!ok) return;
+    // 列表超过阈值且尚未解锁过全部封面时，才弹确认
+    if (!coversUnlocked && currentPlaylist.length > COVER_AUTO_HIDE_THRESHOLD) {
+      const ok = window.confirm(
+        `此操作将开始下载当前列表的 ${currentPlaylist.length} 张封面，可能造成音频卡顿或中断，是否继续？`
+      );
+      if (!ok) return;
+
+      coversUnlocked = true;
+      try { localStorage.setItem(COVER_UNLOCK_STORAGE_KEY, '1'); } catch { }
+    }
 
     showCardCovers = true;
     updateCoverToggleUI();

@@ -60,7 +60,7 @@
       {
         "title": "命に嫌われている。（世界ver.）",
         "sort_key": "inochinikirawareteiru",
-        "artist": "カンザキイオリ/宵崎奏、初音ミク",
+        "artist": "カンザキイオリ/宵崎奏 × 初音ミク",
         "cover": "music/inochinikirawareteiru.webp",
         "src": "music/inochinikirawareteiru.ogg",
         "notes": "Project SEKAI 收录曲",
@@ -87,7 +87,7 @@
       {
         "title": "妄想感傷代償連盟（世界ver.）",
         "sort_key": "mousoukanshoudaishourenmei",
-        "artist": "DECO*27/２５時、ナイトコ―で。 ft. 初音ミク",
+        "artist": "DECO*27/宵崎奏 × 东云绘名 × 初音ミク",
         "cover": "music/MKDR.webp",
         "src": "music/MKDR.ogg",
         "notes": "Project SEKAI 收录曲",
@@ -645,7 +645,7 @@
         "cover": "music/fuyounoyume.webp",
         "src": "music/fuyounoyume.ogg",
         "notes": "Rotaeno main story Chapter 4 枯萎的花",
-        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+        "lyrics": ""
       },
       {
         "title": "Starlit_lining",
@@ -1376,7 +1376,71 @@
     "album_cover": "music/vocaloid.webp",
     "description": "世界第一公主殿下与她的伙伴们",
     "copyright": "Copyright: 本专辑音频及图片素材来源于网络，仅供个人编程学习、测试与欣赏使用，请勿用于任何商业用途。",
-    "songs": []
+    "songs": [
+      {
+        "title": "命に嫌われている。",
+        "sort_key": "inochinikirawareteiru",
+        "artist": "カンザキイオリ ft. 初音ミク",
+        "cover": "music/inochinikirawareteiru.webp",
+        "src": "music/mingxian.ogg",
+        "notes": "命に嫌われている。",
+        "lyrics": ""
+      },
+      {
+        "title": "妄想感傷代償連盟",
+        "sort_key": "mousoukanshoudaishourenmei",
+        "artist": "DECO*27 ft. 初音ミク",
+        "cover": "music/MKDR.webp",
+        "src": "music/MKDRO.ogg",
+        "notes": "《GHOST》",
+        "lyrics": ""
+      },
+      {
+        "title": "オーバーライド",
+        "sort_key": "override",
+        "artist": "吉田夜世 ft. 重音テト",
+        "cover": "music/override.webp",
+        "src": "music/override.ogg",
+        "notes": "オーバーライド",
+        "lyrics": ""
+      },
+      {
+        "title": "劣等上等(BRING IT ON)",
+        "sort_key": "rettojoutoubringiton",
+        "artist": "ギガ ft. 鏡音リン&鏡音レン",
+        "cover": "music/rettojoutou.webp",
+        "src": "music/rettojoutou.ogg",
+        "notes": "魔法未来2018/镜音铃·连 10th Anniversary 主题歌",
+        "lyrics": ""
+      },
+      {
+        "title": "千本桜",
+        "sort_key": "senbonzakura",
+        "artist": "黒うさP ft.初音ミク",
+        "cover": "music/senbonzakuora.webp",
+        "src": "music/senbonzakuora.ogg",
+        "notes": "《5th ANNIVERSARY BEST》",
+        "lyrics": ""
+      },
+      {
+        "title": "神のまにまに",
+        "sort_key": "kaminomanimani",
+        "artist": "れるりり ft. 初音ミク・镜音リン・GUMI",
+        "cover": "music/shensui.webp",
+        "src": "music/shensui.ogg",
+        "notes": "《聖槍爆裂ボーイ（Seisou Bakuretsu Boy）》",
+        "lyrics": ""
+      },
+      {
+        "title": "Still Shining(Bilibili Special ver.)",
+        "sort_key": "stillshining",
+        "artist": "Mayonazy ft. 重音テト",
+        "cover": "music/stillshining.webp",
+        "src": "music/stillshining.ogg",
+        "notes": "Vocagathering 2026",
+        "lyrics": ""
+      }
+    ]
   },
   {
     "album_name": "单曲精选集",
@@ -1455,6 +1519,15 @@
         "src": "music/Re-EndofaDream.ogg",
         "notes": "BOFU2016",
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Never Say Good bye",
+        "sort_key": "neversaygoodbye",
+        "artist": "黒魔",
+        "cover": "music/neversaygoodbye.webp",
+        "src": "music/neversaygoodbye.ogg",
+        "notes": "Rizline Disc2 Final-Boss",
+        "lyrics": ""
       }
     ]
   }
