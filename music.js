@@ -136,12 +136,11 @@
   let currentSongObj = null;
   let currentAlbum = null;
   const COVER_AUTO_HIDE_THRESHOLD = 20;
-  const COVER_UNLOCK_STORAGE_KEY = 'archive-covers-unlocked';
-  let coversUnlocked = false;
-  try {
-    coversUnlocked = localStorage.getItem(COVER_UNLOCK_STORAGE_KEY) === '1';
-  } catch { }
+  let coversConfirmedInSession = false; // 只在当前页面会话生效，刷新即重置
   let showCardCovers = false;
+
+  // 顺手清掉之前留下的持久化解锁标记
+  try { localStorage.removeItem('archive-covers-unlocked'); } catch { }
   let playMode = 0;
 
   try {
@@ -402,7 +401,7 @@
   /* ================= 8. 打开专辑 ================= */
   function openAlbum(album, triggerEl) {
     const songCount = Array.isArray(album.songs) ? album.songs.length : 0;
-    showCardCovers = songCount <= COVER_AUTO_HIDE_THRESHOLD || coversUnlocked;
+    showCardCovers = songCount <= COVER_AUTO_HIDE_THRESHOLD;
     updateCoverToggleUI();
 
     currentAlbum = album;
@@ -423,7 +422,7 @@
     modalManager.open(songsModal, { trigger: triggerEl });
   }
 
-    /* ================= 9. 渲染歌曲 ================= */
+  /* ================= 9. 渲染歌曲 ================= */
   function renderSongs(songList) {
     if (!songsContainer) return;
     songsContainer.replaceChildren();
@@ -628,7 +627,7 @@
     playSong(song);
   }
 
-    function playSong(song) {
+  function playSong(song) {
     if (!song?.src) return;
     const safeSrc = normalizeUrl(song.src);
     if (!safeSrc) return;
@@ -696,15 +695,13 @@
       return;
     }
 
-    // 列表超过阈值且尚未解锁过全部封面时，才弹确认
-    if (!coversUnlocked && currentPlaylist.length > COVER_AUTO_HIDE_THRESHOLD) {
+    // 列表超过阈值且本次会话尚未确认过时，才弹确认
+    if (!coversConfirmedInSession && currentPlaylist.length > COVER_AUTO_HIDE_THRESHOLD) {
       const ok = window.confirm(
         `此操作将开始下载当前列表的 ${currentPlaylist.length} 张封面，可能造成音频卡顿或中断，是否继续？`
       );
       if (!ok) return;
-
-      coversUnlocked = true;
-      try { localStorage.setItem(COVER_UNLOCK_STORAGE_KEY, '1'); } catch { }
+      coversConfirmedInSession = true;
     }
 
     showCardCovers = true;
