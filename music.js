@@ -401,7 +401,7 @@
   /* ================= 8. 打开专辑 ================= */
   function openAlbum(album, triggerEl) {
     const songCount = Array.isArray(album.songs) ? album.songs.length : 0;
-    showCardCovers = songCount <= COVER_AUTO_HIDE_THRESHOLD;
+    showCardCovers = songCount <= COVER_AUTO_HIDE_THRESHOLD || coversConfirmedInSession;
     updateCoverToggleUI();
 
     currentAlbum = album;
