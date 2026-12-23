@@ -415,11 +415,11 @@
         "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
-        "title": "Der Richer",
-        "sort_key": "derricher",
+        "title": "Der Richter",
+        "sort_key": "derrichter",
         "artist": "Ωμεγα",
-        "cover": "music/derricher.webp",
-        "src": "music/derricher.ogg",
+        "cover": "music/derrichter.webp",
+        "src": "music/derrichter.ogg",
         "notes": "Phigros Side Story Chapter 4 无相乡",
         "lyrics": ""
       }
