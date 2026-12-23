@@ -17,7 +17,7 @@
     { start: 240, end: 360, text: '难道说还没休息嘛（惊讶）~或者我该说早上好……？' }, // 4:00 - 6:00
     { start: 360, end: 480, text: '一日之计在于晨~今日も今日とて最高です！' },         // 6:00 - 8:00
     { start: 480, end: 690, text: '上午好——不来杯“上午茶”吗？' },                   // 8:00 - 11:30
-    { start: 690, end: 750, text: '很高兴在饭店看见你，快给我看看有什么好吃的——原来没有我的嘛……' },     // 11:30 - 12:30 (新增)
+    { start: 690, end: 750, text: '很高兴在饭点看见你，快给我看看有什么好吃的——原来没有我的嘛……' },     // 11:30 - 12:30 (新增)
     { start: 750, end: 1080, text: '下午好——休息一下吧……啊！难道说是在摸鱼？' },     // 12:30 - 18:00
     { start: 1080, end: 1440, text: '日落而息，欢迎取回你的时间——或者还有事要忙？' }, // 18:00 - 24:00
     { start: 0, end: 60, text: '位于时间的延长线上——当人们谈起今夜……' },            // 0:00 - 1:00
@@ -72,8 +72,8 @@
     if (result.index !== currentSegmentIndex) {
       currentSegmentIndex = result.index;
 
-      // 5% 概率触发彩蛋
-      isEasterEggActive = Math.random() < 0.05;
+      // 1% 概率触发彩蛋
+      isEasterEggActive = Math.random() < 0.01;
 
       if (isEasterEggActive) {
         // 如果中了，随机选一句彩蛋文案

@@ -9,7 +9,7 @@
   {
     "album_name": "２５時、ナイトコ―で。",
     "album_cover": "music/25ji.webp",
-    "description": "25点，Nighcord见。",
+    "description": "25点，Nightcord见。",
     "copyright": "Copyrights: © SEGA / © Colorful Palette Inc.",
     "songs": [
       {
@@ -108,13 +108,13 @@
         "artist": "蝶々P/２５時、ナイトコ―で。 ft. 初音ミク",
         "cover": "music/sonoenonamaewa.webp",
         "src": "music/sonoenonamaewa.ogg",
-        "notes": "Project SEKAI 第183期活动 Colors of Pure Sense 东云绘名#7",
+        "notes": "Project SEKAI 第183期活动 Colors of Pure Sense 东云绘名#6",
         "lyrics": ""
       },
       {
         "title": "私は雨",
         "sort_key": "watashiwaame",
-        "artist": "稲葉曇/２５時、ナイトコ―で。",
+        "artist": "稲葉曇/２５時、ナイトコ―で。 ft. 鏡音レン",
         "cover": "music/watashiwaame.webp",
         "src": "music/watashiwaame.ogg",
         "notes": "Project SEKAI 第14期活动 Knowing the Unseen 东云绘名#4",
