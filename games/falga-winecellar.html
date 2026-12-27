@@ -1837,12 +1837,10 @@ WIFI 网线，都可以 60 帧
         const d = G.doorVisitor;
 
         if (d.type === "jean") {
-          // 首次遇见：先播剧情，结束后再结算
-          if (!G.seen.jean) {
-            if (triggerFirstMeet("jean", () => resolveVisitorStates())) return;
-          }
           // 人在室外且门开：只查披没披大衣
           if (!G.playerInRoom && !G.doorClosed) {
+            // 只有真正照面时才播初遇，结束后再结算
+            if (!G.seen.jean && triggerFirstMeet("jean", () => resolveVisitorStates())) return;
             if (G.coatOn) {
               chat("琴团长看到披着大衣的工人，转身离开了。");
               G.doorVisitor = null;
@@ -1852,6 +1850,7 @@ WIFI 网线，都可以 60 帧
             }
           } else if (G.playerInRoom && !G.doorClosed) {
             // 室内开门：先查有没有披大衣，再查窗户开没开
+            if (!G.seen.jean && triggerFirstMeet("jean", () => resolveVisitorStates())) return;
             if (!G.coatOn) {
               die("jean_no_coat");
               return;
@@ -1864,23 +1863,16 @@ WIFI 网线，都可以 60 帧
             }
           }
         } else if (d.type === "doctor") {
-          // 首次遇见：先播剧情，结束后再结算
-          if (!G.seen.doctor) {
-            if (triggerFirstMeet("doctor", () => resolveVisitorStates())) return;
-          }
-          if (!G.playerInRoom) {
-            die("doctor_kill");
+          // 门关着且人在室内时，博士只在门外等着，不算照面
+          if (G.playerInRoom && G.doorClosed) {
+            if (!G.doctorDoor) {
+              G.doctorDoor = { timer: G.mode.knockTime };
+              chat("博士在门外停住了脚步，你最好不要发出多余的动静……");
+            }
             return;
           }
-          if (!G.doorClosed) {
-            die("doctor_kill");
-            return;
-          }
-          // 室内门关：博士在门外等待，只建立计时，不锁操作
-          if (!G.doctorDoor) {
-            G.doctorDoor = { timer: G.mode.knockTime };
-            chat("博士在门外停住了脚步，你最好不要发出多余的动静……");
-          }
+          if (!G.seen.doctor && triggerFirstMeet("doctor", () => resolveVisitorStates())) return;
+          die("doctor_kill");
         }
       }
     }
