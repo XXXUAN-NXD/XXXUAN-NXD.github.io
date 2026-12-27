@@ -7,7 +7,7 @@
   <meta name="description" content="XXXUAN 的赛博小窝 — 编程学习、随笔手记、音乐分享与友情链接。">
   <meta name="theme-color" content="#00ffcc">
   <title>XXXUAN-Archive</title>
-  <link rel="preload" as="image" href="XXXUANBG.webp" type="image/webp">
+  <link rel="preload" as="image" href="BG/XXXUANBG.webp" type="image/webp">
   <link rel="icon" href="favicon.png" type="image/x-icon">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,7 +17,8 @@
   <noscript>
     <div class="noscript-warning">本站需要启用 JavaScript 才能加载随笔手记与友情链接。</div>
   </noscript>
-  <div class="top-info" id="bgm-info" role="status" aria-live="polite" hidden>BGM：25時の情熱Inst. -カンザキイオリ<br>Copyrights:© SEGA / ©
+  <div class="top-info" id="bgm-info" role="status" aria-live="polite" hidden>BGM：25時の情熱Inst. -カンザキイオリ<br>Copyrights:©
+    SEGA / ©
     Colorful Palette Inc.</div>
 
   <div class="content">
@@ -41,6 +42,7 @@
     <button id="go-to-music" class="project-btn" type="button">🎵 音乐馆</button>
     <button id="open-works" class="project-btn" type="button">🛠️ 创意工坊</button>
     <button id="open-essays" class="project-btn" type="button">📝 随笔手记</button>
+    <button id="open-games" class="project-btn" type="button">🎮 小游戏</button>
   </div>
 
   <!-- ========== 关于开发者弹窗 ========== -->
@@ -168,7 +170,22 @@
       <div class="essay-content" id="catalog-list-container"></div>
     </div>
   </div>
-
+  <!-- ========== 小游戏弹窗 ========== -->
+  <div id="games-modal" class="essay-modal" role="dialog" aria-modal="true" aria-labelledby="games-title"
+    aria-hidden="true">
+    <div class="essay-header">
+      <div class="modal-title-group">
+        <h2 id="games-title" class="modal-title">小游戏 - Mini Games</h2>
+        <span class="modal-hint">💡 点击卡片在新标签页启动小游戏</span>
+      </div>
+      <button id="close-games" class="close-btn" type="button" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-scroll-body">
+      <div class="essay-content" id="games-list-container">
+        <p class="essay-empty">正在加载小游戏...</p>
+      </div>
+    </div>
+  </div>
   <!-- ========== 随笔列表弹窗 ========== -->
   <div id="essay-modal" class="essay-modal" role="dialog" aria-modal="true" aria-labelledby="essay-title"
     aria-hidden="true">
@@ -201,7 +218,8 @@
   </div>
 
   <!-- 👇 新增：背景画廊弹窗 -->
-  <div id="bg-modal" class="essay-modal" role="dialog" aria-modal="true" aria-labelledby="bg-modal-title" aria-hidden="true">
+  <div id="bg-modal" class="essay-modal" role="dialog" aria-modal="true" aria-labelledby="bg-modal-title"
+    aria-hidden="true">
     <div class="essay-header">
       <div class="modal-title-group">
         <h2 id="bg-modal-title" class="modal-title">背景画廊 - Background Gallery</h2>
@@ -253,7 +271,7 @@
   </div>
 
   <script src="common.js"></script>
- <script defer src="https://events.vercount.one/js"></script>
+  <script defer src="https://events.vercount.one/js"></script>
   <script src="app.js"></script>
 </body>
 

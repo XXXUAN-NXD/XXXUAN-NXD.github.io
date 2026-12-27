@@ -41,7 +41,7 @@
  body {
    min-height: 100%;
    margin: 0;
-   background: #0a0f12 var(--bg-image, url('XXXUANBG.webp')) no-repeat center center / cover fixed;
+   background: #0a0f12 var(--bg-image, url('BG/XXXUANBG.webp')) no-repeat center center / cover fixed;
    color: #fff;
    font-family: var(--font-sans);
    overflow: hidden;
@@ -1193,10 +1193,10 @@
  }
 
  #bg-list-container .bg-card {
-  padding: 20px 18px;
-  gap: 8px;
-  min-height: 120px;
-}
+   padding: 20px 18px;
+   gap: 8px;
+   min-height: 120px;
+ }
 
  #bg-list-container .bg-name {
    padding-right: 60px;
@@ -1313,4 +1313,13 @@
  .bg-preview-btn:focus-visible {
    outline: 2px solid var(--accent);
    outline-offset: 3px;
+ }
+
+ /* ========== 小游戏卡片微调 ========== */
+ #games-list-container .essay-card {
+   border-color: rgba(var(--accent-rgb), 0.45);
+ }
+
+ #games-list-container .essay-card:hover {
+   box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.3);
  }

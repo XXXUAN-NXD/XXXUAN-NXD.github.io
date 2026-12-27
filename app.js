@@ -675,6 +675,61 @@
   }
 
   /* ============================================================
+   十·一、小游戏模块
+   ============================================================ */
+  const gamesModal = document.getElementById('games-modal');
+  const gamesListContainer = document.getElementById('games-list-container');
+  let gamesLoaded = false;
+
+  function renderGames() {
+    const data = window.__gamesData || [];
+    gamesListContainer.replaceChildren();
+
+    if (!data.length) {
+      const p = document.createElement('p');
+      p.className = 'essay-empty';
+      p.textContent = '这里还空空如也……';
+      gamesListContainer.appendChild(p);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    data.forEach(game => {
+      const title = String(game.title || '无标题');
+      const safeUrl = normalizeUrl(game.url);
+      frag.appendChild(createCard({
+        title,
+        ariaLabel: `启动小游戏：${title}`,
+        metaText: game.tag || '小游戏',
+        summary: game.desc || '',
+        onActivate: () => {
+          if (!safeUrl) {
+            alert('游戏地址无效');
+            return;
+          }
+          window.open(safeUrl, '_blank', 'noopener,noreferrer');
+        }
+      }));
+    });
+    gamesListContainer.appendChild(frag);
+  }
+
+  async function loadGames() {
+    try {
+      if (location.protocol === 'file:') throw new Error('请用 Live Server 或部署到线上。');
+      const data = await fetchJson('games.json');
+      if (!Array.isArray(data)) throw new Error('games.json 顶层必须是数组');
+      window.__gamesData = data.filter(item => item && typeof item === 'object' && !Array.isArray(item));
+      gamesLoaded = true;
+      renderGames();
+    } catch (err) {
+      console.error('加载小游戏失败：', err);
+      gamesLoaded = false;
+      renderError(gamesListContainer, `小游戏数据加载失败：${err.message}`, () => loadGames());
+    }
+  }
+
+  /* ============================================================
      十一、UI 交互 + 懒加载接入
      ============================================================ */
   function bindOpenClose(openId, closeId, modal, loadFn, loadedFlag) {
@@ -691,6 +746,7 @@
   bindOpenClose('open-works', 'close-works', worksModal, loadWorks, () => worksLoaded);
   bindOpenClose('open-intro', 'close-intro', introModal, loadIntro, () => introLoaded);
   bindOpenClose('open-links', 'close-links', linksModal, loadLinks, () => linksLoaded);
+  bindOpenClose('open-games', 'close-games', gamesModal, loadGames, () => gamesLoaded);
 
   const statsModal = document.getElementById('stats-modal');
   document.getElementById('open-stats').addEventListener('click', (e) => {

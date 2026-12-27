@@ -1,0 +1,2261 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法尔伽的酒窖</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0b0907;
+      color: #f1e6d2;
+      font-family: system-ui, "Microsoft YaHei", sans-serif
+    }
+
+    body {
+      padding: 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center
+    }
+
+    h1 {
+      font-size: 19px;
+      margin: 0;
+      color: #ffd27a;
+      letter-spacing: 1px
+    }
+
+    /* 顶部进度与状态 */
+    .top-bar {
+      width: min(100%, 1180px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border: 1px solid #5a4a35;
+      border-radius: 999px;
+      background: #17120d;
+      font-size: 12.5px
+    }
+
+    .jug-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px
+    }
+
+    .jug-bar {
+      flex: 1;
+      height: 12px;
+      border-radius: 999px;
+      background: #221a12;
+      border: 1px solid #4d3d2b;
+      overflow: hidden
+    }
+
+    .jug-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b87426, #ffd27a);
+      transition: width .15s linear
+    }
+
+    /* 主三栏 */
+    .main-layout {
+      width: min(100%, 1180px);
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 280px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width:900px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 左侧道具栏 */
+    .inventory {
+      background: #120e0a;
+      border: 1px solid #3a2f22;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 420px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      color: #ffd27a;
+      font-weight: 800;
+      letter-spacing: 1px;
+      border-bottom: 1px dashed #3a2f22;
+      padding-bottom: 6px
+    }
+
+    .inv-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #4a3b29;
+      background: #1b140d;
+      color: #e8d9be;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .inv-item:hover {
+      border-color: #ffd27a;
+      background: #2a1f13
+    }
+
+    .inv-item small {
+      display: block;
+      color: #a9967a;
+      font-size: 11px;
+      margin-top: 2px
+    }
+
+    .inv-empty {
+      font-size: 12px;
+      color: #7e6c53
+    }
+
+    /* 中间地图 */
+    .cellar-map {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 16px;
+      border: 2px solid #4a3b29;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 190, 90, .08), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 28px),
+        #140f0b;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, .85), 0 12px 30px rgba(0, 0, 0, .6);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .cellar-map.dim {
+      filter: brightness(.72)
+    }
+
+    .cellar-map.dark {
+      filter: brightness(.55)
+    }
+
+    .wall-label {
+      position: absolute;
+      font-size: 11px;
+      color: #7e6c53;
+      letter-spacing: 2px;
+      pointer-events: none
+    }
+
+    .spot {
+      position: absolute;
+      border: 1px dashed rgba(255, 210, 122, .28);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .025);
+      color: #e8d9be;
+      cursor: pointer;
+      transition: all .18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .spot:hover {
+      background: rgba(255, 210, 122, .1);
+      border-color: #ffd27a;
+      box-shadow: 0 0 18px rgba(255, 190, 90, .18);
+      transform: translateY(-2px)
+    }
+
+    .spot:active {
+      transform: scale(.97)
+    }
+
+    .spot:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    .spot .ico {
+      font-size: 26px;
+      line-height: 1
+    }
+
+    .spot .lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd27a
+    }
+
+    .spot .st {
+      font-size: 11px;
+      color: #b9aa90
+    }
+
+    .spot-window {
+      left: 34%;
+      top: 5%;
+      width: 32%;
+      height: 18%
+    }
+
+    .spot-door {
+      right: 5%;
+      top: 22%;
+      width: 18%;
+      height: 48%
+    }
+
+    .spot-barrel {
+      left: 34%;
+      bottom: 10%;
+      width: 30%;
+      height: 34%
+    }
+
+    .spot-table {
+      left: 6%;
+      top: 28%;
+      width: 22%;
+      height: 24%
+    }
+
+    .spot-chair {
+      left: 6%;
+      bottom: 18%;
+      width: 20%;
+      height: 22%
+    }
+
+    .spot-keyhole {
+      position: absolute;
+      right: 7.5%;
+      top: 42%;
+      width: 13%;
+      height: 12%;
+      border-radius: 50%;
+      border: 1px solid #ffd27a;
+      background: rgba(0, 0, 0, .72);
+      color: #ffd27a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(255, 210, 122, .35);
+      z-index: 4;
+    }
+
+    .valve-btn {
+      position: absolute;
+      left: 44%;
+      bottom: 11%;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #ffd27a;
+      background: rgba(20, 14, 9, .9);
+      color: #ffd27a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .valve-btn:hover {
+      background: #3a2915
+    }
+
+    .valve-btn.open {
+      border-color: #7fe07f;
+      color: #a8f0a8
+    }
+
+    .action-float {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid #ffd27a;
+      background: rgba(42, 28, 14, .94);
+      color: #fff3d8;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 6;
+      box-shadow: 0 0 18px rgba(255, 210, 122, .35);
+    }
+
+    .action-float:hover {
+      background: #5a3d14
+    }
+
+    .start-hint {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid #ffd27a;
+      background: rgba(20, 14, 9, .88);
+      color: #ffe2ad;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      pointer-events: none;
+      z-index: 6;
+      text-align: center;
+    }
+
+    .goout-btn {
+      position: absolute;
+      right: 1.5%;
+      top: 36%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #ffd27a;
+      background: rgba(46, 30, 15, .96);
+      color: #fff3d8;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 7;
+    }
+
+    .goout-btn:hover {
+      background: #6a4718
+    }
+
+    /* 右侧聊天框 */
+    .chat-box {
+      background: #0d0a07;
+      border: 1px solid #3a2f22;
+      border-radius: 12px;
+      padding: 10px;
+      height: 420px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #d8cbb3;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-line {
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .02)
+    }
+
+    .chat-line.sys {
+      color: #9c8f77;
+      font-size: 12px
+    }
+
+    .chat-line.story {
+      color: #ffe2ad;
+      background: rgba(255, 210, 122, .07);
+      border-left: 2px solid #ffd27a
+    }
+
+    .story-skip-btn {
+      position: sticky;
+      top: 0;
+      align-self: flex-end;
+      z-index: 5;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid #ffd27a;
+      background: #2a1f13;
+      color: #ffd27a;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tip {
+      width: min(100%, 1180px);
+      font-size: 12px;
+      color: #8f8067;
+      text-align: center
+    }
+
+    #modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50
+    }
+
+    #modal.show {
+      display: flex
+    }
+
+    .card {
+      background: #18120c;
+      border: 1px solid #ffd27a;
+      border-radius: 14px;
+      padding: 22px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center
+    }
+
+    .card h2 {
+      color: #ffd27a;
+      margin: 0 0 8px
+    }
+
+    .card p {
+      color: #d8cbb3;
+      line-height: 1.7;
+      margin: 0 0 16px
+    }
+
+    .card button {
+      margin: 5px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      border: 1px solid #7a6447;
+      background: #2a2118;
+      color: #f2e8d5;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px
+    }
+
+    .card button:hover {
+      background: #3d2f20;
+      border-color: #ffd27a
+    }
+
+    /* ========== 左下角文件阅读抽屉 ========== */
+    .doc-drawer {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      width: min(420px, calc(100vw - 32px));
+      max-height: min(68vh, 560px);
+      background: #17110b;
+      border: 2px solid #ffd27a;
+      border-radius: 12px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, .85), 0 0 24px rgba(255, 190, 90, .15);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      overflow: hidden;
+      animation: docPop .2s ease both;
+    }
+
+    @keyframes docPop {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #22170d;
+      border-bottom: 1px dashed #5a4a35;
+      flex-shrink: 0;
+    }
+
+    .doc-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .doc-tag {
+      font-size: 11px;
+      color: #a9967a;
+      letter-spacing: 1px;
+    }
+
+    .doc-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffd27a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .doc-close-btn {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #ffd27a;
+      background: #2a1f13;
+      color: #ffd27a;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .doc-close-btn:hover {
+      background: #4a3518;
+      color: #fff3d8;
+    }
+
+    .doc-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e8d9be;
+      font-size: 13px;
+      line-height: 1.75;
+      background: radial-gradient(circle at top, rgba(255, 210, 122, .05), transparent 60%);
+    }
+
+    @media (max-width:900px) {
+      .doc-drawer {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        bottom: 12px;
+        max-height: 60vh;
+      }
+    }
+
+    /* ========== 暂停按钮与暂停遮罩 ========== */
+    .pause-btn {
+      padding: 5px 12px;
+      border: 1px solid #ffd27a;
+      border-radius: 999px;
+      background: #22170d;
+      color: #ffd27a;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .pause-btn:hover {
+      background: #4a3518;
+      color: #fff3d8;
+      box-shadow: 0 0 12px rgba(255, 210, 122, .35);
+    }
+
+    .pause-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, .72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn .18s ease both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .pause-card {
+      width: min(420px, 100%);
+      background: #18120c;
+      border: 2px solid #ffd27a;
+      border-radius: 14px;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .85), 0 0 28px rgba(255, 190, 90, .15);
+    }
+
+    .pause-card h2 {
+      margin: 0 0 8px;
+      color: #ffd27a;
+      letter-spacing: 2px;
+    }
+
+    .pause-card p {
+      margin: 0 0 18px;
+      color: #b9aa90;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .pause-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pause-btns button {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 9px;
+      border: 1px solid #7a6447;
+      background: #2a2118;
+      color: #f2e8d5;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      transition: all .18s ease;
+    }
+
+    .pause-btns button:hover {
+      background: #3d2f20;
+      border-color: #ffd27a;
+      transform: translateY(-1px);
+    }
+
+    .pause-btns button#pauseResumeBtn {
+      background: linear-gradient(180deg, #8a6a1c, #5c440e);
+      border-color: #ffd27a;
+      color: #fff3cf;
+    }
+
+    .pause-btns button#pauseResumeBtn:hover {
+      background: linear-gradient(180deg, #a37f24, #6f5312);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>法尔伽的酒窖 · 打酒生存</h1>
+
+  <div class="top-bar">
+    <div class="hud">
+      <span class="pill" id="tMode">模式：-</span>
+      <span class="pill" id="tTime">时间：0 / 0s</span>
+      <span class="pill" id="tWin">窗户：-</span>
+      <span class="pill" id="tDoor">门：-</span>
+      <span class="pill" id="tValve">酒阀：-</span>
+      <span class="pill" id="tLoc">位置：室内</span>
+      <button class="pause-btn" id="pauseBtn" type="button">⏸ 暂停</button>
+    </div>
+    <div class="jug-wrap">
+      <span>🍷 酒壶</span>
+      <div class="jug-bar">
+        <div class="jug-fill" id="jugFill"></div>
+      </div>
+      <span id="jugPct">0%</span>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <aside class="inventory">
+      <div class="panel-title">道具栏</div>
+      <div id="invList">
+        <div class="inv-empty">暂时没有道具</div>
+      </div>
+    </aside>
+
+    <div class="cellar-map" id="cellarMap">
+      <div class="wall-label" style="left:42%;top:2%">北墙</div>
+      <div class="wall-label" style="right:2%;top:74%">东墙</div>
+
+      <button class="spot spot-window" id="sWindow" type="button">
+        <span class="ico">🪟</span><span class="lbl">铁窗</span><span class="st" id="stWindow">开</span>
+      </button>
+      <button class="spot spot-door" id="sDoor" type="button">
+        <span class="ico">🚪</span><span class="lbl">铁门</span><span class="st" id="stDoor">关</span>
+      </button>
+      <button class="spot spot-barrel" id="sBarrel" type="button">
+        <span class="ico">🛢️</span><span class="lbl">大酒桶</span><span class="st">接酒中</span>
+      </button>
+      <button class="spot spot-table" id="sTable" type="button">
+        <span class="ico">🪵</span><span class="lbl">桌子</span><span class="st" id="stTable">-</span>
+      </button>
+      <button class="spot spot-chair" id="sChair" type="button">
+        <span class="ico">🪑</span><span class="lbl">椅子</span><span class="st" id="stChair">-</span>
+      </button>
+
+      <button class="valve-btn" id="sValve" type="button">酒阀：开</button>
+      <button class="spot-keyhole" id="sKeyhole" type="button" hidden>锁孔</button>
+      <div class="start-hint" id="startHint">打开酒阀开始打酒以开始游戏</div>
+      <button class="goout-btn" id="sMoveBtn" type="button" hidden>出屋</button>
+    </div>
+
+    <aside class="chat-box" id="chatBox"></aside>
+  </div>
+
+  <div class="tip">左键 = 操作　右键 = 探索信息</div>
+
+  <div id="docDrawer" class="doc-drawer" hidden role="dialog" aria-label="阅读文件">
+    <div class="doc-header">
+      <div class="doc-title-wrap">
+        <span class="doc-tag">📄 正在阅读</span>
+        <span id="docTitle" class="doc-title">文件名</span>
+      </div>
+      <button id="docCloseBtn" class="doc-close-btn" type="button">× 收起</button>
+    </div>
+    <div id="docBody" class="doc-body"></div>
+  </div>
+
+  <div id="pauseOverlay" class="pause-overlay" hidden role="dialog" aria-modal="true" aria-label="游戏已暂停">
+    <div class="pause-card">
+      <h2>已暂停</h2>
+      <p>酒窖里的一切暂时凝固了……<br>北风、炸弹与访客都在等你回来。</p>
+      <div class="pause-btns">
+        <button id="pauseResumeBtn" type="button">▶ 继续游戏</button>
+        <button id="pauseRestartBtn" type="button">↻ 重新开始</button>
+        <button id="pauseQuitBtn" type="button">⏏ 退出游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal">
+    <div class="card">
+      <h2 id="mTitle">标题</h2>
+      <p id="mText"></p>
+      <div id="mBtns"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* 窗外脚步声走到门口的统一耗时（秒） */
+    const STEALTH_TO_DOOR = 3;
+
+    /* ============================================================
+       剧情与彩蛋文本
+       ============================================================ */
+    const STORY = {
+      opening: [
+        "「法尔伽，我将会来暗杀你」",
+        "这恶作剧的字条今早出现在法尔伽的办公桌上",
+        "——哼，估计又是哪个不知天高地厚的豪强挑衅吧——",
+        "法尔伽这样想着，完全没有当回事。",
+        "法尔伽：啊——好不容易回来一趟，晚上去晨曦酒庄的酒窖打一壶酒吧！",
+        "时光飞逝，转眼间到了晚上",
+        "法尔伽来到了晨曦酒庄的酒窖打酒——"
+      ],
+      firstMeet: {
+        jean: [
+          "瞥见那抹黄色的身影时，时间仿佛冻结了一般。",
+          "往日种种瞬间充斥了法尔伽的大脑，那是无数的公文与数不清的签字，堂堂法尔伽远征十数年，有一半以上的理由就是不愿面对这永无尽头的笔墨纸砚——",
+          "时间恢复了流动……现在不是伤春悲秋的时候，法尔伽必须立刻找到对策，绝不能在这种时候被琴抓到！"
+        ],
+        doctor: [
+          "蓝色的狂人——他的出现凝固了周遭的一切。",
+          "啧……怎么这个时候——若是平日，我倒还能堂堂正正干一架",
+          "可惜法尔伽不能在这里开战，他必须守护他的酒，只好退一步海阔天空了"
+        ]
+      },
+      death: {
+        sleep_wine: [
+          "俗话说春困秋乏夏打盹——眼睛只一闭一睁，法尔伽发现自己竟置身于酒池之中。",
+          "法尔伽：这里难道是天堂？……然而法尔伽立刻意识到了这残酷的真相：",
+          "法尔伽浪费了酒桶里所有的酒，因巨大的悲痛而昏倒在地。"
+        ],
+        bomb: [
+          "火花抹平了所触及的一切，包括那无往不利的伟岸身躯。",
+          "小可莉不小心炸毁了酒窖里所有的酒，法尔伽因巨大的悲痛而昏倒在地。"
+        ],
+        dawn: [
+          "朝阳的辉光自地平线徐徐升起，法尔伽的酒壶仍然未满。",
+          "法尔伽整夜没喝到酒，因巨大的悲痛而昏倒在地。"
+        ],
+        jean_caught: [
+          "琴：大团长，原来您在这里。",
+          "法尔伽：！……",
+          "琴：这里有一些工作需要您……",
+          "面对繁重的工作，法尔伽因巨大的悲痛而昏倒在地。"
+        ],
+        jean_no_coat: [
+          "门一开，琴团长的目光就直接锁在了那张熟悉的脸上。",
+          "连个遮脸的伪装都没有，法尔伽大团长就这么大摇大摆地站在酒窖里。",
+          "琴：大团长，原来您在这里。",
+          "法尔伽：！……",
+          "琴：这里有一些工作需要您……",
+          "面对繁重的工作，法尔伽因巨大的悲痛而昏倒在地。"
+        ],
+        jean_window_closed: [
+          "琴团长站在门口，视线却越过你的肩膀，落在了那扇紧闭的铁窗上。",
+          "这么闷的酒窖还把窗关得死死的，披着大衣的人影反而更显可疑。",
+          "琴：大团长，原来您在这里。",
+          "法尔伽：！……",
+          "琴：这里有一些工作需要您……",
+          "面对繁重的工作，法尔伽因巨大的悲痛而昏倒在地。"
+        ],
+        jean_knock_timeout: [
+          "敲门声等了许久也没人应，门外的琴团长叹了口气，自己推开了门。",
+          "酒窖里的酒香与那个高大的背影，无论如何也藏不住了。",
+          "琴：大团长，原来您在这里。",
+          "法尔伽：！……",
+          "琴：这里有一些工作需要您……",
+          "面对繁重的工作，法尔伽因巨大的悲痛而昏倒在地。"
+        ],
+        doctor_kill: [
+          "「博士」：找到你了！法尔伽",
+          "法尔伽被贯穿了胸膛，一代英雄的故事就此落幕。"
+        ],
+        peek_jean: [
+          "琴：大团长，原来您在这里。",
+          "法尔伽：！……",
+          "琴：这里有一些工作需要您……",
+          "面对繁重的工作，法尔伽因巨大的悲痛而昏倒在地。"
+        ],
+        peek_doctor: [
+          "「博士」：找到你了！法尔伽",
+          "法尔伽被贯穿了胸膛，一代英雄的故事就此落幕。"
+        ],
+        sleep_event_jean: [
+          "琴：大团长？醒醒。",
+          "法尔伽：！……",
+          "琴：这里有一些工作需要您……",
+          "面对繁重的工作，法尔伽因巨大的悲痛而昏倒在地。"
+        ],
+        sleep_event_doctor: [
+          "法尔伽：呃啊……！",
+          "望着蓝色的背影，法尔伽摸了摸不存在的胸膛。",
+          "一失足成千古恨，云长大意失荆州。一代英雄的故事就此落幕。"
+        ],
+        sleep_event_bomb: [
+          "法尔伽在巨响中睁开眼睛，不敢相信自己看到的一切。",
+          "小可莉不小心炸毁了酒窖里所有的酒，法尔伽因巨大的悲痛而昏倒在地。"
+        ]
+      },
+      sleepPositive: {
+        jeanCoat: [
+          "琴：你是今天值班的员工吗？",
+          "法尔伽：是的，琴团长。",
+          "琴：好好工作，不要翘岗到别处去了。",
+          "琴离开了，像是在找人。"
+        ]
+      }
+    };
+
+    const EGG_ITEMS = [
+      {
+        id: "egg1",
+        name: "酒窖运输存储与使用安全规范",
+        text: `酒窖运输存储与使用安全规范
+
+——晨曦酒庄·仓储安全条例（节选抄本）· 现行修订版
+
+谨以此册告诫每一位执掌酒窖的同僚：酒是时间的产物，亦是可燃、易碎、能致人于昏聩之物。规矩冗长，却皆是前人用碎瓶与教训换来的。请勿以“就这一次”试探条款。
+
+第一章　总则
+
+第一条　本规范适用于本地各庄园、酒馆、商队及贵族私窖之果酒运输、入库、存储、取用全流程，凡经手果酒者，无论身份，一体遵守。
+
+第二条　酒窖管理实行专人专责制。每一窖室须立一名“窖守”，掌钥匙、记账册、担全责。窖守未到场，任何人不得擅自开启窖门。
+
+第三条　本窖所藏，唯果酒一宗。然同是果酒，贵贱悬殊、性情各异，仍须分等而治：
+
+甲等（陈年珍藏、限量佳酿、高价礼酒）：存放于内层深窖、双锁、恒温；运输武装护送、专车。
+乙等（常饮果酒、市售餐酒）：存放主窖区、木架分层；运输篷车结队。
+丙等（新酿生酒、散装果酒、发酵未成之酒）：独立隔间、加强通风；谨慎装卸、单独运载。
+注：丙等生酒尚在发酵，酒气最烈、瓶塞最易鼓胀，须与甲、乙两等隔开，勿令其坏了一窖好酒。
+
+第二章　运输安全
+
+第四条【防破损】木桶、陶罐、玻璃瓶须逐层填草、垫麻、隔木栅，不得裸露堆叠。酒瓶直立码放，液体面以上留出空隙，防止颠簸溢漏与气压爆塞。
+
+第五条【防倾倒】车厢装载须重心居下、左右均衡，高货在下、重货靠内。长途运输每日驻扎时须复紧绑绳，检查木桶箍圈是否松动。
+
+第六条【防火源】运载酒品之车驾、马棚、船舱严禁烟火，随行火把须熄置于专用铁筒。凡酒品均不得与火绒、油料、火药同车，丙等生酒尤须远离热源，免生胀爆。
+
+第七条【防劫掠】甲等酒品运输须结队而行、路线保密，夜间宿营设置岗哨。遇袭时保人弃货，酒可再酿，命不可复。
+
+第八条【防偷换】每一封口须加盖窖印或火漆。收货方须验印、点瓶、对单，三者无误方可签收；印记破损或数量不符，即刻拒收并上报。
+
+第三章　存储安全
+
+第九条【温度】窖内须阴凉恒温，避免骤冷骤热。酒架远离阳光直射与炉火热源；魔法浸制果酒另遵其专属符文温控条款，不得挪移位置。
+
+第十条【通风】酒窖须保持空气流通，防止酒气郁积。发酵、渗漏严重之区域须加强排气——酒气浓重不仅败坏风味，更能令人头晕昏沉、判断失准。
+
+第十一条【摆放】软木塞封口之酒须卧放，令酒液浸润木塞以防干裂进气；桶装酒搁于木架，留有滚转余量并楔牢，防其自行滚动。
+
+第十二条【分区隔离】丙等生酒（新酿、散装、发酵未成之酒）须单独存放，加强通风，贴明标识，以防酒气串味、影响甲等佳酿。甲、乙两等亦应分区摆放，便于管理。空瓶、破罐须当日清出，不得滞留窖中。
+
+第十三条【禁火禁光】窖内照明使用罩灯、油壁灯或荧光符石，严禁明火裸燃。进入深窖须持灯，不得摸黑行走，谨防踏空、跌撞酒架引发连锁碎裂。
+
+第十四条【账册】出入库笔笔登记：品名、数量、经手人、时辰、去向。每月盘查一次，账物不符须查到底，隐瞒不报者与盗同罪。
+
+第四章　取用安全
+
+第十五条　取酒须由窖守或其授权者开启，取毕即刻落锁。禁止私配钥匙、私自留用。
+
+第十六条　禁酒令：凡当值看守、执械护卫、驾车赶马、操作器械者，当值前后与当值期间一律不得饮酒。醉而执事，视同失职。
+
+第十七条【适量】宴饮取用须按需定量，避免整窖开启后无人看管。开瓶之酒当日未尽者，须重新封口、登记回窖。
+
+第十八条【疑似变质】酒液浑浊、异味、发酸、生霉、瓶塞鼓胀者，一律不得饮用，须隔离标记待查——可疑之酒或已变质，或被人下药，宁弃勿饮。
+
+第十九条【特殊酒品】凡标注“魔法浸制”“附魔”“来历不明”之果酒，取用前须经鉴定师或药师查验。未知酒液禁止浅尝试探，联机之险，后果自负。
+
+第五章　应急处置
+
+第二十条【酒窖失火】以沙土、湿麻布、灭火符扑救，切忌对酒火泼水（易使火势蔓延）。火势不可控即刻撤离、封闭窖门断氧，并鸣铃示警。
+
+第二十一条【大量泄漏】木桶破裂、酒液外涌时，先堵源、导流、围沙，再通风散气，禁止在场人员持明火或吸烟。
+
+第二十二条【人员醉伤】饮用不明酒液致昏迷、抽搐、谵妄者，立即移离酒窖至通风处，保暖、侧卧防窒息，急召药师，不得擅自灌解酒汤或催吐。
+
+第二十三条【中毒／下毒疑云】多人饮后同时不适，须保留酒样与器皿作为凭证，封锁现场，报请查验，切勿毁灭证物。
+
+第六章　罚则
+
+第二十四条　违反本规范者，视情节轻重处以申斥、罚俸、赔偿损失、革职；因渎职致火灾、中毒、货物损毁或人员伤亡者，依法究办，绝不宽贷。
+
+第二十五条　窖守失职、账目作假、监守自盗者，加倍严惩。勇报隐患、及时止损者，酌予奖赏。
+
+窖守铭言：酒可藏百年，祸只在一瞬。守好这方阴凉之地，便守住了庄园的钱袋、客人的性命，与你自己的前程。
+
+——晨曦酒庄·迪卢克`
+      },
+      {
+        id: "egg2",
+        name: "原神海报",
+        text: `哒哒哒哒哒，好想玩原神，云原神
+
+当当当当当，看精彩纷纷，云原神
+
+呜呜呜呜呜，好想玩原神，云原神
+
+朋友已就位，一起玩原神，云原神
+
+啊啊啊啊啊，好想玩原神，云原神
+
+哈哈哈哈哈，一起玩原神，云原神
+
+好好好想，想玩玩玩原神
+
+网页云端，低功耗不失真
+
+WIFI 网线，都可以 60 帧
+
+来来来来，来进入云原神！
+
+（哎，等等我呀）
+
+当当当当当，云原神
+
+当当当当当，云原神
+
+呜呜呜呜呜，云原神
+
+呜呜呜呜呜，云原神
+
+等等我呀，等等 baby
+
+当当当当当，看精彩纷纷，云原神
+
+呜呜呜呜呜，好想玩原神，云原神
+
+朋友已就位，一起玩原神，云原神
+
+啊啊啊啊啊，好想玩原神，云原神
+
+哈哈哈哈哈，一起玩原神，云原神
+
+哈哈哈哈哈，一起玩原神，云原神
+
+好好好想，想玩玩玩原神
+
+网页云端，低功耗不失真
+
+WIFI 网线，都可以 60 帧
+
+来来来来，来进入云原神
+
+当当当当当，当当当当当，云原神
+
+当当当当当，当当当当当，云原神
+
+呜呜呜呜呜，呜呜呜呜呜，云原神`
+      },
+      {
+        id: "egg3",
+        name: "千禧年科技学院招生简章",
+        text: `【千禧年科技学院-招生简章】
+
+知识理解与未来——我们用科学技术重新定义一切。
+
+一、学校概况
+千禧年科技学院是一所以科学技术为核心、面向未来问题开展跨学科教学与研究的创新型学院。学校坚持“知识，理解及未来”的育人导向，鼓励学生以数学、物理、信息科学为基础，面向真实世界与未知现象提出问题、建立模型、设计实验并给出可检验的解决方案。学校设有七大难题研究平台、跨学科实验室群与项目制学习中心，本科阶段实行通识基础、专业课程、课题实践与科技伦理教育相结合的培养模式。
+
+二、办学特色
+校训：“知识，理解及未来（Scientia, intelléctĭo, et futúrum）”
+七大难题：校徽以“7Π（希腊文‘问题’）”为设计，对应创校宗旨的七大难题。七大难题贯穿本科培养全过程，学生可在导师指导下选择课题模块，参与跨学科项目、实验室轮转与年度7Π创新周。七大难题方向包括：统一场与真空能利用、意识与人工心智、超自然现象的可重复观测框架、生命起源与信息遗传、行星级工程与极端环境生存、复杂社会系统预测与干预边界、未来技术伦理与安全治理。
+科技至上：从武器研发到人工智能，一切皆可“科学解决”。学校强调以实验、数据和可重复性作为判断依据，同时要求所有研究与实践接受科技伦理审查。
+
+三、本科分专业招生计划
+以下为拟招生计划，具体以各省招生考试机构最终公布为准；“最低分”为参考最低录取分，“信息”指信息技术。
+· 人工智能：计划数 8，最低分 708，选科要求 物理+信息
+· 工程力学：计划数 8，最低分 703，选科要求 物理+化学
+· 数学类：计划数 5，最低分 711，选科要求 物理+化学
+· 超自然现象调查：计划数 3，最低分 719，选科要求 物理+生物+信息
+· 游戏开发与设计：计划数 5，最低分 706，选科要求 物理+信息
+· ……
+其余专业及计划以省级招生考试机构最终公布为准。报考普通本科专业的考生须符合相应选科要求；选科不符者不予录取。录取规则按各省投档规则执行，学校根据考生成绩、选科匹配度及专业志愿进行录取。
+
+四、神名十文字特殊招生计划
+选科要求：历史+地理+信息
+条件：数学148+，总分686+
+可额外录取入超自然现象调查专业，不占用原本计划数名额。
+说明：该计划为附加录取通道，面向选科为历史+地理+信息且数学单科成绩148分及以上、高考总分686分及以上的考生。符合条件者经学校审核后，可额外录取入超自然现象调查专业“神名十文字班”，不占用超自然现象调查专业原计划数名额；未通过该计划审核者不影响普通本科批次志愿录取。具体审核与录取安排另行通知。
+
+五、培养与校园生活
+本科阶段实行“通识基础+专业核心+七大难题课题+科技伦理”培养路径。学生可参与实验室开放日、7Π公开讲座、跨学科工作坊与项目答辩。学校鼓励学生以科学方法研究未知现象，以可重复实验、数据记录和同行评议约束研究过程。
+
+六、报考须知
+1. 考生须符合当年普通高等学校招生报名条件及体检要求。
+2. 普通本科专业须满足对应选科要求；神名十文字特殊招生计划须满足历史+地理+信息选科要求及数学、总分条件。
+3. 招生计划、选科要求与录取规则以各省招生考试机构及学校招生办公室最终公布为准。
+4. 本简章由千禧年科技学院招生办公室及千禧年科技学院学生理事研讨会负责解释。
+
+欢迎大家报考千禧年科技学院~`
+      }
+    ];
+
+    /* ============================================================
+       模式配置
+       ============================================================ */
+    const MODES = {
+      easy: {
+        name: "简单", brewTime: 180, totalTime: 720,
+        bombMin: 1, bombMax: 1, bombFirstMustIn60: true,
+        windowEnemy: false, sleepEvents: false,
+        sleepTime: 35, sleepHint: 20,
+        bombTime: 8, knockTime: 15, windowTime: 12
+      },
+      normal: {
+        name: "普通", brewTime: 300, totalTime: 720,
+        bombMin: 3, bombMax: 3, bombFirstMustIn60: true,
+        windowEnemy: false, sleepEvents: false,
+        sleepTime: 35, sleepHint: 20,
+        bombTime: 8, knockTime: 15, windowTime: 12
+      },
+      hard: {
+        name: "困难", brewTime: 480, totalTime: 720,
+        bombMin: 3, bombMax: 5, bombFirstMustIn60: true,
+        windowEnemy: true, sleepEvents: true,
+        sleepTime: 35, sleepHint: 20,
+        bombTime: 5, knockTime: 10, windowTime: 8
+      },
+      extreme: {
+        name: "极限", brewTime: 480, totalTime: 600,
+        bombMin: 3, bombMax: 8, bombFirstMustIn60: true,
+        windowEnemy: true, sleepEvents: true,
+        sleepTime: 22, sleepHint: null,
+        bombTime: 3, knockTime: 8, windowTime: 5
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    const chatBox = $("chatBox");
+    let G = null;
+    let invSignature = "";
+    let lastTs = performance.now();
+
+    /* ============================================================
+       文件阅读抽屉
+       ============================================================ */
+    function openDoc(item) {
+      if (!item) return;
+      const drawer = $("docDrawer");
+      const title = $("docTitle");
+      const body = $("docBody");
+      if (!drawer || !title || !body) return;
+
+      title.textContent = item.name || "未命名文件";
+      body.textContent = item.text || "";
+      drawer.hidden = false;
+      body.scrollTop = 0;
+    }
+
+    function closeDoc() {
+      const drawer = $("docDrawer");
+      if (drawer) drawer.hidden = true;
+    }
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function randi(a, b) { return Math.floor(rand(a, b + 1)); }
+
+    function chat(text, cls = "") {
+      const d = document.createElement("div");
+      d.className = "chat-line " + cls;
+      d.textContent = text;
+      chatBox.appendChild(d);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    /* ============================================================
+       剧情自动播放（1.8s 一句，可跳过）
+       ============================================================ */
+    let storyState = null;
+
+    function playStory(lines, onDone, opts = {}) {
+      if (!lines || !lines.length) { onDone && onDone(); return; }
+
+      removeStorySkipBtn();
+
+      const lineDelay = opts.lineDelay ?? 1.8;
+
+      storyState = {
+        lines,
+        idx: 0,
+        timer: 0,
+        onDone,
+        skippable: !!opts.skippable,
+        lineDelay,
+        finishing: false
+      };
+
+      G.phase = "story";
+      chat(lines[0], "story");
+      storyState.idx = 1;
+      storyState.timer = lineDelay;
+
+      if (storyState.idx >= lines.length) {
+        storyState.finishing = true;
+      }
+
+      if (storyState.skippable) addStorySkipBtn();
+      updateAll();
+    }
+
+    function tickStory(dt) {
+      if (!storyState) return;
+      storyState.timer -= dt;
+      if (storyState.timer > 0) return;
+
+      if (!storyState.finishing && storyState.idx < storyState.lines.length) {
+        chat(storyState.lines[storyState.idx], "story");
+        storyState.idx++;
+        storyState.timer = storyState.lineDelay;
+        if (storyState.idx >= storyState.lines.length) {
+          storyState.finishing = true;
+        }
+        return;
+      }
+
+      finishStory();
+    }
+
+    function finishStory() {
+      if (!storyState) return;
+      const cb = storyState.onDone;
+      storyState = null;
+      removeStorySkipBtn();
+      if (G && G.phase === "story") G.phase = "playing";
+      updateAll();
+      if (cb) cb();
+    }
+
+    function skipStory() {
+      if (!storyState) return;
+      removeStorySkipBtn();
+      for (let i = storyState.idx; i < storyState.lines.length; i++) {
+        chat(storyState.lines[i], "story");
+      }
+      storyState.idx = storyState.lines.length;
+      storyState.finishing = true;
+      finishStory(); // 立即解冻并执行 onDone
+    }
+
+    function addStorySkipBtn() {
+      removeStorySkipBtn();
+      const btn = document.createElement("button");
+      btn.id = "storySkipBtn";
+      btn.className = "story-skip-btn";
+      btn.type = "button";
+      btn.textContent = "跳过并展开全文";
+      btn.onclick = () => skipStory();
+      chatBox.appendChild(btn);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function removeStorySkipBtn() {
+      const old = document.getElementById("storySkipBtn");
+      if (old) old.remove();
+    }
+
+    /* ============================================================
+       开局
+       ============================================================ */
+    function start(modeKey) {
+      const m = MODES[modeKey];
+      G = {
+        modeKey, mode: m, phase: "playing",
+        started: false,        // 打开酒阀后才正式开始
+        pendingDoor: null,     // { type, timer }
+        windowStealth: null,   // { type, timer } 窗关着时窗外脚步声
+        paused: false,
+
+        elapsed: 0, wine: 0,
+
+        valveOpen: false,      // 初始关闭
+        windowClosed: false,
+        doorClosed: true,
+        coatOn: false,
+        playerInRoom: true,
+
+        sleepProgress: 0,
+        sleepWarned: false,
+        sleeping: false,
+
+        hasKeyhole: false,
+        hasCoat: false,
+        eggsFound: [],
+        seen: { jean: false, doctor: false },
+
+        actionLock: false,   // 保留字段但不再用于博士门口
+        doctorWait: null,    // 保留字段但不再用于博士门口
+        doctorDoor: null,    // 博士在门口等待离开的计时
+
+        bomb: {
+          active: false, left: 0, done: 0,
+          timer: rand(15, 45),
+          plannedTotal: randi(m.bombMin, m.bombMax)
+        },
+
+        windowVisitor: null, // { type, timer }
+        doorVisitor: null,   // { type, timer, peeked, arrivedFromWindow }
+
+        nextVisitor: rand(25, 45)
+      };
+
+      $("modal").classList.remove("show");
+      chatBox.innerHTML = "";
+      invSignature = "";
+      storyState = null;
+      closeDoc();
+      chat(`【${m.name}】模式进行游戏`, "sys");
+
+      $("pauseOverlay").hidden = true;
+
+      // 先播开场剧情，可跳过
+      playStory(STORY.opening, () => {
+        chat("打开酒阀开始打酒以开始游戏。", "sys");
+        updateAll();
+      }, { skippable: true });
+    }
+
+    /* ============================================================
+       死亡 / 胜利
+       ============================================================ */
+    function die(reasonKey) {
+      if (!G || G.phase === "dead" || G.phase === "win" || G.phase === "story") return;
+      const lines = STORY.death[reasonKey] || ["【未配置死法剧情：" + reasonKey + "】"];
+      playStory(lines, () => {
+        G.phase = "dead";
+        closeDoc();
+        showModal("失败", "法尔伽倒下了。", [
+          { text: "再来一次", fn: () => start(G.modeKey) },
+          { text: "回主菜单", fn: showMenu }
+        ]);
+      });
+    }
+
+    function win() {
+      if (!G || G.phase !== "playing") return;
+      G.phase = "win";
+      closeDoc();
+      showModal("胜利", "酒壶接满了。法尔伽终于喝上了这一口。", [
+        { text: "再来一次", fn: () => start(G.modeKey) },
+        { text: "回主菜单", fn: showMenu }
+      ]);
+    }
+
+    function showModal(title, text, btns) {
+      $("mTitle").textContent = title;
+      $("mText").textContent = text;
+      const box = $("mBtns"); box.innerHTML = "";
+      btns.forEach(b => {
+        const el = document.createElement("button");
+        el.textContent = b.text;
+        el.onclick = b.fn;
+        box.appendChild(el);
+      });
+      $("modal").classList.add("show");
+    }
+
+    function showMenu() {
+      $("pauseOverlay").hidden = true;
+      removeStorySkipBtn();
+      closeDoc();
+      $("modal").classList.add("show");
+      $("mTitle").textContent = "法尔伽的酒窖";
+      $("mText").textContent = "在酒窖里接满一整壶酒并活到结束。左键操作，右键探索。";
+      const box = $("mBtns"); box.innerHTML = "";
+      Object.keys(MODES).forEach(k => {
+        const el = document.createElement("button");
+        el.textContent = MODES[k].name;
+        el.onclick = () => start(k);
+        box.appendChild(el);
+      });
+    }
+
+    /* ============================================================
+       首次遇见剧情
+       ============================================================ */
+    function triggerFirstMeet(type, onDone) {
+      if (!G || G.seen[type]) return false;
+      G.seen[type] = true;
+      playStory(STORY.firstMeet[type], onDone || null, {
+        lineDelay: 5,
+        skippable: true
+      });
+      return true;
+    }
+
+    /* ============================================================
+       左右键绑定
+       ============================================================ */
+    function bindSpot(el, onLeft, onRight) {
+      if (!el) return;
+      let longPressed = false, timer = null;
+      el.addEventListener("contextmenu", e => {
+        e.preventDefault();
+        if (onRight) onRight(e);
+      });
+      el.addEventListener("click", e => {
+        if (longPressed) { longPressed = false; return; }
+        if (onLeft) onLeft(e);
+      });
+      el.addEventListener("touchstart", () => {
+        longPressed = false;
+        timer = setTimeout(() => {
+          longPressed = true;
+          if (onRight) onRight();
+        }, 450);
+      }, { passive: true });
+      el.addEventListener("touchend", () => clearTimeout(timer));
+      el.addEventListener("touchmove", () => clearTimeout(timer));
+    }
+
+    /* ============================================================
+       UI 更新
+       ============================================================ */
+    function updateAll() {
+      if (!G) return;
+      const m = G.mode;
+
+      $("tMode").textContent = "模式：" + m.name;
+      $("tTime").textContent = `时间：${Math.floor(G.elapsed)} / ${m.totalTime}s`;
+      $("tWin").textContent = "窗户：" + (G.windowClosed ? "关" : "开");
+      $("tDoor").textContent = "门：" + (G.doorClosed ? "关" : "开");
+      $("tValve").textContent = "酒阀：" + (G.valveOpen ? "开" : "关");
+      $("tLoc").textContent = "位置：" + (G.playerInRoom ? "室内" : "室外");
+
+      const pct = Math.min(100, Math.floor(G.wine));
+      $("jugFill").style.width = pct + "%";
+      $("jugPct").textContent = pct + "%";
+
+      $("stWindow").textContent = G.windowClosed ? "关" : "开";
+      $("stDoor").textContent = G.doorClosed ? "关" : "开";
+      $("stTable").textContent = G.eggsFound.length ? "已探索" : "-";
+      $("stChair").textContent = G.hasCoat ? "大衣已拿" : "-";
+
+      $("sValve").textContent = G.valveOpen ? "酒阀：开" : "酒阀：关";
+      $("sValve").classList.toggle("open", G.valveOpen);
+
+      const map = $("cellarMap");
+      map.classList.toggle("dim", G.windowClosed && G.doorClosed);
+      map.classList.toggle("dark", G.windowClosed && G.doorClosed && G.sleepProgress > 10);
+
+      $("sKeyhole").hidden = !(G.hasKeyhole && G.phase === "playing" && G.playerInRoom);
+
+      // 启动提示：未开始且在对局中时显示
+      $("startHint").hidden = G.started || G.phase !== "playing";
+
+      // 出屋/进屋按钮：门开时出现
+      const moveBtn = $("sMoveBtn");
+      if (!G.doorClosed && G.phase === "playing") {
+        moveBtn.hidden = false;
+        moveBtn.textContent = G.playerInRoom ? "出屋" : "进屋";
+      } else {
+        moveBtn.hidden = true;
+      }
+
+      // 左侧道具栏
+      renderInventory();
+
+      const locked = G.paused || G.phase !== "playing" || G.actionLock || G.sleeping;
+
+      const canPause = G.phase === "playing" || G.phase === "story";
+      $("pauseBtn").hidden = !(canPause && !G.paused);
+
+      if (!G.started) {
+        // 未开阀：除酒桶/酒阀外全部锁死
+        ["sWindow", "sDoor", "sTable", "sChair", "sKeyhole", "sCoatBtn", "sMoveBtn"].forEach(id => {
+          const el = $(id);
+          if (el) el.disabled = true;
+        });
+        if ($("sBarrel")) $("sBarrel").disabled = G.phase !== "playing";
+        if ($("sValve")) $("sValve").disabled = G.phase !== "playing";
+      } else {
+        const outdoor = !G.playerInRoom;
+        // 室内热点：人在室外时禁用（铁门除外，允许室外开关门）
+        ["sWindow", "sBarrel", "sTable", "sChair", "sValve", "sKeyhole"].forEach(id => {
+          const el = $(id);
+          if (el) el.disabled = locked || outdoor;
+        });
+        // 铁门始终可用（门按钮本身）；出屋/进屋与大衣按钮照常
+        ["sDoor", "sCoatBtn", "sMoveBtn"].forEach(id => {
+          const el = $(id);
+          if (el) el.disabled = locked;
+        });
+      }
+    }
+
+    function renderInventory(force = false) {
+      const box = $("invList");
+      if (!G) return;
+
+      const sig = `${G.hasCoat}|${G.coatOn}|${G.eggsFound.join(",")}`;
+      if (!force && sig === invSignature) return;
+      invSignature = sig;
+
+      box.innerHTML = "";
+
+      if (!G.hasCoat && G.eggsFound.length === 0) {
+        box.innerHTML = '<div class="inv-empty">暂时没有道具</div>';
+        return;
+      }
+
+      if (G.hasCoat) {
+        const btn = document.createElement("button");
+        btn.className = "inv-item";
+        btn.type = "button";
+        btn.innerHTML = `破旧的工人大衣<small>${G.coatOn ? "当前：披着（点击脱下）" : "当前：未披（点击披上）"}</small>`;
+        btn.onclick = () => {
+          if (!canAct()) return;
+          if (!doctorDoorGuard("other")) return;
+          G.coatOn = !G.coatOn;
+          chat(G.coatOn ? "你披上了破旧的工人大衣。" : "你脱下了破旧的工人大衣。");
+          resolveVisitorStates();
+          updateAll();
+        };
+        box.appendChild(btn);
+      }
+
+      G.eggsFound.forEach(eggId => {
+        const item = EGG_ITEMS.find(e => e.id === eggId);
+        if (!item) return;
+        const btn = document.createElement("button");
+        btn.className = "inv-item";
+        btn.type = "button";
+        btn.textContent = item.name;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          if (!G || !G.started || G.phase === "dead" || G.phase === "win") return;
+
+          // 博士门口阶段乱点道具，按规则立即判负
+          if (G.doctorDoor) {
+            if (!doctorDoorGuard("other")) return;
+            return;
+          }
+
+          if (!canAct()) return;
+          openDoc(item);
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function canAct() {
+      return G && G.phase === "playing" && G.started && !G.actionLock && !G.sleeping && !G.paused;
+    }
+
+    /* ============================================================
+       暂停 / 继续 / 重开 / 退出
+       ============================================================ */
+    function pauseGame() {
+      if (!G || G.paused) return;
+      if (G.phase !== "playing" && G.phase !== "story") return;
+
+      G.paused = true;
+      $("pauseOverlay").hidden = false;
+      updateAll();
+    }
+
+    function resumeGame() {
+      if (!G || !G.paused) return;
+      G.paused = false;
+      $("pauseOverlay").hidden = true;
+      lastTs = performance.now(); // 防止恢复后 dt 突然很大
+      updateAll();
+    }
+
+    function restartGame() {
+      if (G) G.paused = false;
+      $("pauseOverlay").hidden = true;
+      removeStorySkipBtn();
+      closeDoc();
+      showMenu();
+    }
+
+    function quitGame() {
+      if (G) G.paused = false;
+      $("pauseOverlay").hidden = true;
+      removeStorySkipBtn();
+      closeDoc();
+      showMenu();
+    }
+
+    $("pauseBtn")?.addEventListener("click", pauseGame);
+    $("pauseResumeBtn")?.addEventListener("click", resumeGame);
+    $("pauseRestartBtn")?.addEventListener("click", restartGame);
+    $("pauseQuitBtn")?.addEventListener("click", quitGame);
+
+    /* 室内热点操作限制：人在屋外够不到室内物品 */
+    function canUseIndoor() {
+      if (!G || G.phase !== "playing" || G.paused) return false;
+      if (!G.playerInRoom) {
+        chat("你在屋外，够不到室内的东西。");
+        return false;
+      }
+      return G.started ? canAct() : true;
+    }
+
+    /* 博士在门口时的操作拦截：只允许关窗、关阀，其它动作立即判负 */
+    function doctorDoorGuard(kind) {
+      if (!G || !G.doctorDoor) return true;
+
+      if (kind === "closeWindow" && !G.windowClosed) return true;
+      if (kind === "closeValve" && G.valveOpen) return true;
+
+      die("doctor_kill");
+      return false;
+    }
+
+    /* ============================================================
+       热点操作
+       ============================================================ */
+    bindSpot($("sWindow"), () => {
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("closeWindow")) return;
+      G.windowClosed = !G.windowClosed;
+      if (!G.windowClosed) G.sleepProgress = 0;
+      chat(G.windowClosed ? "你关上了铁窗。" : "你打开了铁窗。");
+      resolveVisitorStates();
+      updateAll();
+    }, () => {
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("other")) return;
+      chat(G.windowClosed ? "铁窗关得死死的，看不见外面。" : "窗外一片漆黑，只有被冷落的北风。");
+    });
+
+    bindSpot($("sDoor"), () => {
+      if (!canAct()) return;
+      if (!doctorDoorGuard("other")) return;
+      G.doorClosed = !G.doorClosed;
+      if (!G.doorClosed) G.sleepProgress = 0;
+      chat(G.doorClosed ? "你关上了铁门。" : "你打开了铁门。");
+      resolveVisitorStates();
+      updateAll();
+    }, () => {
+      if (!canAct()) return;
+      if (!doctorDoorGuard("other")) return;
+      if (!G.playerInRoom) {
+        chat("锁孔在门内侧，屋外看不到。");
+        return;
+      }
+      if (!G.hasKeyhole) {
+        G.hasKeyhole = true;
+        chat("你摸索着铁门，发现门上有一个老旧的锁孔。");
+      } else if (G.windowClosed && G.doorClosed) {
+        peekKeyhole();
+      } else {
+        chat("什么都看不清，让屋子里暗一些吧。");
+      }
+      updateAll();
+    });
+
+    $("sMoveBtn").onclick = () => {
+      if (!canAct() || G.doorClosed) return;
+      if (!doctorDoorGuard("other")) return;
+      G.playerInRoom = !G.playerInRoom;
+      chat(G.playerInRoom ? "你迈步回到酒窖里。" : "你走出酒窖，来到门外。");
+      resolveVisitorStates();
+      updateAll();
+    };
+
+    bindSpot($("sKeyhole"), () => {
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("other")) return;
+      if (!(G.windowClosed && G.doorClosed)) {
+        chat("锁孔里看不清，室内还不够暗。");
+        return;
+      }
+      peekKeyhole();
+      updateAll();
+    }, () => {
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("other")) return;
+      chat("锁孔就是锁孔");
+    });
+
+    function peekKeyhole() {
+      if (G.doorVisitor) {
+        G.doorVisitor.peeked = true;
+        const t = G.doorVisitor.type;
+        chat("你从锁孔向外看：" + (t === "jean" ? "琴团长。" : "博士。"));
+        if (triggerFirstMeet(t)) return;
+      } else {
+        chat("锁孔外一片安静。");
+      }
+    }
+
+    bindSpot($("sBarrel"), () => {
+      if (!G || G.phase !== "playing") return;
+
+      if (!G.started) {
+        G.started = true;
+        G.valveOpen = true;
+        if ($("startHint")) $("startHint").hidden = true;
+        chat("你打开酒阀，酒液流进壶里，计时开始了。");
+        updateAll();
+        return;
+      }
+
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("closeValve")) return;
+
+      G.valveOpen = !G.valveOpen;
+      chat(G.valveOpen ? "酒阀打开，酒液流进壶里。" : "酒阀关闭，酒桶不再漏酒。");
+      resolveVisitorStates();
+      updateAll();
+    }, () => {
+      if (!G || G.phase !== "playing" || !G.started) return;
+      if (!canUseIndoor()) return;
+      chat(G.valveOpen ? "酒桶咕嘟咕嘟地流着酒。" : "酒阀关着，酒桶暂时安静了。");
+    });
+
+    bindSpot($("sValve"), () => {
+      if (!G || G.phase !== "playing") return;
+
+      if (!G.started) {
+        G.started = true;
+        G.valveOpen = true;
+        if ($("startHint")) $("startHint").hidden = true;
+        chat("你打开酒阀，酒液流进壶里，计时开始了。");
+        updateAll();
+        return;
+      }
+
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("closeValve")) return;
+
+      G.valveOpen = !G.valveOpen;
+      chat(G.valveOpen ? "酒阀打开。" : "酒阀关闭。");
+      resolveVisitorStates();
+      updateAll();
+    }, () => {
+      if (!G || G.phase !== "playing" || !G.started) return;
+      if (!canUseIndoor()) return;
+      chat("一个老旧的酒阀。");
+    });
+
+    bindSpot($("sTable"), () => {
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("other")) return;
+      chat("一个带抽屉的桌子，要看看抽屉里有什么吗");
+    }, () => {
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("other")) return;
+      if (G.eggsFound.length >= EGG_ITEMS.length) {
+        chat("桌子已经被翻遍了。");
+        return;
+      }
+      const item = EGG_ITEMS[G.eggsFound.length];
+      G.eggsFound.push(item.id);
+      chat("你在桌子里翻到：" + item.name);
+      updateAll();
+    });
+
+    bindSpot($("sChair"), () => {
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("other")) return;
+      chat("一把椅子，要看看上面有什么吗");
+    }, () => {
+      if (!canUseIndoor()) return;
+      if (!doctorDoorGuard("other")) return;
+      if (G.hasCoat) { chat("椅子上已经没有别的东西了。"); return; }
+      G.hasCoat = true;
+      chat("你在椅子上找到了一件破旧的工人大衣。");
+      updateAll();
+    });
+
+    /* ============================================================
+       访客状态结算
+       ============================================================ */
+    function resolveVisitorStates() {
+      if (!G || G.phase !== "playing" || !G.started) return;
+
+      // 脚步声期间开窗：先首次遇见，再判检查点
+      if (G.windowStealth && !G.windowClosed) {
+        const t = G.windowStealth.type;
+        G.windowStealth = null;
+        if (!G.seen[t]) {
+          triggerFirstMeet(t, () => resolveStealthWindow(t));
+          return;
+        }
+        resolveStealthWindow(t);
+        return;
+      }
+
+      // 窗边访客
+      if (G.windowVisitor) {
+        const v = G.windowVisitor;
+        if (v.type === "jean") {
+          // 开窗
+          if (!G.windowClosed) {
+            if (G.playerInRoom) {
+              if (G.coatOn) {
+                chat("琴团长看了一眼披着大衣的你，转身离开了。");
+                G.windowVisitor = null;
+              } else {
+                die("peek_jean"); return;
+              }
+            } else {
+              // 人在室外
+              if (!G.doorClosed) { // 开窗开门
+                if (G.coatOn) {
+                  chat("琴团长看到披着大衣的工人，转身离开了。");
+                  G.windowVisitor = null;
+                } else {
+                  die("jean_caught");
+                  return;
+                }
+              } else { // 开窗关门 -> 走到门口
+                chat("琴团长似乎发现了动静，朝门口走去。");
+                G.pendingDoor = { type: "jean", timer: STEALTH_TO_DOOR };
+                G.windowVisitor = null;
+              }
+            }
+          } else {
+            // 关窗 -> 走到门口
+            chat("窗外没了动静，脚步声正朝门口走去……");
+            G.pendingDoor = { type: "jean", timer: STEALTH_TO_DOOR };
+            G.windowVisitor = null;
+          }
+        } else if (v.type === "doctor") {
+          if (!G.windowClosed) {
+            // 博士在窗外且窗开着：允许执行“关酒阀→开门→出屋→关门”
+            // 只要在窗口响应时间内完成最终状态即可，不在中间状态立即判负
+            const escaped =
+              !G.valveOpen &&       // 酒阀已关
+              !G.playerInRoom &&    // 人已在室外
+              G.doorClosed;         // 门已关
+
+            if (escaped) {
+              chat("博士看了一眼空荡荡的酒窖，转身走了。");
+              G.windowVisitor = null;
+              G.doctorAlt = false;
+            } else {
+              // 还在操作中，不判负；倒计时由 tick() 里的 windowVisitor.timer 控制
+              // 可以给个轻提示，避免玩家不知道要干嘛
+              // chat("博士正隔着窗打量酒窖，动作要快……");
+            }
+          } else {
+            // 关窗 -> 博士走到门口，统一走 3 秒脚步声
+            chat("窗外的身影转向门口，脚步声渐渐靠近。");
+            G.pendingDoor = { type: "doctor", timer: STEALTH_TO_DOOR };
+            G.windowVisitor = null;
+          }
+        }
+      }
+
+      // 门口访客
+      if (G.doorVisitor) {
+        const d = G.doorVisitor;
+
+        if (d.type === "jean") {
+          // 首次遇见：先播剧情，结束后再结算
+          if (!G.seen.jean) {
+            if (triggerFirstMeet("jean", () => resolveVisitorStates())) return;
+          }
+          // 人在室外且门开：只查披没披大衣
+          if (!G.playerInRoom && !G.doorClosed) {
+            if (G.coatOn) {
+              chat("琴团长看到披着大衣的工人，转身离开了。");
+              G.doorVisitor = null;
+            } else {
+              die("jean_no_coat");
+              return;
+            }
+          } else if (G.playerInRoom && !G.doorClosed) {
+            // 室内开门：先查有没有披大衣，再查窗户开没开
+            if (!G.coatOn) {
+              die("jean_no_coat");
+              return;
+            } else if (G.windowClosed) {
+              die("jean_window_closed");
+              return;
+            } else {
+              chat("琴团长看了看蒙脸的你和开着的窗，自己走了。");
+              G.doorVisitor = null;
+            }
+          }
+        } else if (d.type === "doctor") {
+          // 首次遇见：先播剧情，结束后再结算
+          if (!G.seen.doctor) {
+            if (triggerFirstMeet("doctor", () => resolveVisitorStates())) return;
+          }
+          if (!G.playerInRoom) {
+            die("doctor_kill");
+            return;
+          }
+          if (!G.doorClosed) {
+            die("doctor_kill");
+            return;
+          }
+          // 室内门关：博士在门外等待，只建立计时，不锁操作
+          if (!G.doctorDoor) {
+            G.doctorDoor = { timer: G.mode.knockTime };
+            chat("博士在门外停住了脚步，你最好不要发出多余的动静……");
+          }
+        }
+      }
+    }
+
+    // 脚步声期间开窗后的结算
+    function resolveStealthWindow(t) {
+      if (!G || G.phase !== "playing") return;
+
+      if (t === "doctor") {
+        die("peek_doctor");
+        return;
+      }
+      if (t === "jean") {
+        if (G.coatOn) {
+          chat("琴团长看了一眼披着大衣的你，转身离开了。");
+        } else {
+          die("peek_jean");
+          return;
+        }
+      }
+    }
+
+    /* ============================================================
+       睡着与睡眠事件
+       ============================================================ */
+    function triggerSleep() {
+      if (!G || G.phase !== "playing") return;
+      if (G.valveOpen) {
+        die("sleep_wine");
+        return;
+      }
+
+      G.sleeping = true;
+      chat("你不知不觉睡着了……", "sys");
+
+      const m = G.mode;
+      const closedBoth = G.windowClosed && G.doorClosed;
+      const coat = G.coatOn;
+
+      // 简单/普通：无事件，直接结算
+      if (!m.sleepEvents) {
+        const bonus = (closedBoth && coat) ? 60 : 30;
+        G.elapsed += bonus;
+        chat(`你睡了一会儿，醒来时时间过去了 ${bonus} 秒。`, "sys");
+        G.sleeping = false;
+        G.sleepProgress = 0;
+        G.sleepWarned = false;
+        updateAll();
+        return;
+      }
+
+      // 困难/极限：抽事件
+      const rollBomb = Math.random() < 0.05;
+      const rollJean = Math.random() < 0.25;
+      const rollDoc = Math.random() < 0.20;
+
+      const isExtreme = G.modeKey === "extreme";
+
+      // 选位置
+      let jeanPos = null, docPos = null;
+      if (rollJean) jeanPos = Math.random() < 0.48 ? "door" : "window"; // 12/25 vs 13/25
+      if (rollDoc) docPos = Math.random() < 0.5 ? "door" : "window";
+
+      // 极限可能同时；困难只取一个访客
+      if (!isExtreme) {
+        if (rollJean && rollDoc) {
+          if (Math.random() < 0.5) docPos = null; else jeanPos = null;
+        }
+      } else {
+        // 同位置互斥：若都窗或都门，随机挪一个到另一位置
+        if (jeanPos && docPos && jeanPos === docPos) {
+          if (jeanPos === "window") docPos = "door";
+          else jeanPos = "window";
+        }
+      }
+
+      // 炸弹不能与窗边访客同时出现
+      let bombEvent = rollBomb;
+      if (bombEvent && (jeanPos === "window" || docPos === "window")) {
+        bombEvent = false;
+      }
+
+      const hasAnyVisitor = !!(jeanPos || docPos);
+      let wokeByBomb = false;
+      let bonus = 30;
+      let deadKey = null;
+
+      // 先按状态矩阵判定
+      if (!coat && closedBoth) {
+        // 关门关窗未披大衣
+        if (bombEvent) wokeByBomb = true;
+        if (jeanPos) deadKey = "sleep_event_jean";
+        // 博士无事
+        bonus = 30;
+      } else if (coat && closedBoth) {
+        // 关门关窗披大衣
+        if (bombEvent) wokeByBomb = true;
+        if (jeanPos) { chat("琴团长叫醒了你。"); bonus = 30; }
+        if (docPos) { /* 无事，睡得沉 */ }
+        if (!hasAnyVisitor && !bombEvent) bonus = 60;
+        else if (docPos && !jeanPos && !bombEvent) bonus = 60;
+        else if (jeanPos) bonus = 30;
+      } else if (coat && !G.windowClosed && G.doorClosed) {
+        // 门关窗开披大衣
+        if (bombEvent) deadKey = "sleep_event_bomb";
+        if (jeanPos) { chat("琴团长把“工人”叫醒了。"); bonus = 15; }
+        if (docPos === "window") deadKey = "sleep_event_doctor";
+        else if (docPos === "door") bonus = 30;
+      } else if (coat && !G.doorClosed && G.windowClosed) {
+        // 门开窗关披大衣
+        if (bombEvent) { wokeByBomb = true; bonus = 15; }
+        if (jeanPos) { chat("琴团长把“工人”叫醒了。"); bonus = 15; }
+        if (docPos === "door") deadKey = "sleep_event_doctor";
+        else if (docPos === "window") bonus = 30;
+      } else if (coat && !G.doorClosed && !G.windowClosed) {
+        // 门开窗开披大衣
+        if (bombEvent) deadKey = "sleep_event_bomb";
+        if (jeanPos) { chat("琴团长把“工人”叫醒了。"); bonus = 15; }
+        if (docPos) deadKey = "sleep_event_doctor";
+      } else {
+        // 兜底
+        if (bombEvent) wokeByBomb = true;
+      }
+
+      // 大衣形态遇琴：正面文本（未致死时）
+      if (coat && jeanPos && !deadKey) {
+        STORY.sleepPositive.jeanCoat.forEach(l => chat(l, "story"));
+      }
+
+      if (deadKey) {
+        G.sleeping = false;
+        die(deadKey);
+        return;
+      }
+
+      if (wokeByBomb) chat("轰的一声，法尔伽被震醒了。", "sys");
+
+      G.elapsed += bonus;
+      chat(`这一觉过去了 ${bonus} 秒。`, "sys");
+      G.sleeping = false;
+      G.sleepProgress = 0;
+      G.sleepWarned = false;
+      updateAll();
+    }
+
+    /* ============================================================
+       事件生成
+       ============================================================ */
+    function spawnBomb() {
+      if (!G || G.phase !== "playing") return;
+      if (G.windowVisitor) return; // 炸弹不能与窗边访客同时出现
+      if (G.bomb.active) return;
+      if (G.bomb.done >= G.bomb.plannedTotal) return;
+
+      if (G.windowClosed) {
+        G.bomb.done++;
+        G.bomb.timer = rand(90, 140);
+        chat("窗外传来一声闷响，蹦蹦炸弹撞在铁窗上滑落了。");
+        return;
+      }
+
+      G.bomb.active = true;
+      G.bomb.left = G.mode.bombTime;
+      chat("法尔伽瞥见了一抹红色正在飞来——他认得，那是火花骑士的小玩意，必须拦住它！");
+    }
+
+    function spawnVisitor() {
+      if (!G || G.phase !== "playing") return;
+      if (G.windowVisitor || G.doorVisitor || G.pendingDoor || G.windowStealth) return;
+
+      const type = Math.random() < 0.5 ? "jean" : "doctor";
+      const canWindow = G.mode.windowEnemy && Math.random() < 0.5;
+
+      if (canWindow && !G.bomb.active) {
+        if (G.windowClosed) {
+          G.windowStealth = { type, timer: STEALTH_TO_DOOR };
+          chat("窗外隐约传来脚步声……");
+        } else {
+          G.windowVisitor = { type, timer: G.mode.windowTime };
+          chat(`窗外隐约出现了${type === "jean" ? "琴团长" : "博士"}的身影。`);
+          triggerFirstMeet(type);
+        }
+      } else {
+        G.doorVisitor = { type, timer: G.mode.knockTime, peeked: false, arrivedFromWindow: false };
+        chat("门外传来了敲门声。");
+      }
+    }
+
+    /* ============================================================
+       主循环
+       ============================================================ */
+    function tick(dt) {
+      if (!G || G.phase !== "playing") return;
+
+      if (!G.started) {
+        updateAll();
+        return;
+      }
+
+      const m = G.mode;
+
+      G.elapsed += dt;
+
+      // 接酒
+      if (G.valveOpen && !G.sleeping && G.wine < 100) {
+        G.wine += (100 / m.brewTime) * dt;
+        if (G.wine >= 100) {
+          G.wine = 100;
+          updateAll();
+          win();
+          return;
+        }
+      }
+
+      // 困意（仅室内）
+      if (G.playerInRoom && !G.sleeping) {
+        const source1 = G.windowClosed && G.doorClosed;
+        const source2 = G.coatOn;
+        const rate = (source1 && source2) ? 2 : (source1 || source2 ? 1 : 0);
+        if (rate > 0) {
+          G.sleepProgress += dt * rate;
+          if (m.sleepHint && !G.sleepWarned && G.sleepProgress >= m.sleepHint) {
+            G.sleepWarned = true;
+            chat("你感到越来越闷，困意一阵阵袭来……");
+          }
+          if (G.sleepProgress >= m.sleepTime) {
+            triggerSleep();
+            if (G.phase !== "playing") return;
+          }
+        } else {
+          G.sleepProgress = 0;
+          G.sleepWarned = false;
+        }
+      } else {
+        G.sleepProgress = 0;
+        G.sleepWarned = false;
+      }
+
+      // 博士在门口等待
+      if (G.doctorDoor) {
+        G.doctorDoor.timer -= dt;
+
+        if (G.doctorDoor.timer <= 0) {
+          if (G.windowClosed && !G.valveOpen && G.doorClosed) {
+            chat("门外的脚步声渐渐远去了。");
+            G.doctorDoor = null;
+            G.doorVisitor = null;
+          } else {
+            die("doctor_kill");
+            return;
+          }
+        }
+      }
+
+      // 窗关着时窗外脚步声：3 秒后走到门口
+      if (G.windowStealth) {
+        G.windowStealth.timer -= dt;
+        if (G.windowStealth.timer <= 0) {
+          const t = G.windowStealth.type;
+          G.windowStealth = null;
+          G.doorVisitor = {
+            type: t,
+            timer: G.mode.knockTime,
+            peeked: false,
+            arrivedFromWindow: true
+          };
+          chat("脚步声停在门口——门外传来了敲门声。");
+        }
+      }
+
+      // 窗边转门口的延迟敲门
+      if (G.pendingDoor) {
+        G.pendingDoor.timer -= dt;
+        if (G.pendingDoor.timer <= 0) {
+          G.doorVisitor = {
+            type: G.pendingDoor.type,
+            timer: G.mode.knockTime,
+            peeked: false,
+            arrivedFromWindow: true
+          };
+          G.pendingDoor = null;
+          chat("门外传来了敲门声。");
+        }
+      }
+
+      // 炸弹计时
+      if (!G.bomb.active) {
+        if (G.bomb.done < G.bomb.plannedTotal) {
+          G.bomb.timer -= dt;
+          if (G.bomb.timer <= 0) spawnBomb();
+        }
+      } else {
+        G.bomb.left -= dt;
+        if (G.windowClosed) {
+          G.bomb.active = false;
+          G.bomb.done++;
+          G.bomb.timer = rand(90, 140);
+          chat("蹦蹦炸弹撞在铁窗外炸开了，酒窖安然无恙。");
+        } else if (G.bomb.left <= 0) {
+          die("bomb");
+          return;
+        }
+      }
+
+      // 常规访客计时
+      if (!G.windowVisitor && !G.doorVisitor) {
+        G.nextVisitor -= dt;
+        if (G.nextVisitor <= 0) {
+          spawnVisitor();
+          G.nextVisitor = rand(45, 70);
+        }
+      } else {
+        // 窗边访客倒计时
+        if (G.windowVisitor) {
+          G.windowVisitor.timer -= dt;
+          if (G.windowVisitor.timer <= 0) {
+            const t = G.windowVisitor.type;
+            resolveVisitorStates();
+            if (!G.windowVisitor) {
+              if (G.phase === "playing") updateAll();
+            } else {
+              die(t === "jean" ? "peek_jean" : "peek_doctor");
+              return;
+            }
+          }
+        }
+
+        // 门口访客倒计时
+        if (G.doorVisitor && !G.doctorDoor) {
+          G.doorVisitor.timer -= dt;
+          if (G.doorVisitor.timer <= 0) {
+            if (G.doorVisitor.type === "jean") die("jean_knock_timeout");
+            else die("doctor_kill");
+            return;
+          }
+        }
+      }
+
+      // 总时限
+      if (G.elapsed >= m.totalTime && G.wine < 100) {
+        die("dawn");
+        return;
+      }
+
+      updateAll();
+    }
+
+    function loop(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+
+      if (G && !G.paused) {
+        if (G.phase === "story" && storyState) tickStory(dt);
+        else if (G.phase === "playing") tick(dt);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // 文件阅读抽屉：关闭按钮 + Esc 捕获关闭
+    $("docCloseBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeDoc();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const drawer = $("docDrawer");
+      if (e.key === "Escape" && drawer && !drawer.hidden) {
+        e.stopImmediatePropagation();
+        closeDoc();
+      }
+    }, true);
+
+    showMenu();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+
+</html>

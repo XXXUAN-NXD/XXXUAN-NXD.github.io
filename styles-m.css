@@ -40,7 +40,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background: #0a0f12 var(--bg-image, url('XXXUANBG.webp')) no-repeat center center / cover fixed;
+  background: #0a0f12 var(--bg-image, url('BG/XXXUANBG.webp')) no-repeat center center / cover fixed;
   color: #fff;
   font-family: var(--font-sans);
   overflow-x: hidden;
