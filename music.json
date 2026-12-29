@@ -798,6 +798,86 @@
         "src": "music/ShadesofLightinaTranscendentRealm.ogg",
         "notes": "Arcaea Memory Archive · Original Single",
         "lyrics": ""
+      },
+      {
+        "title": "Testify",
+        "sort_key": "testify",
+        "artist": "void (Mournfinale) feat. 星熊南巫",
+        "cover": "music/testify.webp",
+        "src": "music/testify.ogg",
+        "notes": "Arcaea Main Story · Act I Finale \"Testify\" — A Fatal Decision",
+        "lyrics": ""
+      }
+    ]
+  },
+  {
+    "album_name": "BMS of Fighters",
+    "album_cover": "music/BOF.webp",
+    "description": "精选来自BOF的曲子",
+    "copyright": "Copyright: 本专辑音频及图片素材来源于网络，仅供个人编程学习、测试与欣赏使用，请勿用于任何商业用途。",
+    "songs": [
+      {
+        "title": "Altale",
+        "sort_key": "altale",
+        "artist": "Sakuzyo",
+        "cover": "music/altale.webp",
+        "src": "music/altale.ogg",
+        "notes": "G2R2014/《Fairythm》/《14 Scores》",
+        "lyrics": ""
+      },
+      {
+        "title": "Destr0yer",
+        "sort_key": "destr0yer",
+        "artist": "Sakuzyo ft. Nikki Simmons",
+        "cover": "music/destr0yer.webp",
+        "src": "music/destr0yer.ogg",
+        "notes": "G2R2018",
+        "lyrics": ""
+      },
+      {
+        "title": "R.I.P",
+        "sort_key": "rip",
+        "artist": "eicateve",
+        "cover": "music/RIP.webp",
+        "src": "music/RIP.ogg",
+        "notes": "G2R2018",
+        "lyrics": ""
+      },
+      {
+        "title": "Chronomia",
+        "sort_key": "chronomia",
+        "artist": "Lime",
+        "cover": "music/Chronomia.webp",
+        "src": "music/Chronomia.ogg",
+        "notes": "BOFU2016",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Infinity Heaven",
+        "sort_key": "infinityheaven",
+        "artist": "HyuN",
+        "cover": "music/InfinityHeaven.webp",
+        "src": "music/InfinityHeaven.ogg",
+        "notes": "BOFU2016",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "MARENOL",
+        "sort_key": "marenol",
+        "artist": "LeaF",
+        "cover": "music/MARENOL.webp",
+        "src": "music/MARENOL.ogg",
+        "notes": "G2R2018",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
+      },
+      {
+        "title": "Re:End of a Dream",
+        "sort_key": "reendofadream",
+        "artist": "uma vs. モリモリあつし (uma vs. Morimori Atsushi)",
+        "cover": "music/Re-EndofaDream.webp",
+        "src": "music/Re-EndofaDream.ogg",
+        "notes": "BOFU2016",
+        "lyrics": "此为没有填词的纯音乐，请欣赏~"
       }
     ]
   },
@@ -1439,6 +1519,15 @@
         "src": "music/stillshining.ogg",
         "notes": "Vocagathering 2026",
         "lyrics": ""
+      },
+      {
+        "title": "初音ミクの消失(THE END OF HATSUNE MIKU)",
+        "sort_key": "hatsunemikunoshoushitsutheendofhatsunemiku",
+        "artist": "cosMo@暴走P",
+        "cover": "music/xiaoshi.webp",
+        "src": "music/xiaoshi.ogg",
+        "notes": "初音ミクの消失",
+        "lyrics": ""
       }
     ]
   },
@@ -1483,42 +1572,6 @@
         "src": "music/ChariotsofFire.ogg",
         "notes": "《烈火战车》主题曲",
         "lyrics": ""
-      },
-      {
-        "title": "Chronomia",
-        "sort_key": "chronomia",
-        "artist": "Lime",
-        "cover": "music/Chronomia.webp",
-        "src": "music/Chronomia.ogg",
-        "notes": "BOFU2016",
-        "lyrics": "此为没有填词的纯音乐，请欣赏~"
-      },
-      {
-        "title": "Infinity Heaven",
-        "sort_key": "infinityheaven",
-        "artist": "HyuN",
-        "cover": "music/InfinityHeaven.webp",
-        "src": "music/InfinityHeaven.ogg",
-        "notes": "BOFU2016",
-        "lyrics": "此为没有填词的纯音乐，请欣赏~"
-      },
-      {
-        "title": "MARENOL",
-        "sort_key": "marenol",
-        "artist": "LeaF",
-        "cover": "music/MARENOL.webp",
-        "src": "music/MARENOL.ogg",
-        "notes": "G2R2018",
-        "lyrics": "此为没有填词的纯音乐，请欣赏~"
-      },
-      {
-        "title": "Re:End of a Dream",
-        "sort_key": "reendofadream",
-        "artist": "uma vs. モリモリあつし (uma vs. Morimori Atsushi)",
-        "cover": "music/Re-EndofaDream.webp",
-        "src": "music/Re-EndofaDream.ogg",
-        "notes": "BOFU2016",
-        "lyrics": "此为没有填词的纯音乐，请欣赏~"
       },
       {
         "title": "Never Say Good bye",

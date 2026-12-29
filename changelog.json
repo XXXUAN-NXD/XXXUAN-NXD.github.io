@@ -1,4 +1,16 @@
-[{
+[
+  {
+    "version": "4.5.0",
+    "date": "2026-12-30",
+    "items": [
+      "【音乐馆】",
+      "1. 新增【BMS of Fighters】专辑，首批收录《Altale》《Destr0yer》《R.I.P》《Chronomia》《Infinity Heaven》《MARENOL》《Re:End of a Dream》共 7 首 BOF/G2R 曲目。",
+      "2. 将原【单曲精选集】中的《Chronomia》《Infinity Heaven》《MARENOL》《Re:End of a Dream》4 首 BOF 曲目迁移至【BMS of Fighters】专辑。",
+      "3. 【虚拟歌手精选集】新增《初音ミクの消失(THE END OF HATSUNE MIKU)》（cosMo@暴走P）。",
+      "4. 【Arcaea 精选集】新增《Testify》（void (Mournfinale) feat. 星熊南巫）。"
+    ]
+  },
+  {
     "version": "4.4.1",
     "date": "2026-12-27",
     "items": [
